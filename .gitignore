@@ -1,0 +1,17 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Banco local e variáveis de ambiente
+db.sqlite3
+.env
+
+# Editores
+.vscode/
+
+# Arquivos locais (não versionados)
+_local/
