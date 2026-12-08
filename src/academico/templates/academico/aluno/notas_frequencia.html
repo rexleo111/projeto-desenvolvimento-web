@@ -1,0 +1,54 @@
+{% extends "academico/aluno/base_aluno.html" %}
+
+{% block title %}Unidade Curricular — Notas e Frequência{% endblock %}
+
+{% block aluno_content %}
+<section aria-labelledby="titulo-disciplina-notas">
+    <h2 id="titulo-disciplina-notas" class="titulo-secao-portal">Unidade Curricular X</h2>
+
+    <div class="d-flex flex-wrap gap-3 mb-4" role="tablist" aria-label="Seções da unidade curricular">
+        <a
+            href="{% url 'academico:aluno_conteudo' %}"
+            class="aba-disciplina"
+        >
+            Conteúdo
+        </a>
+        <a
+            href="{% url 'academico:aluno_notas' %}"
+            class="aba-disciplina ativa"
+            aria-current="page"
+        >
+            Notas e Frequência
+        </a>
+    </div>
+
+    <div class="cartao-tabela-notas">
+        <div class="table-responsive">
+            <table class="tabela-notas">
+                <thead>
+                    <tr>
+                        <th scope="col">Unidade 1</th>
+                        <th scope="col">Unidade 2</th>
+                        <th scope="col">Unidade 3</th>
+                        <th scope="col">Reposição</th>
+                        <th scope="col">Nota Final</th>
+                        <th scope="col">Frequência (%)</th>
+                        <th scope="col">Situação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

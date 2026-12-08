@@ -1,0 +1,37 @@
+{% extends "academico/aluno/base_aluno.html" %}
+
+{% block title %}Unidade Curricular — Conteúdo{% endblock %}
+
+{% block aluno_content %}
+<section aria-labelledby="titulo-disciplina-conteudo">
+    <h2 id="titulo-disciplina-conteudo" class="titulo-secao-portal">Unidade Curricular X</h2>
+
+    <div class="d-flex flex-wrap gap-3 mb-4" role="tablist" aria-label="Seções da unidade curricular">
+        <a
+            href="{% url 'academico:aluno_conteudo' %}"
+            class="aba-disciplina ativa"
+            aria-current="page"
+        >
+            Conteúdo
+        </a>
+        <a
+            href="{% url 'academico:aluno_notas' %}"
+            class="aba-disciplina"
+        >
+            Notas e Frequência
+        </a>
+    </div>
+
+    <div class="cartao-portal">
+        {% for numero in "123" %}
+            <article class="item-conteudo">
+                <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2">
+                    <h3 class="conteudo-titulo">Título do Conteúdo {{ numero }}</h3>
+                    <span class="conteudo-data">(Dia/Mês/Ano)</span>
+                </div>
+                <p class="conteudo-descricao">Descrição do conteúdo {{ numero }}</p>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
