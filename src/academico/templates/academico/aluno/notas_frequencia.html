@@ -1,0 +1,62 @@
+{% extends "academico/aluno/base_aluno.html" %}
+
+{% block title %}Unidade Curricular — Notas e Frequência{% endblock %}
+
+{% block aluno_content %}
+<section aria-labelledby="titulo-disciplina-notas">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <h2 id="titulo-disciplina-notas" class="titulo-secao-portal mb-0">Unidade Curricular X</h2>
+        <a href="{% url 'academico:aluno_inicio' %}" class="botao-voltar-portal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Voltar</span>
+        </a>
+    </div>
+
+    <div class="d-flex flex-wrap gap-3 mb-4" role="tablist" aria-label="Seções da unidade curricular">
+        <a
+            href="{% url 'academico:aluno_conteudo' %}"
+            class="aba-disciplina"
+        >
+            Conteúdo
+        </a>
+        <a
+            href="{% url 'academico:aluno_notas' %}"
+            class="aba-disciplina ativa"
+            aria-current="page"
+        >
+            Notas e Frequência
+        </a>
+    </div>
+
+    <div class="cartao-tabela-notas">
+        <div class="table-responsive">
+            <table class="tabela-notas">
+                <thead>
+                    <tr>
+                        <th scope="col">Unidade 1</th>
+                        <th scope="col">Unidade 2</th>
+                        <th scope="col">Unidade 3</th>
+                        <th scope="col">Reposição</th>
+                        <th scope="col">Nota Final</th>
+                        <th scope="col">Frequência (%)</th>
+                        <th scope="col">Situação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body_class %}pagina-auth{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'usuarios/css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<header class="faixa-superior-auth" aria-hidden="true">
+    <img src="{% static 'usuarios/img/faixa-topo.svg' %}" alt="" width="1440" height="20">
+</header>
+
+<main class="conteudo-auth d-flex align-items-center justify-content-center">
+    <section class="cartao-auth {% block cartao_classe %}{% endblock %}">
+        <div class="logo-auth-wrapper">
+            <img
+                src="{% static 'usuarios/img/logo-colegio.png' %}"
+                alt="Logo Colégio Novo Mundo"
+                width="158"
+                height="154"
+            >
+        </div>
+
+        {% block auth_content %}{% endblock %}
+    </section>
+</main>
+{% endblock %}

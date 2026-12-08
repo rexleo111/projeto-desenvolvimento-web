@@ -1,0 +1,43 @@
+{% extends "usuarios/base_auth.html" %}
+
+{% block title %}Login — Colégio Novo Mundo{% endblock %}
+{% block cartao_classe %}cartao-auth-login{% endblock %}
+
+{% block auth_content %}
+<form method="get" action="{% url 'academico:aluno_inicio' %}" novalidate>
+    <div class="mb-4">
+        <label for="id_usuario" class="rotulo-auth">Usuário:</label>
+        <input
+            type="text"
+            id="id_usuario"
+            name="usuario"
+            class="form-control campo-auth"
+            autocomplete="username"
+            autofocus
+        >
+    </div>
+
+    <div class="mb-4">
+        <label for="id_senha" class="rotulo-auth">Senha:</label>
+        <input
+            type="password"
+            id="id_senha"
+            name="senha"
+            class="form-control campo-auth"
+            autocomplete="current-password"
+        >
+    </div>
+
+    <div class="mb-4 pb-2">
+        <a href="{% url 'usuarios:recuperar_senha' %}" class="link-esqueceu-senha">
+            Esqueceu a senha?
+        </a>
+    </div>
+
+    <div class="text-center mt-2">
+        <button type="submit" class="btn botao-primario-auth botao-entrar">
+            ENTRAR
+        </button>
+    </div>
+</form>
+{% endblock %}

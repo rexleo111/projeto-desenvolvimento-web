@@ -15,9 +15,19 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
+from django.templatetags.static import static
 from django.urls import include, path
+from django.views.generic import RedirectView
 
 urlpatterns = [
+    path(
+        'favicon.ico',
+        RedirectView.as_view(
+            url=static('usuarios/img/logo-colegio.png'),
+            permanent=True,
+        ),
+    ),
     path('admin/', admin.site.urls),
     path('', include('usuarios.urls')),
+    path('', include('academico.urls')),
 ]

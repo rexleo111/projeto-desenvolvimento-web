@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body_class %}pagina-portal{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/portal.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Barra superior mobile com botão para abrir o menu lateral (Bootstrap Offcanvas) -->
+<header class="barra-mobile-portal d-flex d-lg-none align-items-center justify-content-between">
+    <div class="d-flex align-items-center gap-3">
+        <button
+            type="button"
+            class="botao-menu-mobile"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#menuMobilePortal"
+            aria-controls="menuMobilePortal"
+            aria-label="Abrir menu lateral"
+        >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+        <div class="d-flex align-items-center gap-2">
+            <img
+                src="{% static 'usuarios/img/logo-colegio.png' %}"
+                alt="Logo Colégio Novo Mundo"
+                width="34"
+                height="33"
+            >
+            <span class="fw-semibold" style="color: var(--portal-azul-escuro);">Colégio Novo Mundo</span>
+        </div>
+    </div>
+</header>
+
+<!-- Offcanvas Mobile -->
+<div
+    class="offcanvas offcanvas-start offcanvas-portal d-lg-none"
+    tabindex="-1"
+    id="menuMobilePortal"
+    aria-labelledby="menuMobilePortalLabel"
+>
+    <div class="d-flex align-items-center justify-content-between px-3 pt-3 pb-3 border-bottom">
+        <img
+            src="{% static 'usuarios/img/logo-colegio.png' %}"
+            alt="Logo Colégio Novo Mundo"
+            class="sidebar-logo-img"
+            id="menuMobilePortalLabel"
+        >
+        <button
+            type="button"
+            class="btn p-2 border-0"
+            data-bs-dismiss="offcanvas"
+            aria-label="Fechar menu lateral"
+        >
+            <img src="{% static 'img/portal/icone-recolher.svg' %}" alt="" width="24" height="24">
+        </button>
+    </div>
+    <nav class="sidebar-nav p-3" aria-label="Navegação do portal">
+        {% block menu_itens_mobile %}{% endblock %}
+        <a href="{% url 'usuarios:login' %}" class="sidebar-item">
+            <img src="{% static 'img/portal/icone-sair.svg' %}" alt="" class="sidebar-item-icone">
+            <span class="sidebar-item-texto">Sair</span>
+        </a>
+    </nav>
+</div>
+
+<!-- Sidebar Desktop (fina, com ícone + nome da página sempre visíveis) -->
+<aside class="sidebar-portal d-none d-lg-flex flex-column" aria-label="Menu lateral">
+    <div class="sidebar-topo">
+        <a href="{% url 'academico:aluno_inicio' %}" aria-label="Página inicial do Colégio Novo Mundo">
+            <img
+                src="{% static 'usuarios/img/logo-colegio.png' %}"
+                alt="Logo Colégio Novo Mundo"
+                class="sidebar-logo-img"
+            >
+        </a>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Navegação principal">
+        {% block menu_itens_desktop %}{% endblock %}
+        <a href="{% url 'usuarios:login' %}" class="sidebar-item">
+            <img src="{% static 'img/portal/icone-sair.svg' %}" alt="" class="sidebar-item-icone">
+            <span class="sidebar-item-texto">Sair</span>
+        </a>
+    </nav>
+</aside>
+
+<!-- Área de conteúdo principal -->
+<main class="area-principal-portal">
+    <div class="container-portal">
+        <header class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-1">
+            <h1 class="saudacao-portal">{% block saudacao %}Olá, Aluno!{% endblock %}</h1>
+
+            <div class="d-flex align-items-center gap-3 ms-auto">
+                <div class="perfil-info-texto text-end">
+                    {% block perfil_info %}
+                        <div>Nome completo</div>
+                        <div>Curso</div>
+                        <div>Semestre atual</div>
+                    {% endblock %}
+                </div>
+                <div class="perfil-avatar-wrapper">
+                    <img src="{% static 'img/portal/avatar-padrao.png' %}" alt="Foto de perfil">
+                </div>
+            </div>
+        </header>
+
+        {% block portal_content %}{% endblock %}
+    </div>
+</main>
+{% endblock %}

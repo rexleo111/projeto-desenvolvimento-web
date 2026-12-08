@@ -1,0 +1,470 @@
+:root {
+    --portal-fundo: #d0e2ff;
+    --portal-superficie: #fafafa;
+    --portal-azul-escuro: #01223f;
+    --portal-azul-ativo: #2f455a;
+    --portal-azul-hover: #1e3347;
+    --portal-texto: rgba(17, 17, 17, 0.9);
+    --portal-texto-secundario: #595959;
+    --portal-divisor: rgba(1, 34, 63, 0.14);
+    --portal-sidebar-largura: 224px;
+}
+
+.pagina-portal {
+    background-color: var(--portal-fundo);
+    font-family: 'Open Sans', sans-serif;
+    color: var(--portal-texto);
+    min-height: 100vh;
+}
+
+/* ===== Sidebar Desktop (mais fina, com ícones compactos e rótulos visíveis) ===== */
+.sidebar-portal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--portal-sidebar-largura);
+    background-color: var(--portal-superficie);
+    border-right: 2px solid var(--portal-azul-escuro);
+    z-index: 1040;
+    padding: 24px 12px;
+}
+
+.sidebar-topo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 24px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--portal-divisor);
+}
+
+.sidebar-logo-img {
+    width: 60px;
+    height: 58px;
+    object-fit: cover;
+    display: block;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    color: var(--portal-azul-escuro);
+    background: transparent;
+    border: 0;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.3;
+    text-align: left;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.sidebar-item:hover,
+.sidebar-item:focus {
+    background-color: rgba(1, 34, 63, 0.08);
+    color: var(--portal-azul-escuro);
+}
+
+.sidebar-item.ativo {
+    background-color: var(--portal-azul-escuro);
+    color: #ffffff;
+}
+
+.sidebar-item.ativo:hover,
+.sidebar-item.ativo:focus {
+    background-color: var(--portal-azul-escuro);
+    color: #ffffff;
+}
+
+.sidebar-item-icone {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.sidebar-item.ativo .sidebar-item-icone {
+    filter: brightness(0) invert(1);
+}
+
+.sidebar-item-texto {
+    flex: 1 1 auto;
+}
+
+/* ===== Barra e Offcanvas Mobile (< 992px) ===== */
+.barra-mobile-portal {
+    background-color: var(--portal-superficie);
+    border-bottom: 2px solid var(--portal-azul-escuro);
+    padding: 10px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+.botao-menu-mobile {
+    background-color: transparent;
+    border: 2px solid var(--portal-azul-escuro);
+    border-radius: 10px;
+    color: var(--portal-azul-escuro);
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.botao-menu-mobile:hover,
+.botao-menu-mobile:focus {
+    background-color: rgba(1, 34, 63, 0.08);
+    color: var(--portal-azul-escuro);
+}
+
+.offcanvas-portal {
+    background-color: var(--portal-superficie);
+    border-right: 2px solid var(--portal-azul-escuro);
+    max-width: 248px;
+}
+
+/* ===== Área Principal de Conteúdo ===== */
+.area-principal-portal {
+    padding: 24px 16px 44px;
+}
+
+@media (min-width: 992px) {
+    .area-principal-portal {
+        margin-left: var(--portal-sidebar-largura);
+        padding: 36px 48px 56px;
+    }
+}
+
+.container-portal {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+/* ===== Cabeçalho do Usuário ===== */
+.saudacao-portal {
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 1.25;
+    color: var(--portal-azul-escuro);
+    margin: 0;
+}
+
+.perfil-info-texto {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--portal-texto);
+}
+
+.perfil-avatar-wrapper {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    padding: 4px;
+    box-shadow: 0 3px 10px rgba(1, 34, 63, 0.1);
+    flex-shrink: 0;
+}
+
+.perfil-avatar-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+/* ===== Cards de Agenda e Conteúdo ===== */
+.cartao-portal {
+    background-color: var(--portal-superficie);
+    border-radius: 20px;
+    padding: 24px 28px;
+    box-shadow: 0 4px 16px rgba(1, 34, 63, 0.06);
+}
+
+.cartao-agenda-titulo {
+    font-weight: 600;
+    font-size: 19px;
+    color: var(--portal-azul-escuro);
+    margin: 0;
+}
+
+.cartao-agenda-icone {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.lista-agenda {
+    list-style: none;
+    padding-left: 32px;
+    margin: 14px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.lista-agenda li {
+    font-size: 15px;
+    color: var(--portal-texto);
+}
+
+.titulo-secao-portal {
+    font-weight: 600;
+    font-size: 25px;
+    color: var(--portal-azul-escuro);
+    margin-bottom: 20px;
+}
+
+.botao-voltar-portal {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 25px;
+    background-color: var(--portal-superficie);
+    border: 1.5px solid rgba(1, 34, 63, 0.28);
+    color: var(--portal-azul-escuro);
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(1, 34, 63, 0.05);
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.botao-voltar-portal:hover,
+.botao-voltar-portal:focus {
+    background-color: #eaf2ff;
+    border-color: var(--portal-azul-escuro);
+    color: var(--portal-azul-escuro);
+}
+
+/* ===== Cards de Unidades Curriculares ===== */
+.cartao-disciplina {
+    background-color: var(--portal-superficie);
+    border-radius: 20px;
+    padding: 22px 26px;
+    box-shadow: 0 4px 16px rgba(1, 34, 63, 0.06);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.cartao-disciplina:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(1, 34, 63, 0.11);
+}
+
+.disciplina-titulo {
+    font-weight: 600;
+    font-size: 19px;
+    color: var(--portal-azul-escuro);
+    margin-bottom: 4px;
+}
+
+.disciplina-professor {
+    font-size: 14px;
+    color: var(--portal-texto-secundario);
+    margin-bottom: 18px;
+}
+
+.disciplina-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+}
+
+.disciplina-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--portal-azul-escuro);
+    text-decoration: none;
+    padding: 6px 10px;
+    margin-left: -10px;
+    border-radius: 10px;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.disciplina-link:hover,
+.disciplina-link:focus {
+    background-color: rgba(1, 34, 63, 0.08);
+    color: var(--portal-azul-escuro);
+}
+
+.disciplina-link-icone {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* ===== Abas Pill (Conteúdo / Notas e Frequência) ===== */
+.aba-disciplina {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 200px;
+    padding: 10px 24px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    background-color: var(--portal-superficie);
+    color: var(--portal-azul-escuro);
+    box-shadow: 0 2px 8px rgba(1, 34, 63, 0.06);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.aba-disciplina:hover {
+    background-color: #eaf2ff;
+    color: var(--portal-azul-escuro);
+}
+
+.aba-disciplina.ativa {
+    background-color: var(--portal-azul-ativo);
+    color: #ffffff;
+}
+
+.aba-disciplina.ativa:hover {
+    background-color: var(--portal-azul-hover);
+    color: #ffffff;
+}
+
+/* ===== Lista de Conteúdos ===== */
+.item-conteudo {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--portal-divisor);
+}
+
+.item-conteudo:first-child {
+    padding-top: 4px;
+}
+
+.item-conteudo:last-child {
+    padding-bottom: 4px;
+    border-bottom: 0;
+}
+
+.conteudo-titulo {
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--portal-azul-escuro);
+    margin: 0;
+}
+
+.conteudo-data {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--portal-azul-escuro);
+    white-space: nowrap;
+}
+
+.conteudo-descricao {
+    font-size: 14px;
+    color: var(--portal-texto-secundario);
+    margin: 8px 0 0 16px;
+    line-height: 1.5;
+}
+
+/* ===== Tabela de Notas e Frequência ===== */
+.cartao-tabela-notas {
+    background-color: var(--portal-superficie);
+    border-radius: 20px;
+    padding: 20px 12px;
+    box-shadow: 0 4px 16px rgba(1, 34, 63, 0.06);
+}
+
+.tabela-notas {
+    margin-bottom: 0;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabela-notas th,
+.tabela-notas td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 16px 14px;
+    border-right: 1px solid var(--portal-divisor);
+    background-color: transparent;
+}
+
+.tabela-notas th:last-child,
+.tabela-notas td:last-child {
+    border-right: 0;
+}
+
+.tabela-notas thead th {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--portal-azul-escuro);
+    border-bottom: 1px solid var(--portal-divisor);
+    white-space: nowrap;
+}
+
+.tabela-notas tbody td {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--portal-texto-secundario);
+    padding-top: 32px;
+    padding-bottom: 32px;
+}
+
+/* ===== Ajustes Mobile ===== */
+@media (max-width: 991.98px) {
+    .saudacao-portal {
+        font-size: 24px;
+    }
+
+    .titulo-secao-portal {
+        font-size: 21px;
+    }
+
+    .perfil-avatar-wrapper {
+        width: 56px;
+        height: 56px;
+    }
+
+    .perfil-info-texto {
+        font-size: 13px;
+    }
+
+    .cartao-portal,
+    .cartao-disciplina {
+        padding: 20px;
+    }
+
+    .lista-agenda {
+        padding-left: 24px;
+    }
+
+    .aba-disciplina {
+        flex: 1 1 auto;
+        min-width: 145px;
+        font-size: 15px;
+        padding: 10px 16px;
+    }
+
+    .conteudo-descricao {
+        margin-left: 0;
+    }
+}
