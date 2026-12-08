@@ -1,0 +1,242 @@
+:root {
+    --cor-fundo-auth: #d0e2ff;
+    --cor-faixa-topo: #002c53;
+    --cor-card-fundo: #ffffff;
+    --cor-primaria: #005aa9;
+    --cor-primaria-hover: #2f455a;
+    --cor-link: #0066c0;
+    --cor-texto-principal: #111111;
+    --cor-texto-secundario: #595959;
+    --cor-campo-fundo: rgba(237, 237, 237, 0.65);
+    --cor-campo-borda: #b2b2b2;
+}
+
+.pagina-auth {
+    background-color: var(--cor-fundo-auth);
+    font-family: 'Open Sans', sans-serif;
+    color: var(--cor-texto-principal);
+    min-height: 100vh;
+}
+
+.faixa-superior-auth {
+    width: 100%;
+    height: 20px;
+    background-color: var(--cor-faixa-topo);
+    overflow: hidden;
+    line-height: 0;
+}
+
+.faixa-superior-auth img {
+    width: 100%;
+    height: 20px;
+    object-fit: cover;
+    display: block;
+}
+
+.conteudo-auth {
+    min-height: calc(100vh - 20px);
+    padding: 112px 16px 48px;
+}
+
+.cartao-auth {
+    background-color: var(--cor-card-fundo);
+    border-radius: 20px;
+    position: relative;
+    width: 100%;
+    padding-top: 113px;
+    padding-bottom: 52px;
+}
+
+.cartao-auth-login {
+    max-width: 544px;
+    min-height: 550px;
+    padding-left: 72px;
+    padding-right: 72px;
+}
+
+.cartao-auth-recuperar {
+    max-width: 854px;
+    min-height: 489px;
+    padding-left: 40px;
+    padding-right: 40px;
+    padding-bottom: 54px;
+}
+
+.logo-auth-wrapper {
+    position: absolute;
+    top: -77px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 158px;
+    height: 154px;
+    pointer-events: none;
+}
+
+.logo-auth-wrapper img {
+    width: 158px;
+    height: 154px;
+    object-fit: cover;
+    display: block;
+}
+
+.rotulo-auth {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 600;
+    font-size: 21px;
+    line-height: 1.35;
+    color: var(--cor-texto-principal);
+    margin-bottom: 12px;
+    display: block;
+}
+
+.titulo-auth {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 600;
+    font-size: 21px;
+    line-height: 1.35;
+    color: var(--cor-texto-principal);
+    margin-bottom: 14px;
+}
+
+.descricao-auth {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.45;
+    letter-spacing: 0.8px;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 32px;
+}
+
+.campo-auth.form-control {
+    height: 53px;
+    background-color: var(--cor-campo-fundo);
+    border: 1px solid var(--cor-campo-borda);
+    border-radius: 20px;
+    padding: 0 18px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 17px;
+    color: var(--cor-texto-principal);
+    box-shadow: none;
+}
+
+.campo-auth.form-control:focus {
+    background-color: #f5f7fa;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 0.2rem rgba(0, 90, 169, 0.18);
+}
+
+.link-esqueceu-senha {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 1.35;
+    color: var(--cor-link);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.link-esqueceu-senha:hover,
+.link-esqueceu-senha:focus {
+    color: var(--cor-primaria-hover);
+    text-decoration: underline;
+}
+
+.botao-primario-auth {
+    background-color: var(--cor-primaria);
+    border: 3px solid var(--cor-primaria);
+    border-radius: 40px;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 21px;
+    line-height: 1;
+    letter-spacing: 1.05px;
+    height: 56px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.botao-primario-auth:hover,
+.botao-primario-auth:focus {
+    background-color: var(--cor-primaria-hover);
+    border-color: var(--cor-primaria-hover);
+    color: #ffffff;
+}
+
+.botao-entrar {
+    width: 276px;
+    max-width: 100%;
+}
+
+.botao-confirmar {
+    width: 190px;
+}
+
+.botao-voltar-auth {
+    background-color: #ffffff;
+    border: 3px solid var(--cor-primaria);
+    border-radius: 40px;
+    color: var(--cor-primaria);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 21px;
+    line-height: 1;
+    letter-spacing: 1.05px;
+    width: 190px;
+    height: 56px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.botao-voltar-auth:hover,
+.botao-voltar-auth:focus {
+    background-color: #eaf2ff;
+    border-color: var(--cor-primaria-hover);
+    color: var(--cor-primaria-hover);
+}
+
+.icone-seta-voltar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    height: 19px;
+}
+
+.icone-seta-voltar img {
+    transform: rotate(-90deg);
+    display: block;
+}
+
+.alerta-auth {
+    border-radius: 14px;
+    font-size: 15px;
+}
+
+@media (max-width: 767.98px) {
+    .cartao-auth-login,
+    .cartao-auth-recuperar {
+        padding-left: 24px;
+        padding-right: 24px;
+        min-height: auto;
+    }
+
+    .rotulo-auth,
+    .titulo-auth,
+    .link-esqueceu-senha {
+        font-size: 18px;
+    }
+
+    .botao-voltar-auth,
+    .botao-confirmar {
+        width: 100%;
+    }
+}
