@@ -1,7 +1,12 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 
-# Create your models here.
+PERFIS = [
+    ('ALUNO', 'Aluno'),
+    ('PROFESSOR', 'Professor'),
+    ('COORDENADOR', 'Coordenador'),
+]
+
 
 class Usuario(AbstractUser):
 
@@ -10,6 +15,7 @@ class Usuario(AbstractUser):
 
     nome = models.CharField(max_length=150, null=False)
     email = models.EmailField(unique=True, null=False)
+    perfil = models.CharField(max_length=20, choices=PERFIS, null=False)
 
     class Meta:
         db_table = 'usuario'
