@@ -1,6 +1,8 @@
 from django.urls import path
 from django.views.generic import RedirectView, TemplateView
 
+from . import views
+
 app_name = 'usuarios'
 
 urlpatterns = [
@@ -15,4 +17,5 @@ urlpatterns = [
         TemplateView.as_view(template_name='usuarios/recuperar_senha.html'),
         name='recuperar_senha',
     ),
+    path('buscar-cep/', views.buscar_cep, name='buscar_cep'),
 ]
