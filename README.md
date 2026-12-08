@@ -1,7 +1,7 @@
 # Colégio Novo Mundo
 
 [![Status](https://img.shields.io/badge/status-[em_desenvolvimento]-yellow)]()
-[![Versão](https://img.shields.io/badge/versão-[0.0.7]-blue)]()
+[![Versão](https://img.shields.io/badge/versão-[0.4.0]-blue)]()
 [![Licença](https://img.shields.io/badge/licença-[acadêmica]-lightgrey)]()
 
 **Instituição:** Centro Universitário de Brasília (UniCEUB)<br>
@@ -370,6 +370,10 @@ Use mensagens curtas e no imperativo, por exemplo:
 
 | Versão  | Data       | Descrição                                                |
 | ------- | ---------- | -------------------------------------------------------- |
+| `0.4.0` | 08/12/2026 | Adiciona telas de login e portal do aluno                |
+| `0.3.0` | 08/12/2026 | Adiciona integração com API ViaCEP                       |
+| `0.2.0` | 08/12/2026 | Adiciona models do app acadêmico                         |
+| `0.1.0` | 08/12/2026 | Cria projeto Django e models de usuário                  |
 | `0.0.7` | 09/10/2026 | Adiciona documentação do protótipo e atualiza README     |
 | `0.0.6` | 09/10/2026 | Adicionar Modelo Lógico earquitetura da aplicaçao        |
 | `0.0.5` | 08/10/2026 | Adicionar planejamento                                   |
