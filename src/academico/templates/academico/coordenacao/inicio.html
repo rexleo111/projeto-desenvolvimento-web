@@ -6,6 +6,7 @@
 
 {% block portal_content %}
 <div class="cartao-portal">
-    <a href="{% url 'usuarios:listar_usuarios' %}">Gerenciar usuários</a>
+    <a href="{% url 'usuarios:listar_usuarios' %}">Gerenciar usuários</a> |
+    <a href="{% url 'academico:listar_disciplinas' %}">Gerenciar disciplinas</a>
 </div>
 {% endblock %}

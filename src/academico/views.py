@@ -1,6 +1,9 @@
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from usuarios.views import acesso_negado
+from .forms import DisciplinaForm
+from .models import Disciplina
 # Create your views here.
 
 @login_required(login_url='usuarios:login')
@@ -64,3 +67,60 @@ def coordenacao_inicio(request):
     if request.user.perfil != 'COORDENADOR':
         return acesso_negado(request)
     return render(request, 'academico/coordenacao/inicio.html')
+
+@login_required(login_url='usuarios:login')
+def listar_disciplinas(request):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    disciplinas = Disciplina.objects.all()
+    return render(request, 'academico/coordenacao/listar_disciplinas.html', {'disciplinas': disciplinas})
+
+
+@login_required(login_url='usuarios:login')
+def cadastrar_disciplina(request):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    if request.POST:
+        form = DisciplinaForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Disciplina cadastrada com sucesso.")
+            return redirect('academico:listar_disciplinas')
+        messages.error(request, "Erro no preenchimento do formulário.")
+    else:
+        form = DisciplinaForm()
+    return render(request, 'academico/coordenacao/form_disciplina.html', {'form': form})
+
+
+@login_required(login_url='usuarios:login')
+def alterar_disciplina(request, id):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    disciplina = Disciplina.objects.get(pk=id)
+    if request.POST:
+        form = DisciplinaForm(request.POST, instance=disciplina)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Disciplina alterada com sucesso.")
+            return redirect('academico:listar_disciplinas')
+        messages.error(request, "Erro no preenchimento do formulário.")
+    else:
+        form = DisciplinaForm(instance=disciplina)
+    return render(request, 'academico/coordenacao/form_disciplina.html', {'form': form, 'editar': True})
+
+
+@login_required(login_url='usuarios:login')
+def excluir_disciplina(request, id):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    disciplina = Disciplina.objects.get(pk=id)
+
+    if disciplina.turma_disciplinas.exists():
+        messages.error(request, "Esta disciplina está alocada em uma turma e não pode ser excluída.")
+        return redirect('academico:listar_disciplinas')
+
+    if request.POST:
+        disciplina.delete()
+        messages.success(request, "Disciplina excluída com sucesso.")
+        return redirect('academico:listar_disciplinas')
+    return render(request, 'academico/coordenacao/excluir_disciplina.html', {'disciplina': disciplina})

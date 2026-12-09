@@ -1,0 +1,14 @@
+{% extends "base_portal.html" %}
+
+{% block title %}Disciplina – Portal do Coordenador{% endblock %}
+{% block saudacao %}{% if editar %}Alterar disciplina{% else %}Nova disciplina{% endif %}{% endblock %}
+{% block perfil_info %}<div>{{ user.nome }}</div>{% endblock %}
+
+{% block portal_content %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Salvar</button>
+    <a href="{% url 'academico:listar_disciplinas' %}">Cancelar</a>
+</form>
+{% endblock %}
