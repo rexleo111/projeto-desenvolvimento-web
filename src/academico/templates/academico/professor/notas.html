@@ -1,0 +1,180 @@
+{% extends "academico/professor/base_professor.html" %}
+
+{% block title %}Registrar Notas — Portal do Professor{% endblock %}
+
+{% block professor_content %}
+<section aria-label="Registro de notas">
+    {% include "academico/professor/_abas_disciplina.html" with aba_ativa="notas" %}
+
+    <form method="get" action="{% url 'academico:professor_notas' %}">
+        <div class="cartao-tabela-notas">
+            <div class="table-responsive">
+                <table class="tabela-notas tabela-professor">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="col-discente">Discente</th>
+                            <th scope="col">Unidade 1</th>
+                            <th scope="col">Unidade 2</th>
+                            <th scope="col">Unidade 3</th>
+                            <th scope="col">Reposição</th>
+                            <th scope="col">Nota Final</th>
+                            <th scope="col">Faltas</th>
+                            <th scope="col">Situação</th>
+                            <th scope="col">Observações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for numero in "123" %}
+                            <tr>
+                                <td class="col-discente">Nome discente {{ numero }}</td>
+                                <td>
+                                    <input
+                                        type="number"
+                                        step="0.1"
+                                        min="0"
+                                        max="10"
+                                        class="form-control campo-nota-tabela"
+                                        aria-label="Unidade 1 de Nome discente {{ numero }}"
+                                        placeholder="—"
+                                    >
+                                </td>
+                                <td>
+                                    <input
+                                        type="number"
+                                        step="0.1"
+                                        min="0"
+                                        max="10"
+                                        class="form-control campo-nota-tabela"
+                                        aria-label="Unidade 2 de Nome discente {{ numero }}"
+                                        placeholder="—"
+                                    >
+                                </td>
+                                <td>
+                                    <input
+                                        type="number"
+                                        step="0.1"
+                                        min="0"
+                                        max="10"
+                                        class="form-control campo-nota-tabela"
+                                        aria-label="Unidade 3 de Nome discente {{ numero }}"
+                                        placeholder="—"
+                                    >
+                                </td>
+                                <td>
+                                    <input
+                                        type="number"
+                                        step="0.1"
+                                        min="0"
+                                        max="10"
+                                        class="form-control campo-nota-tabela"
+                                        aria-label="Reposição de Nome discente {{ numero }}"
+                                        placeholder="—"
+                                    >
+                                </td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>
+                                    <button
+                                        type="button"
+                                        class="botao-observacao"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modalObservacaoPedagogica"
+                                        data-discente="Nome discente {{ numero }}"
+                                        aria-label="Registrar observação pedagógica de Nome discente {{ numero }}"
+                                        title="Observação pedagógica"
+                                    >
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-end gap-3 mt-4">
+            <a href="{% url 'academico:professor_relatorios' %}" class="botao-acao-secundario">
+                GERAR RELATÓRIO
+            </a>
+            <button type="submit" class="btn botao-acao-primario">
+                SALVAR
+            </button>
+        </div>
+    </form>
+</section>
+
+<!-- Modal Observação Pedagógica (Frame 4017:21) -->
+<div
+    class="modal fade modal-observacao"
+    id="modalObservacaoPedagogica"
+    tabindex="-1"
+    aria-labelledby="modalObservacaoTitulo"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-2">
+                <h2 class="modal-title fs-4 fw-semibold" id="modalObservacaoTitulo" style="color: var(--portal-azul-escuro);">
+                    Observação Pedagógica
+                </h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body pt-2">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="modal-observacao-icone" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="fw-semibold" id="modalNomeDiscente" style="color: var(--portal-azul-escuro);">
+                            Nome discente 1
+                        </div>
+                        <div class="small text-muted">Unidade Curricular X</div>
+                    </div>
+                </div>
+
+                <div class="mb-2">
+                    <label for="campoObservacaoTexto" class="form-label fw-semibold small" style="color: var(--portal-azul-escuro);">
+                        Observações
+                    </label>
+                    <textarea
+                        id="campoObservacaoTexto"
+                        class="form-control campo-textarea-portal"
+                        rows="5"
+                        placeholder="Digite aqui as observações sobre o rendimento do aluno..."
+                    ></textarea>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-2 d-flex justify-content-between gap-2">
+                <button type="button" class="btn botao-modal-cancelar flex-fill" data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+                <button type="button" class="btn botao-acao-primario flex-fill" data-bs-dismiss="modal">
+                    Salvar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const modalObservacao = document.getElementById('modalObservacaoPedagogica');
+    if (modalObservacao) {
+        modalObservacao.addEventListener('show.bs.modal', function (evento) {
+            const botaoOrigem = evento.relatedTarget;
+            const nomeDiscente = botaoOrigem ? botaoOrigem.getAttribute('data-discente') : 'Nome discente 1';
+            const destinoNome = document.getElementById('modalNomeDiscente');
+            if (destinoNome && nomeDiscente) {
+                destinoNome.textContent = nomeDiscente;
+            }
+        });
+    }
+</script>
+{% endblock %}

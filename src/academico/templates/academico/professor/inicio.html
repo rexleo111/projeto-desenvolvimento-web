@@ -1,11 +1,40 @@
-{% extends "base_portal.html" %}
+{% extends "academico/professor/base_professor.html" %}
+{% load static %}
 
 {% block title %}Portal do Professor — Colégio Novo Mundo{% endblock %}
-{% block saudacao %}Olá, Professor!{% endblock %}
-{% block perfil_info %}<div>{{ user.nome }}</div>{% endblock %}
 
-{% block portal_content %}
-<div class="cartao-portal">
-    <p class="mb-0">Portal do professor em construção.</p>
-</div>
+{% block professor_content %}
+<section aria-labelledby="titulo-minhas-turmas">
+    <h2 id="titulo-minhas-turmas" class="titulo-secao-portal">Minhas Turmas</h2>
+
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+        {% for numero in "123456" %}
+            <div class="col">
+                <article class="cartao-disciplina">
+                    <div>
+                        <h3 class="disciplina-titulo">Unidade Curricular {{ numero }}</h3>
+                        <p class="disciplina-professor">Nome do curso</p>
+                    </div>
+
+                    <div class="disciplina-acoes gap-3">
+                        <a href="{% url 'academico:professor_conteudo' %}" class="disciplina-link">
+                            <img src="{% static 'img/portal/icone-conteudo.svg' %}" alt="" class="disciplina-link-icone">
+                            <span>Registrar Conteúdo</span>
+                        </a>
+
+                        <a href="{% url 'academico:professor_notas' %}" class="disciplina-link">
+                            <img src="{% static 'img/portal/icone-notas.svg' %}" alt="" class="disciplina-link-icone">
+                            <span>Registrar Notas e Frequência</span>
+                        </a>
+
+                        <a href="{% url 'academico:professor_relatorios' %}" class="disciplina-link">
+                            <img src="{% static 'img/portal/icone-relatorios.svg' %}" alt="" class="disciplina-link-icone">
+                            <span>Acompanhar Relatórios</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        {% endfor %}
+    </div>
+</section>
 {% endblock %}

@@ -32,6 +32,34 @@ def professor_inicio(request):
 
 
 @login_required(login_url='usuarios:login')
+def professor_conteudo(request):
+    if request.user.perfil != 'PROFESSOR':
+        return acesso_negado(request)
+    return render(request, 'academico/professor/conteudo.html')
+
+
+@login_required(login_url='usuarios:login')
+def professor_notas(request):
+    if request.user.perfil != 'PROFESSOR':
+        return acesso_negado(request)
+    return render(request, 'academico/professor/notas.html')
+
+
+@login_required(login_url='usuarios:login')
+def professor_frequencia(request):
+    if request.user.perfil != 'PROFESSOR':
+        return acesso_negado(request)
+    return render(request, 'academico/professor/frequencia.html')
+
+
+@login_required(login_url='usuarios:login')
+def professor_relatorios(request):
+    if request.user.perfil != 'PROFESSOR':
+        return acesso_negado(request)
+    return render(request, 'academico/professor/relatorios.html')
+
+
+@login_required(login_url='usuarios:login')
 def coordenacao_inicio(request):
     if request.user.perfil != 'COORDENADOR':
         return acesso_negado(request)
