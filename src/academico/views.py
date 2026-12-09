@@ -3,8 +3,8 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 
 from usuarios.views import acesso_negado
-from .forms import DisciplinaForm
-from .models import Disciplina
+from .forms import DisciplinaForm, TurmaForm
+from .models import Disciplina, Turma
 
 
 @login_required(login_url='usuarios:login')
@@ -144,10 +144,96 @@ def excluir_disciplina(request, id):
 
 
 @login_required(login_url='usuarios:login')
-def coordenacao_turmas(request):
+def listar_turmas(request):
     if request.user.perfil != 'COORDENADOR':
         return acesso_negado(request)
-    return render(request, 'academico/coordenacao/turmas.html')
+    turmas = Turma.objects.all()
+    return render(
+        request,
+        'academico/coordenacao/listar_turmas.html',
+        {'turmas': turmas},
+    )
+
+
+@login_required(login_url='usuarios:login')
+def cadastrar_turma(request):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    if request.POST:
+        form = TurmaForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Turma cadastrada com sucesso.')
+            return redirect('academico:listar_turmas')
+        messages.error(request, 'Erro no formulário.')
+    else:
+        form = TurmaForm()
+    return render(request, 'academico/coordenacao/form_turma.html', {'form': form})
+
+
+@login_required(login_url='usuarios:login')
+def alterar_turma(request, id):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    turma = Turma.objects.get(pk=id)
+    if request.POST:
+        form = TurmaForm(request.POST, instance=turma)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Turma alterada com sucesso.')
+            return redirect('academico:listar_turmas')
+        messages.error(request, 'Erro no preenchimento do formulário.')
+    else:
+        form = TurmaForm(instance=turma)
+    return render(
+        request,
+        'academico/coordenacao/form_turma.html',
+        {'form': form, 'editar': True},
+    )
+
+
+@login_required(login_url='usuarios:login')
+def inativar_turma(request, id):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    turma = Turma.objects.get(pk=id)
+
+    if not turma.ativa:
+        messages.error(request, 'Esta turma já está inativa.')
+        return redirect('academico:listar_turmas')
+
+    if request.POST:
+        turma.ativa = False
+        turma.save()
+        messages.success(request, 'Turma inativada com sucesso.')
+        return redirect('academico:listar_turmas')
+    return render(
+        request,
+        'academico/coordenacao/inativar_turma.html',
+        {'turma': turma},
+    )
+
+
+@login_required(login_url='usuarios:login')
+def reativar_turma(request, id):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    turma = Turma.objects.get(pk=id)
+
+    if turma.ativa:
+        messages.error(request, 'Esta turma já está ativa.')
+        return redirect('academico:listar_turmas')
+
+    if request.POST:
+        turma.ativa = True
+        turma.save()
+        messages.success(request, 'Turma reativada com sucesso.')
+        return redirect('academico:listar_turmas')
+    return render(
+        request,
+        'academico/coordenacao/reativar_turma.html',
+        {'turma': turma},
+    )
 
 
 @login_required(login_url='usuarios:login')

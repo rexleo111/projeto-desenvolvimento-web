@@ -30,7 +30,11 @@ urlpatterns = [
         views.excluir_disciplina,
         name='excluir_disciplina',
     ),
-    path('coordenacao/turmas/', views.coordenacao_turmas, name='coordenacao_turmas'),
+    path('coordenacao/turmas/', views.listar_turmas, name='listar_turmas'),
+    path('coordenacao/turmas/cadastrar/', views.cadastrar_turma, name='cadastrar_turma'),
+    path('coordenacao/turmas/alterar/<int:id>/', views.alterar_turma, name='alterar_turma'),
+    path('coordenacao/turmas/inativar/<int:id>/', views.inativar_turma, name='inativar_turma'),
+    path('coordenacao/turmas/reativar/<int:id>/', views.reativar_turma, name='reativar_turma'),
     path('coordenacao/alocacoes/', views.coordenacao_alocacoes, name='coordenacao_alocacoes'),
     path(
         'coordenacao/alocacoes/relatorios/',
