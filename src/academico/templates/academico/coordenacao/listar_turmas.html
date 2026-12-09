@@ -1,0 +1,24 @@
+{% extends "base_portal.html" %}
+
+{% block title %}Turmas – Portal do Coordenador{% endblock %}
+{% block saudacao %}Turmas{% endblock %}
+{% block perfil_info %}<div>{{ user.nome }}</div>{% endblock %}
+
+{% block portal_content %}
+<ul>
+    {% for turma in turmas %}
+        <li>
+            {{ turma.nome }} ({{ turma.ano_letivo }}) -- {% if turma.ativa %}Ativa{% else %}Inativa{% endif %}
+            -- <a href="{% url 'academico:alterar_turma' turma.id %}">Alterar</a>
+                        {% if turma.ativa %}
+                | <a href="{% url 'academico:inativar_turma' turma.id %}">Inativar</a>
+            {% else %}
+                | <a href="{% url 'academico:reativar_turma' turma.id %}">Reativar</a>
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>Nenhuma turma cadastrada.</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'academico:cadastrar_turma' %}">Nova turma</a>
+{% endblock %}

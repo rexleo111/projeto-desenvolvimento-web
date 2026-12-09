@@ -1,0 +1,15 @@
+{% extends "base_portal.html" %}
+
+{% block title %}Inativar turma – Portal do Coordenador{% endblock %}
+{% block saudacao %}Inativar turma{% endblock %}
+{% block perfil_info %}<div>{{ user.nome }}</div>{% endblock %}
+
+{% block portal_content %}
+<p>Tem certeza que deseja inativar a turma <strong>{{ turma }}</strong>?</p>
+<p>A turma não será excluída: o histórico de matrículas, notas e frequência continua guardado.</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Sim, inativar</button>
+    <a href="{% url 'academico:listar_turmas' %}">Cancelar</a>
+</form>
+{% endblock %}
