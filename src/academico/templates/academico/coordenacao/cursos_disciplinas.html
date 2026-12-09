@@ -1,0 +1,150 @@
+{% extends "academico/coordenacao/base_coordenacao.html" %}
+{% load static %}
+
+{% block title %}Gerenciar Cursos e Disciplinas – Portal do Gestor{% endblock %}
+
+{% block gestor_content %}
+<section aria-labelledby="titulo-cursos-disciplinas">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <div>
+            <h2 id="titulo-cursos-disciplinas" class="titulo-secao-portal mb-1">Gerenciar Cursos e Disciplinas</h2>
+            <p class="text-muted small mb-0">Consulte, cadastre e edite cursos e disciplinas da instituição.</p>
+        </div>
+
+        <a href="{% url 'academico:coordenacao_inicio' %}" class="botao-voltar-portal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Voltar</span>
+        </a>
+    </div>
+
+    <!-- Busca e ação de cadastro -->
+    <div class="cartao-portal mb-4">
+        <div class="row g-3 align-items-end">
+            <div class="col-12 col-md">
+                <label for="buscaComponente" class="rotulo-gestor">Buscar componente</label>
+                <input
+                    type="search"
+                    id="buscaComponente"
+                    class="form-control campo-gestor"
+                    placeholder="Nome do componente ou código"
+                >
+            </div>
+            <div class="col-12 col-md-auto">
+                <button
+                    type="button"
+                    class="btn botao-acao-primario w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalCursoDisciplina"
+                >
+                    Cadastrar Curso/Disciplina
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabela de cursos e disciplinas -->
+    <div class="tabela-gestor-wrapper">
+        <div class="table-responsive">
+            <table class="tabela-gestor">
+                <thead>
+                    <tr>
+                        <th scope="col">Código</th>
+                        <th scope="col">Nome do Componente</th>
+                        <th scope="col">Tipo (Curso ou Disciplina)</th>
+                        <th scope="col">Carga Horária</th>
+                        <th scope="col">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in "123" %}
+                        <tr>
+                            <td>{% if item == "1" %}CUR-001{% else %}DIS-00{{ item }}{% endif %}</td>
+                            <td class="fw-semibold">Nome do componente {{ item }}</td>
+                            <td>{% if item == "1" %}Curso{% else %}Disciplina{% endif %}</td>
+                            <td>– h</td>
+                            <td>
+                                <div class="d-flex flex-wrap align-items-center gap-2">
+                                    <button
+                                        type="button"
+                                        class="acao-tabela-link acao-tabela-editar"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modalCursoDisciplina"
+                                    >
+                                        <img src="{% static 'img/portal/icone-editar.svg' %}" alt="" width="15" height="15">
+                                        <span>Editar</span>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="acao-tabela-link acao-tabela-inativar"
+                                    >
+                                        <span>Inativar</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <p class="small text-muted mt-3 mb-0">
+        A carga horária é apresentada em horas. Utilize as ações para editar ou inativar cada componente.
+    </p>
+</section>
+
+<!-- Modal Cadastrar / Editar Curso ou Disciplina -->
+<div
+    class="modal fade modal-observacao"
+    id="modalCursoDisciplina"
+    tabindex="-1"
+    aria-labelledby="modalCursoDisciplinaTitulo"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-1">
+                <h2 class="modal-title fs-5 fw-semibold" id="modalCursoDisciplinaTitulo" style="color: var(--portal-azul-escuro);">
+                    Cadastrar Curso ou Disciplina
+                </h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+            <form method="get" action="{% url 'academico:coordenacao_cursos' %}">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="tipoComponente" class="rotulo-gestor">Tipo *</label>
+                        <select id="tipoComponente" name="tipo" class="form-select campo-gestor">
+                            <option value="DISCIPLINA">Disciplina</option>
+                            <option value="CURSO">Curso</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="nomeComponente" class="rotulo-gestor">Nome *</label>
+                        <input type="text" id="nomeComponente" name="nome" class="form-control campo-gestor" placeholder="Digite o nome do curso ou disciplina">
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <label for="codigoComponente" class="rotulo-gestor">Código</label>
+                            <input type="text" id="codigoComponente" name="codigo" class="form-control campo-gestor" placeholder="Ex.: DIS-001">
+                        </div>
+                        <div class="col-6">
+                            <label for="cargaComponente" class="rotulo-gestor">Carga horária (h)</label>
+                            <input type="number" id="cargaComponente" name="carga_horaria" class="form-control campo-gestor" placeholder="Ex.: 80">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 d-flex justify-content-between gap-2">
+                    <button type="button" class="btn botao-modal-cancelar flex-fill" data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn botao-acao-primario flex-fill">
+                        Salvar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

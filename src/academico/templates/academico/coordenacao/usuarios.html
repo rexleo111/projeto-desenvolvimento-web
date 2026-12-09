@@ -1,0 +1,180 @@
+{% extends "academico/coordenacao/base_coordenacao.html" %}
+{% load static %}
+
+{% block title %}Gerenciar Usuários – Portal do Gestor{% endblock %}
+
+{% block gestor_content %}
+<section aria-labelledby="titulo-gerenciar-usuarios">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <div class="d-flex flex-wrap gap-3">
+            <a
+                href="{% url 'academico:coordenacao_usuarios' %}"
+                class="aba-disciplina aba-professor ativa"
+                aria-current="page"
+            >
+                Gerenciar usuários
+            </a>
+            <a
+                href="{% url 'academico:coordenacao_usuario_cadastrar' %}"
+                class="aba-disciplina aba-professor"
+            >
+                Cadastrar usuário
+            </a>
+        </div>
+
+        <a href="{% url 'academico:coordenacao_inicio' %}" class="botao-voltar-portal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Voltar</span>
+        </a>
+    </div>
+
+    <div class="mb-3">
+        <h2 id="titulo-gerenciar-usuarios" class="titulo-secao-portal mb-1">Gerenciar usuários</h2>
+        <p class="text-muted small mb-0">Consulte, edite e inative alunos, professores e coordenadores.</p>
+    </div>
+
+    <!-- Barra de busca e filtros -->
+    <div class="cartao-portal mb-4">
+        <div class="row g-3 align-items-end">
+            <div class="col-12 col-lg-6">
+                <label for="buscaUsuario" class="rotulo-gestor">Buscar usuário</label>
+                <input
+                    type="search"
+                    id="buscaUsuario"
+                    class="form-control campo-gestor"
+                    placeholder="Nome, e-mail ou código"
+                >
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <label for="filtroPerfil" class="rotulo-gestor">Perfil</label>
+                <select id="filtroPerfil" class="form-select campo-gestor">
+                    <option value="">Todos os perfis</option>
+                    <option value="ALUNO">Aluno</option>
+                    <option value="PROFESSOR">Professor</option>
+                    <option value="COORDENADOR">Coordenador</option>
+                </select>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <label for="filtroSituacao" class="rotulo-gestor">Situação</label>
+                <select id="filtroSituacao" class="form-select campo-gestor">
+                    <option value="">Todas as situações</option>
+                    <option value="ATIVO">Ativo</option>
+                    <option value="INATIVO">Inativo</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabela de usuários -->
+    <div class="tabela-gestor-wrapper">
+        <div class="table-responsive">
+            <table class="tabela-gestor">
+                <thead>
+                    <tr>
+                        <th scope="col">Usuário</th>
+                        <th scope="col">Código</th>
+                        <th scope="col">Perfil</th>
+                        <th scope="col">Situação</th>
+                        <th scope="col">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in "123" %}
+                        <tr>
+                            <td>
+                                <div class="fw-semibold">Nome do usuário {{ item }}</div>
+                                <div class="small text-muted">usuario{{ item }}@colegio.edu.br</div>
+                            </td>
+                            <td>COD-00{{ item }}</td>
+                            <td>
+                                {% if item == "1" %}Aluno{% elif item == "2" %}Professor{% else %}Coordenador{% endif %}
+                            </td>
+                            <td>
+                                <span class="badge-status-ativo">Ativo</span>
+                            </td>
+                            <td>
+                                <div class="d-flex flex-wrap align-items-center gap-2">
+                                    <a
+                                        href="{% url 'academico:coordenacao_usuario_editar' %}"
+                                        class="acao-tabela-link acao-tabela-editar"
+                                    >
+                                        <img src="{% static 'img/portal/icone-editar.svg' %}" alt="" width="15" height="15">
+                                        <span>Editar</span>
+                                    </a>
+                                    <button
+                                        type="button"
+                                        class="acao-tabela-link acao-tabela-inativar"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modalInativarUsuario"
+                                        data-usuario="Nome do usuário {{ item }}"
+                                    >
+                                        <span>Inativar</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <p class="small text-muted mt-3 mb-0">
+        Inativar bloqueia o acesso, mas preserva os dados e o histórico. Usuários já inativos não podem ser inativados novamente.
+    </p>
+</section>
+
+<!-- Modal Confirmar Inativação de Usuário (Frame 4007:5606) -->
+<div
+    class="modal fade modal-observacao"
+    id="modalInativarUsuario"
+    tabindex="-1"
+    aria-labelledby="modalInativarTitulo"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-1">
+                <h2 class="modal-title fs-5 fw-semibold" id="modalInativarTitulo" style="color: var(--portal-azul-escuro);">
+                    Inativar usuário
+                </h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-2">
+                    Deseja realmente inativar <strong id="modalNomeUsuarioInativar">este usuário</strong>?
+                </p>
+                <p class="small text-muted mb-0">
+                    O acesso ao sistema será bloqueado, mas o histórico de notas, frequências e registros será preservado.
+                </p>
+            </div>
+            <div class="modal-footer border-0 d-flex justify-content-between gap-2">
+                <button type="button" class="btn botao-modal-cancelar flex-fill" data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+                <button type="button" class="btn btn-danger rounded-pill fw-semibold flex-fill py-2" data-bs-dismiss="modal">
+                    Confirmar inativação
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const modalInativar = document.getElementById('modalInativarUsuario');
+    if (modalInativar) {
+        modalInativar.addEventListener('show.bs.modal', function (evento) {
+            const botao = evento.relatedTarget;
+            const nome = botao ? botao.getAttribute('data-usuario') : 'este usuário';
+            const destino = document.getElementById('modalNomeUsuarioInativar');
+            if (destino && nome) {
+                destino.textContent = nome;
+            }
+        });
+    }
+</script>
+{% endblock %}
