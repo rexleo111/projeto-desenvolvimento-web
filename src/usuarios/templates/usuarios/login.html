@@ -4,17 +4,19 @@
 {% block cartao_classe %}cartao-auth-login{% endblock %}
 
 {% block auth_content %}
-<form method="get" action="{% url 'academico:aluno_inicio' %}" novalidate>
+<form method="post" novalidate>
+     {% csrf_token %}
     <div class="mb-4">
         <label for="id_usuario" class="rotulo-auth">Usuário:</label>
-        <input
+            <input
             type="text"
             id="id_usuario"
             name="usuario"
+            value="{{ usuario }}"
             class="form-control campo-auth"
             autocomplete="username"
             autofocus
-        >
+            >
     </div>
 
     <div class="mb-4">
