@@ -932,6 +932,25 @@
     }
 }
 
+@media print {
+    .sidebar-portal,
+    .barra-mobile-portal,
+    .botao-voltar-portal,
+    .botao-acao-primario,
+    .botao-acao-secundario {
+        display: none !important;
+    }
+
+    .area-principal-portal {
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+
+    .pagina-portal {
+        background-color: #ffffff !important;
+    }
+}
+
 /* ===== Ajustes Mobile ===== */
 @media (max-width: 991.98px) {
     .saudacao-portal {

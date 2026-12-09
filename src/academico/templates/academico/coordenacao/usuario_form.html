@@ -13,7 +13,7 @@
                 Gerenciar usuários
             </a>
             <a
-                href="{% url 'academico:coordenacao_usuario_cadastrar' %}"
+                href="{% if modo_edicao %}{% url 'academico:coordenacao_usuario_editar' %}{% else %}{% url 'academico:coordenacao_usuario_cadastrar' %}{% endif %}"
                 class="aba-disciplina aba-professor ativa"
                 aria-current="page"
             >
@@ -283,6 +283,14 @@
 
         if (btnCep) {
             btnCep.addEventListener('click', consultarCep);
+        }
+        if (campoCep) {
+            campoCep.addEventListener('keydown', function (evento) {
+                if (evento.key === 'Enter') {
+                    evento.preventDefault();
+                    consultarCep();
+                }
+            });
         }
     })();
 </script>

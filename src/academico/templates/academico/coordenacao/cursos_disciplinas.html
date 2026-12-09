@@ -78,6 +78,9 @@
                                     <button
                                         type="button"
                                         class="acao-tabela-link acao-tabela-inativar"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modalInativarComponente"
+                                        data-componente="Nome do componente {{ item }}"
                                     >
                                         <span>Inativar</span>
                                     </button>
@@ -147,4 +150,56 @@
         </div>
     </div>
 </div>
+
+<!-- Modal Confirmar Inativação de Curso/Disciplina -->
+<div
+    class="modal fade modal-observacao"
+    id="modalInativarComponente"
+    tabindex="-1"
+    aria-labelledby="modalInativarComponenteTitulo"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-1">
+                <h2 class="modal-title fs-5 fw-semibold" id="modalInativarComponenteTitulo" style="color: var(--portal-azul-escuro);">
+                    Inativar componente
+                </h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-2">
+                    Deseja realmente inativar <strong id="modalNomeComponente">este componente</strong>?
+                </p>
+                <p class="small text-muted mb-0">
+                    O histórico das turmas associadas continuará preservado no sistema.
+                </p>
+            </div>
+            <div class="modal-footer border-0 d-flex justify-content-between gap-2">
+                <button type="button" class="btn botao-modal-cancelar flex-fill" data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+                <button type="button" class="btn btn-danger rounded-pill fw-semibold flex-fill py-2" data-bs-dismiss="modal">
+                    Confirmar inativação
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const modalComp = document.getElementById('modalInativarComponente');
+    if (modalComp) {
+        modalComp.addEventListener('show.bs.modal', function (evento) {
+            const botao = evento.relatedTarget;
+            const nome = botao ? botao.getAttribute('data-componente') : 'este componente';
+            const destino = document.getElementById('modalNomeComponente');
+            if (destino && nome) {
+                destino.textContent = nome;
+            }
+        });
+    }
+</script>
 {% endblock %}

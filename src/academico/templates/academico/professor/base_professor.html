@@ -10,23 +10,83 @@
 {% endblock %}
 
 {% block menu_itens_desktop %}
+{% with rota=request.resolver_match.url_name %}
 <a
     href="{% url 'academico:professor_inicio' %}"
-    class="sidebar-item ativo"
+    class="sidebar-item {% if rota == 'professor_inicio' %}ativo{% endif %}"
 >
     <img src="{% static 'img/portal/icone-disciplinas.svg' %}" alt="" class="sidebar-item-icone">
     <span class="sidebar-item-texto">Minhas Turmas</span>
 </a>
+<a
+    href="{% url 'academico:professor_conteudo' %}"
+    class="sidebar-item {% if rota == 'professor_conteudo' %}ativo{% endif %}"
+>
+    <img src="{% static 'img/portal/icone-conteudo.svg' %}" alt="" class="sidebar-item-icone">
+    <span class="sidebar-item-texto">Conteúdos</span>
+</a>
+<a
+    href="{% url 'academico:professor_notas' %}"
+    class="sidebar-item {% if rota == 'professor_notas' %}ativo{% endif %}"
+>
+    <img src="{% static 'img/portal/icone-notas.svg' %}" alt="" class="sidebar-item-icone">
+    <span class="sidebar-item-texto">Notas</span>
+</a>
+<a
+    href="{% url 'academico:professor_frequencia' %}"
+    class="sidebar-item {% if rota == 'professor_frequencia' %}ativo{% endif %}"
+>
+    <img src="{% static 'img/portal/icone-calendario.svg' %}" alt="" class="sidebar-item-icone">
+    <span class="sidebar-item-texto">Frequência</span>
+</a>
+<a
+    href="{% url 'academico:professor_relatorios' %}"
+    class="sidebar-item {% if rota == 'professor_relatorios' %}ativo{% endif %}"
+>
+    <img src="{% static 'img/portal/icone-relatorios.svg' %}" alt="" class="sidebar-item-icone">
+    <span class="sidebar-item-texto">Relatórios</span>
+</a>
+{% endwith %}
 {% endblock %}
 
 {% block menu_itens_mobile %}
+{% with rota=request.resolver_match.url_name %}
 <a
     href="{% url 'academico:professor_inicio' %}"
-    class="sidebar-item ativo"
+    class="sidebar-item {% if rota == 'professor_inicio' %}ativo{% endif %}"
 >
     <img src="{% static 'img/portal/icone-disciplinas.svg' %}" alt="" class="sidebar-item-icone">
     <span class="sidebar-item-texto">Minhas Turmas</span>
 </a>
+<a
+    href="{% url 'academico:professor_conteudo' %}"
+    class="sidebar-item {% if rota == 'professor_conteudo' %}ativo{% endif %}"
+>
+    <img src="{% static 'img/portal/icone-conteudo.svg' %}" alt="" class="sidebar-item-icone">
+    <span class="sidebar-item-texto">Conteúdos</span>
+</a>
+<a
+    href="{% url 'academico:professor_notas' %}"
+    class="sidebar-item {% if rota == 'professor_notas' %}ativo{% endif %}"
+>
+    <img src="{% static 'img/portal/icone-notas.svg' %}" alt="" class="sidebar-item-icone">
+    <span class="sidebar-item-texto">Notas</span>
+</a>
+<a
+    href="{% url 'academico:professor_frequencia' %}"
+    class="sidebar-item {% if rota == 'professor_frequencia' %}ativo{% endif %}"
+>
+    <img src="{% static 'img/portal/icone-calendario.svg' %}" alt="" class="sidebar-item-icone">
+    <span class="sidebar-item-texto">Frequência</span>
+</a>
+<a
+    href="{% url 'academico:professor_relatorios' %}"
+    class="sidebar-item {% if rota == 'professor_relatorios' %}ativo{% endif %}"
+>
+    <img src="{% static 'img/portal/icone-relatorios.svg' %}" alt="" class="sidebar-item-icone">
+    <span class="sidebar-item-texto">Relatórios</span>
+</a>
+{% endwith %}
 {% endblock %}
 
 {% block portal_content %}
