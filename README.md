@@ -1,7 +1,7 @@
 # Colégio Novo Mundo
 
 [![Status](https://img.shields.io/badge/status-[em_desenvolvimento]-yellow)]()
-[![Versão](https://img.shields.io/badge/versão-[0.4.0]-blue)]()
+[![Versão](https://img.shields.io/badge/versão-[0.7.0]-blue)]()
 [![Licença](https://img.shields.io/badge/licença-[acadêmica]-lightgrey)]()
 
 **Instituição:** Centro Universitário de Brasília (UniCEUB)<br>
@@ -64,7 +64,7 @@ A implementação de uma solução web desenvolvida em Python com o ecossistema 
 
 | Funcionalidade                | Casos de uso     | Descrição                                                                                                           | Status    |
 | ----------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------- | --------- |
-| Autenticação por perfil       | UC01             | Login com direcionamento ao portal do perfil (Aluno, Professor ou Coordenação) e bloqueio de áreas de outros perfis | Planejada |
+| Autenticação por perfil       | UC01             | Login com direcionamento ao portal do perfil (Aluno, Professor ou Coordenação) e bloqueio de áreas de outros perfis | Concluída    |
 | Boletim escolar               | UC02             | Consulta de notas, médias e frequência por disciplina, sempre atualizadas                                           | Planejada |
 | Consulta de frequência        | UC03             | Percentual de frequência do aluno por disciplina                                                                    | Planejada |
 | Grade horária e disciplinas   | UC04, UC05       | Consulta da grade horária e das disciplinas em que o aluno está matriculado                                         | Planejada |
@@ -79,7 +79,7 @@ A implementação de uma solução web desenvolvida em Python com o ecossistema 
 | Matrícula                     | UC17             | Matrícula de alunos ativos em turmas ativas                                                                         | Planejada |
 | Relatório de rendimento       | UC18             | Relatório consolidado de médias e frequência dos alunos de uma turma                                                | Planejada |
 | API REST própria              | Sem caso de uso  | Endpoints autenticados para consulta de dados de turmas, alunos e notas (Django REST Framework)                     | Planejada |
-| Consulta de CEP (API externa) | Sem caso de uso  | Preenchimento automático do endereço no cadastro de usuários a partir do CEP                                        | Planejada |
+| Consulta de CEP (API externa) | Sem caso de uso  | Preenchimento automático do endereço no cadastro de usuários a partir do CEP                                        | Em andamento |
 
 ### Requisitos não funcionais
 
@@ -115,17 +115,14 @@ A implementação de uma solução web desenvolvida em Python com o ecossistema 
 
 ## 4. Tecnologias utilizadas
 
-> **Nota:** esta seção será preenchida na Entrega 2.
-
-| Camada             | Tecnologia                         | Versão      |
-| ------------------ | ---------------------------------- | ----------- |
-| Linguagem          | [Ex.: Python, Java, TypeScript]    | [Ex.: 3.12] |
-| Frontend           | [Ex.: HTML, CSS, React]            | [Ex.: 18]   |
-| Backend            | [Ex.: Flask, Spring Boot, Node.js] | [Ex.: 3.x]  |
-| Banco de dados     | [Ex.: PostgreSQL, SQLite, MongoDB] | [Ex.: 16]   |
-| Testes             | [Ex.: pytest, JUnit, Jest]         | [Ex.: 8]    |
-| Infraestrutura     | [Ex.: Docker, GitHub Actions]      | —           |
-| Outras ferramentas | [Ex.: Git, Figma, Postman]         | —           |
+| Camada             | Tecnologia                                | Versão           |
+| ------------------ | ----------------------------------------- | ---------------- |
+| Linguagem          | Python                                    | 3.12+            |
+| Frontend           | Django Templates, HTML5, CSS3, Bootstrap  | Bootstrap 5.3    |
+| Backend            | Django, Requests (integração ViaCEP)      | 6.1.4 / 2.34.2   |
+| Banco de dados     | SQLite                                    | 3                |
+| Testes e segurança | Django TestCase, Bandit (SAST)            | —                |
+| Outras ferramentas | Git, GitHub, Figma, Draw.io               | —                |
 
 ---
 
@@ -197,12 +194,16 @@ Documentação completa da API: [`docs/API/Contrato Inicial da API - Proj Web.do
 ```text
 .
 ├── README.md                                           # Documentação principal do projeto
+├── requirements.txt                                    # Dependências Python do projeto
 ├── docs/                                               # Documentação do projeto
 │   ├── API/
 │   │   ├── Contrato Inicial da API - Proj Web.docx.pdf     # Contrato inicial da API REST própria
 │   │   └── Plano de Integração Externa - Proj Web.docx.pdf # Plano de integração com o ViaCEP
 │   ├── modelagem/
 │   │   ├── banco-de-dados/
+│   │   │   ├── Arquitetura da Aplicação.drawio.png     # Diagrama de arquitetura
+│   │   │   ├── Documentação de Arquitetura e Implantação.pdf
+│   │   │   ├── modelo logico.drawio.png                # Modelo lógico de dados
 │   │   │   ├── diagrama-er.pdf                         # Modelo conceitual (em elaboração)
 │   │   │   └── modelo-logico.pdf                       # Modelo lógico (em elaboração)
 │   │   ├── casos-de-uso/
@@ -213,21 +214,32 @@ Documentação completa da API: [`docs/API/Contrato Inicial da API - Proj Web.do
 │   │       └── diagrama_classesv2.jpg                  # Imagem do diagrama de classes
 │   ├── planejamento/
 │   │   └── Planejamento - Proj Web.docx.pdf            # Responsáveis, backlog, marcos e riscos
+│   ├── prototipo/
+│   │   └── README.md                                   # Identidade visual e link do Figma
 │   └── visao/
 │       └── documento_de_visao.md                       # Documento de Visão
-└── images/
-    └── semaforo.png                                    # Figura da política de uso de IA
+├── images/                                             # Figuras da documentação geral do repositório
+└── src/                                                # Código-fonte da aplicação Django
+    ├── manage.py                                       # Utilitário de linha de comando do Django
+    ├── config/                                         # Configurações globais e rotas raiz
+    ├── usuarios/                                       # Perfis, autenticação, login e consulta ViaCEP
+    ├── academico/                                      # Turmas, disciplinas, matrículas e portais
+    ├── avaliacoes/                                     # Notas, frequências e observações pedagógicas
+    ├── templates/                                      # Templates base compartilhados (base.html, base_portal.html)
+    └── static/                                         # CSS e ícones compartilhados dos portais
 ```
 
 | Diretório                        | Função                                                                       |
 | -------------------------------- | ---------------------------------------------------------------------------- |
 | `docs/API/`                      | Contrato inicial da API REST própria e plano de integração com a API externa |
-| `docs/modelagem/banco-de-dados/` | Modelo de dados do sistema                                                   |
+| `docs/modelagem/banco-de-dados/` | Arquitetura e modelo de dados do sistema                                     |
 | `docs/modelagem/casos-de-uso/`   | Especificações dos casos de uso e fonte editável do diagrama                 |
 | `docs/modelagem/classes/`        | Diagrama de classes do domínio                                               |
 | `docs/planejamento/`             | Planejamento do projeto: responsáveis, backlog, estratégia, marcos e riscos  |
+| `docs/prototipo/`                | Identidade visual, paleta de cores, tipografia e acesso ao protótipo Figma   |
 | `docs/visao/`                    | Documento de Visão: contexto, objetivos, escopo, restrições e riscos         |
 | `images/`                        | Figuras da documentação geral do repositório                                 |
+| `src/`                           | Aplicação web Django (apps `config`, `usuarios`, `academico`, `avaliacoes`)  |
 
 ---
 
@@ -245,72 +257,68 @@ Documentação completa da API: [`docs/API/Contrato Inicial da API - Proj Web.do
 
 ## 8. Como executar
 
-> **Nota:** esta seção será preenchida na Entrega 2.
-
 ### Pré-requisitos
 
-- [Ex.: Git]
-- [Ex.: Python 3.12+]
-- [Ex.: Node.js 20+]
-- [Ex.: Docker]
+- Git
+- Python 3.12+
 
 ### Instalação e execução
 
 ```bash
 # 1. Clonar o repositório
 git clone https://github.com/rexleo111/projeto-desenvolvimento-web.git
-cd [NOME_DA_PASTA]
+cd projeto-desenvolvimento-web
 
-# 2. Instalar dependências
-[comando de instalação]
+# 2. Criar e ativar o ambiente virtual
+python -m venv .venv
+# Windows (PowerShell):
+.venv\Scripts\Activate.ps1
+# Linux / macOS:
+# source .venv/bin/activate
 
-# 3. Configurar variáveis de ambiente
-cp .env.example .env
-# edite o arquivo .env com as credenciais locais
+# 3. Instalar dependências
+pip install -r requirements.txt
 
-# 4. Executar a aplicação
-[comando de execução]
+# 4. Aplicar migrações do banco de dados
+python src/manage.py migrate
+
+# 5. Executar a aplicação
+python src/manage.py runserver
 ```
 
-**Acesso local:** [Ex.: http://localhost:3000]
+**Acesso local:** `http://127.0.0.1:8000/`
 
-### Implantação (quando houver)
+### Implantação
 
-- **Ambiente:** [Ex.: Render, Railway, Vercel, servidor da instituição]
-- **URL de produção:** [https://...]
-- **Observações:** [Ex.: é necessário configurar as variáveis de ambiente no painel do provedor]
+- **Ambiente:** em definição para a entrega final (com acesso via HTTPS).
 
 ---
 
 ## 9. Configuração
 
-> **Nota:** esta seção será preenchida na Entrega 2.
+| Variável            | Obrigatória            | Descrição                                      | Exemplo               |
+| ------------------- | ---------------------- | ---------------------------------------------- | --------------------- |
+| `DJANGO_SECRET_KEY` | Obrigatória em produção | Chave secreta usada pelo Django para sessões   | `[gerar localmente]`  |
+| `DJANGO_DEBUG`      | Não (padrão: `True`)   | Habilita ou desabilita o modo de depuração     | `False`               |
 
-| Variável       | Obrigatória | Descrição             | Exemplo                                      |
-| -------------- | ----------- | --------------------- | -------------------------------------------- |
-| `PORT`         | Sim         | Porta da aplicação    | `3000`                                       |
-| `DATABASE_URL` | Sim         | Conexão com o banco   | `postgresql://user:senha@localhost:5432/app` |
-| `SECRET_KEY`   | Sim         | Chave de sessão / JWT | `[gerar localmente]`                         |
-
-Credenciais reais devem ficar apenas no arquivo `.env` (não versionado).
+Credenciais e chaves reais devem ficar apenas em variáveis de ambiente / arquivo `.env` (não versionado).
 
 ---
 
 ## 10. Testes
 
-> **Nota:** esta seção será preenchida na Entrega 2.
-
 ```bash
-[comando para executar os testes]
+python src/manage.py check
+python src/manage.py test
 ```
 
-| Tipo       | Ferramenta                   | O que verifica                        |
-| ---------- | ---------------------------- | ------------------------------------- |
-| Unitários  | [Ex.: pytest / JUnit / Jest] | [Ex.: regras de negócio isoladas]     |
-| Integração | [Ex.: ...]                   | [Ex.: API e banco de dados]           |
-| Manuais    | [Ex.: checklist em `docs/`]  | [Ex.: fluxos principais da interface] |
+| Tipo       | Ferramenta            | O que verifica                                      |
+| ---------- | --------------------- | --------------------------------------------------- |
+| Unitários  | Django `TestCase`     | Regras de negócio, models e permissões (em evolução) |
+| Segurança  | Bandit (SAST)         | Análise estática de vulnerabilidades em código Python |
+| Manuais    | Navegador / Postman   | Fluxos de login, portais e integração ViaCEP        |
 
-**Cobertura atual:** [Ex.: 70% / não medida]
+**Cobertura atual:** não medida (suíte de testes automatizados em desenvolvimento).
 
 ---
 
@@ -337,41 +345,40 @@ Este repositório segue a política de uso de IA da disciplina (semáforo pedag�
 
 ## 12. Contribuição e fluxo de trabalho
 
-> **Nota:** esta seção será preenchida na Entrega 2.
-
 ### Branches
 
 - `main` — versão estável para avaliação
-- `develop` — integração do grupo _(opcional)_
 - `feat/[nome]` — nova funcionalidade
 - `fix/[nome]` — correção de defeito
+- `sec/[nome]` — ajustes e validações de segurança
 - `docs/[nome]` — alterações só de documentação
 
 ### Commits
 
-Use mensagens curtas e no imperativo, por exemplo:
+Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exemplo:
 
-- `feat: adiciona cadastro de reservas`
-- `fix: corrige validação de data`
-- `docs: atualiza instruções de execução`
+- `feat(professor): adiciona telas do portal do professor`
+- `fix(usuarios): corrige link de logout no portal`
+- `docs(readme): atualiza instruções de execução`
 
-### Passos sugeridos
+### Passos adotados
 
 1. Criar uma branch a partir de `main`.
 2. Implementar e testar localmente.
-3. Abrir um _pull request_ / _merge request_ para revisão do grupo.
+3. Abrir um _pull request_ para revisão do grupo.
 4. Só então integrar à branch principal.
 
-**Issues e quadro de tarefas:** [link do GitHub Projects, Trello ou similar]
+**Repositório e pull requests:** [GitHub — projeto-desenvolvimento-web](https://github.com/rexleo111/projeto-desenvolvimento-web/pulls)
 
 ---
 
 ## 13. Histórico de versões
 
-## 13. Histórico de versões
-
 | Versão  | Data       | Descrição                                                             |
-| ------- | ---------- | --------------------------------------------------------------------  |
+| ------- | ---------- | --------------------------------------------------------------------- |
+| `0.7.0` | 09/12/2026 | Adiciona telas do portal do professor                                 |
+| `0.6.0` | 09/12/2026 | Adiciona login por perfil, controle de acesso e logout                |
+| `0.5.0` | 09/12/2026 | Adiciona models do app avaliações                                     |
 | `0.4.1` | 09/12/2026 | Configura variáveis de ambiente para segurança e valida SAST (Bandit) |
 | `0.4.0` | 08/12/2026 | Adiciona telas de login e portal do aluno                             |
 | `0.3.0` | 08/12/2026 | Adiciona integração com API ViaCEP                                    |
@@ -391,12 +398,13 @@ Use mensagens curtas e no imperativo, por exemplo:
 
 ### Problemas conhecidos
 
-- O sistema ainda não foi implementado. Até o momento, o repositório contém apenas a documentação de análise e modelagem.
+- O sistema está em desenvolvimento ativo: os portais de Aluno e Professor já possuem front-end estruturado, mas ainda sem conexão completa com os dados do back-end.
+- O portal da Coordenação, os fluxos de cadastro/matrícula, a API REST própria e o deploy com HTTPS ainda estão pendentes.
 
 ### Roadmap
 
-- [ ] Documentação da Fase 1 completa no repositório.
-- [ ] Projeto Django criado, com os models e o login funcionando.
+- [x] Documentação da Fase 1 completa no repositório.
+- [x] Projeto Django criado, com os models e o login funcionando.
 - [ ] Cadastros de usuários, disciplinas, turmas e matrícula.
 - [ ] Portais do professor e do aluno, relatório de rendimento e API REST.
 - [ ] Sistema publicado com HTTPS e análises de segurança feitas.
