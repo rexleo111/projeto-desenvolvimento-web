@@ -18,4 +18,8 @@ urlpatterns = [
         name='recuperar_senha',
     ),
     path('buscar-cep/', views.buscar_cep, name='buscar_cep'),
+
+    path('login/', views.login_view, name='login'),
+
+    path('logout/', views.logout_view, name='logout'),
 ]
