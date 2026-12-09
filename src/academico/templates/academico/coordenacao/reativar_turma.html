@@ -1,0 +1,14 @@
+{% extends "base_portal.html" %}
+
+{% block title %}Reativar turma – Portal do Coordenador{% endblock %}
+{% block saudacao %}Reativar turma{% endblock %}
+{% block perfil_info %}<div>{{ user.nome }}</div>{% endblock %}
+
+{% block portal_content %}
+<p>Tem certeza que deseja reativar a turma <strong>{{ turma }}</strong>?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Sim, reativar</button>
+    <a href="{% url 'academico:listar_turmas' %}">Cancelar</a>
+</form>
+{% endblock %}

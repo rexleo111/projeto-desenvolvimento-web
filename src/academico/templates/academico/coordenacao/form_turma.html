@@ -1,0 +1,14 @@
+{% extends "base_portal.html" %}
+
+{% block title %}Turma – Portal do Coordenador{% endblock %}
+{% block saudacao %}{% if editar %}Alterar turma{% else %}Nova turma{% endif %}{% endblock %}
+{% block perfil_info %}<div>{{ user.nome }}</div>{% endblock %}
+
+{% block portal_content %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Salvar</button>
+    <a href="{% url 'academico:listar_turmas' %}">Cancelar</a>
+</form>
+{% endblock %}
