@@ -14,4 +14,8 @@ urlpatterns = [
     path('professor/frequencia/', views.professor_frequencia, name='professor_frequencia'),
     path('professor/relatorios/', views.professor_relatorios, name='professor_relatorios'),
     path('coordenacao/', views.coordenacao_inicio, name='coordenacao_inicio'),
+    path('coordenacao/disciplinas/', views.listar_disciplinas, name='listar_disciplinas'),
+    path('coordenacao/disciplinas/cadastrar/', views.cadastrar_disciplina, name='cadastrar_disciplina'),
+    path('coordenacao/disciplinas/alterar/<int:id>/', views.alterar_disciplina, name='alterar_disciplina'),
+    path('coordenacao/disciplinas/excluir/<int:id>/', views.excluir_disciplina, name='excluir_disciplina'),
 ]
