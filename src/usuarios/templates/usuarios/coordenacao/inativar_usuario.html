@@ -1,0 +1,14 @@
+{% extends "base_portal.html" %}
+
+{% block title %}Inativar usuário – Portal do Coordenador{% endblock %}
+{% block saudacao %}Inativar usuário{% endblock %}
+{% block perfil_info %}<div>{{ user.nome }}</div>{% endblock %}
+
+{% block portal_content %}
+<p>Tem certeza que deseja inativar <strong>{{ usuario.nome }}</strong>?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Sim, inativar</button>
+    <a href="{% url 'usuarios:listar_usuarios' %}">Cancelar</a>
+</form>
+{% endblock %}
