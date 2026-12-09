@@ -1,0 +1,16 @@
+{% extends "base_portal.html" %}
+
+{% block title %}Disciplinas – Portal do Coordenador{% endblock %}
+{% block saudacao %}Disciplinas{% endblock %}
+{% block perfil_info %}<div>{{ user.nome }}</div>{% endblock %}
+
+{% block portal_content %}
+<ul>
+    {% for disciplina in disciplinas %}
+        <li>{{ disciplina.nome }} -- <a href="{% url 'academico:alterar_disciplina' disciplina.id %}">Alterar</a> | <a href="{% url 'academico:excluir_disciplina' disciplina.id %}">Excluir</a></li>
+    {% empty %}
+        <li>Nenhuma disciplina cadastrada.</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'academico:cadastrar_disciplina' %}">Nova disciplina</a>
+{% endblock %}

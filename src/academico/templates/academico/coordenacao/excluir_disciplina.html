@@ -1,0 +1,14 @@
+{% extends "base_portal.html" %}
+
+{% block title %}Excluir disciplina – Portal do Coordenador{% endblock %}
+{% block saudacao %}Excluir disciplina{% endblock %}
+{% block perfil_info %}<div>{{ user.nome }}</div>{% endblock %}
+
+{% block portal_content %}
+<p>Tem certeza que deseja excluir a disciplina <strong>{{ disciplina.nome }}</strong>?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Sim, excluir</button>
+    <a href="{% url 'academico:listar_disciplinas' %}">Cancelar</a>
+</form>
+{% endblock %}
