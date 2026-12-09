@@ -368,19 +368,22 @@ Use mensagens curtas e no imperativo, por exemplo:
 
 ## 13. Histórico de versões
 
-| Versão  | Data       | Descrição                                                |
-| ------- | ---------- | -------------------------------------------------------- |
-| `0.4.0` | 08/12/2026 | Adiciona telas de login e portal do aluno                |
-| `0.3.0` | 08/12/2026 | Adiciona integração com API ViaCEP                       |
-| `0.2.0` | 08/12/2026 | Adiciona models do app acadêmico                         |
-| `0.1.0` | 08/12/2026 | Cria projeto Django e models de usuário                  |
-| `0.0.7` | 09/10/2026 | Adiciona documentação do protótipo e atualiza README     |
-| `0.0.6` | 09/10/2026 | Adicionar Modelo Lógico earquitetura da aplicaçao        |
-| `0.0.5` | 08/10/2026 | Adicionar planejamento                                   |
-| `0.0.4` | 08/10/2026 | Adicionar contrato inicial da API                        |
-| `0.0.3` | 08/10/2026 | Adicionar plano de integração externa com api do Via CEP |
-| `0.0.2` | 08/10/2026 | Preenchimento inicial do README                          |
-| `0.0.1` | 07/10/2026 | Estrutura inicial do repositório                         |
+## 13. Histórico de versões
+
+| Versão  | Data       | Descrição                                                             |
+| ------- | ---------- | --------------------------------------------------------------------  |
+| `0.4.1` | 09/12/2026 | Configura variáveis de ambiente para segurança e valida SAST (Bandit) |
+| `0.4.0` | 08/12/2026 | Adiciona telas de login e portal do aluno                             |
+| `0.3.0` | 08/12/2026 | Adiciona integração com API ViaCEP                                    |
+| `0.2.0` | 08/12/2026 | Adiciona models do app acadêmico                                      |
+| `0.1.0` | 08/12/2026 | Cria projeto Django e models de usuário                               |
+| `0.0.7` | 09/10/2026 | Adiciona documentação do protótipo e atualiza README                  |
+| `0.0.6` | 09/10/2026 | Adicionar Modelo Lógico earquitetura da aplicaçao                     |
+| `0.0.5` | 08/10/2026 | Adicionar planejamento                                                |
+| `0.0.4` | 08/10/2026 | Adicionar contrato inicial da API                                     |
+| `0.0.3` | 08/10/2026 | Adicionar plano de integração externa com api do Via CEP              |
+| `0.0.2` | 08/10/2026 | Preenchimento inicial do README                                       |
+| `0.0.1` | 07/10/2026 | Estrutura inicial do repositório                                      |
 
 ---
 
