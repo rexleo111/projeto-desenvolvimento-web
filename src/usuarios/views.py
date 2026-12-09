@@ -1,10 +1,17 @@
 import requests
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
+from .forms import UsuarioEdicaoForm, UsuarioForm
+from .models import Aluno, Coordenador, Professor, Usuario
 
-from .models import Usuario
+MODELOS_POR_PERFIL = {
+    'ALUNO': Aluno,
+    'PROFESSOR': Professor,
+    'COORDENADOR': Coordenador,
+}
 
 
 def ir_para_portal(usuario):
@@ -76,3 +83,69 @@ def buscar_cep(request):
         "cidade": dados.get("localidade", ""),
         "estado": dados.get("uf", ""),
     })
+    
+@login_required(login_url='usuarios:login')
+def listar_usuarios(request):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    usuarios = Usuario.objects.exclude(perfil='')
+    return render(request, 'usuarios/coordenacao/listar_usuarios.html', {'usuarios': usuarios})
+
+
+@login_required(login_url='usuarios:login')
+def cadastrar_usuario(request, perfil):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    if perfil not in MODELOS_POR_PERFIL:
+        messages.error(request, "Perfil inválido.")
+        return redirect('usuarios:listar_usuarios')
+
+    Modelo = MODELOS_POR_PERFIL[perfil]
+    if request.POST:
+        form = UsuarioForm(request.POST, instance=Modelo())
+        if form.is_valid():
+            usuario = form.save(commit=False)
+            usuario.set_password(form.cleaned_data['senha'])
+            usuario.perfil = perfil
+            usuario.save()
+            messages.success(request, "Usuário cadastrado com sucesso.")
+            return redirect('usuarios:listar_usuarios')
+        messages.error(request, "Erro no preenchimento do formulário.")
+    else:
+        form = UsuarioForm()
+    return render(request, 'usuarios/coordenacao/form_usuario.html', {'form': form, 'perfil': perfil})
+
+
+@login_required(login_url='usuarios:login')
+def alterar_usuario(request, id):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    usuario = Usuario.objects.get(pk=id)
+    if request.POST:
+        form = UsuarioEdicaoForm(request.POST, instance=usuario)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Usuário alterado com sucesso.")
+            return redirect('usuarios:listar_usuarios')
+        messages.error(request, "Erro no preenchimento do formulário.")
+    else:
+        form = UsuarioEdicaoForm(instance=usuario)
+    return render(request, 'usuarios/coordenacao/form_usuario.html', {'form': form, 'editar': True})
+
+
+@login_required(login_url='usuarios:login')
+def inativar_usuario(request, id):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    usuario = Usuario.objects.get(pk=id)
+    
+    if usuario == request.user:
+        messages.error(request, "Você não pode inativar o seu próprio usuário.")
+        return redirect('usuarios:listar_usuarios')
+    
+    if request.POST:
+        usuario.is_active = False
+        usuario.save()
+        messages.success(request, "Usuário inativado com sucesso.")
+        return redirect('usuarios:listar_usuarios')
+    return render(request, 'usuarios/coordenacao/inativar_usuario.html', {'usuario': usuario})

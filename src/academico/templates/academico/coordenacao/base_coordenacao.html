@@ -19,8 +19,8 @@
     <span class="sidebar-item-texto">Início</span>
 </a>
 <a
-    href="{% url 'academico:coordenacao_usuarios' %}"
-    class="sidebar-item {% if 'coordenacao_usuario' in rota %}ativo{% endif %}"
+    href="{% url 'usuarios:listar_usuarios' %}"
+    class="sidebar-item {% if 'usuario' in rota %}ativo{% endif %}"
 >
     <svg class="sidebar-item-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -31,11 +31,11 @@
     <span class="sidebar-item-texto">Usuários</span>
 </a>
 <a
-    href="{% url 'academico:coordenacao_cursos' %}"
-    class="sidebar-item {% if rota == 'coordenacao_cursos' %}ativo{% endif %}"
+    href="{% url 'academico:listar_disciplinas' %}"
+    class="sidebar-item {% if 'disciplina' in rota %}ativo{% endif %}"
 >
     <img src="{% static 'img/portal/icone-conteudo.svg' %}" alt="" class="sidebar-item-icone">
-    <span class="sidebar-item-texto">Cursos e Disciplinas</span>
+    <span class="sidebar-item-texto">Disciplinas</span>
 </a>
 <a
     href="{% url 'academico:coordenacao_turmas' %}"
@@ -75,8 +75,8 @@
     <span class="sidebar-item-texto">Início</span>
 </a>
 <a
-    href="{% url 'academico:coordenacao_usuarios' %}"
-    class="sidebar-item {% if 'coordenacao_usuario' in rota %}ativo{% endif %}"
+    href="{% url 'usuarios:listar_usuarios' %}"
+    class="sidebar-item {% if 'usuario' in rota %}ativo{% endif %}"
 >
     <svg class="sidebar-item-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -87,11 +87,11 @@
     <span class="sidebar-item-texto">Usuários</span>
 </a>
 <a
-    href="{% url 'academico:coordenacao_cursos' %}"
-    class="sidebar-item {% if rota == 'coordenacao_cursos' %}ativo{% endif %}"
+    href="{% url 'academico:listar_disciplinas' %}"
+    class="sidebar-item {% if 'disciplina' in rota %}ativo{% endif %}"
 >
     <img src="{% static 'img/portal/icone-conteudo.svg' %}" alt="" class="sidebar-item-icone">
-    <span class="sidebar-item-texto">Cursos e Disciplinas</span>
+    <span class="sidebar-item-texto">Disciplinas</span>
 </a>
 <a
     href="{% url 'academico:coordenacao_turmas' %}"

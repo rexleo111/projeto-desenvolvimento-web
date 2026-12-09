@@ -15,4 +15,8 @@ urlpatterns = [
         name='recuperar_senha',
     ),
     path('buscar-cep/', views.buscar_cep, name='buscar_cep'),
+    path('coordenacao/usuarios/', views.listar_usuarios, name='listar_usuarios'),
+    path('coordenacao/usuarios/cadastrar/<str:perfil>/', views.cadastrar_usuario, name='cadastrar_usuario'),
+    path('coordenacao/usuarios/alterar/<int:id>/', views.alterar_usuario, name='alterar_usuario'),
+    path('coordenacao/usuarios/inativar/<int:id>/', views.inativar_usuario, name='inativar_usuario'),
 ]
