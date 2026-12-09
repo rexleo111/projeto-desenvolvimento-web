@@ -91,17 +91,17 @@ class Matricula(models.Model):
         return f'{self.aluno} - {self.turma}'
     
     
-def calcular_media(self, turma_disciplina):
-    notas = self.notas.filter(turma_disciplina=turma_disciplina)
-    if not notas:
-         return None
-    soma = sum(nota.valor for nota in notas)
-    return round(soma / len(notas), 2)
+    def calcular_media(self, turma_disciplina):
+        notas = self.notas.filter(turma_disciplina=turma_disciplina)
+        if not notas:
+            return None
+        soma = sum(nota.valor for nota in notas)
+        return round(soma / len(notas), 2)
 
-    
-def calcular_frequencia(self, turma_disciplina):
-    chamadas = self.frequencias.filter(turma_disciplina=turma_disciplina)
-    if not chamadas:
-         return None
-    presencas = len([chamada for chamada in chamadas if chamada.presente])
-    return round(presencas * 100 / len(chamadas), 1)
+        
+    def calcular_frequencia(self, turma_disciplina):
+        chamadas = self.frequencias.filter(turma_disciplina=turma_disciplina)
+        if not chamadas:
+            return None
+        presencas = len([chamada for chamada in chamadas if chamada.presente])
+        return round(presencas * 100 / len(chamadas), 1)

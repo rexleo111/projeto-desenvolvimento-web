@@ -62,7 +62,7 @@
     </div>
     <nav class="sidebar-nav p-3" aria-label="Navegação do portal">
         {% block menu_itens_mobile %}{% endblock %}
-        <a href="{% url 'usuarios:login' %}" class="sidebar-item">
+        <a href="{% url 'usuarios:logout' %}" class="sidebar-item">           
             <img src="{% static 'img/portal/icone-sair.svg' %}" alt="" class="sidebar-item-icone">
             <span class="sidebar-item-texto">Sair</span>
         </a>
@@ -83,7 +83,7 @@
 
     <nav class="sidebar-nav" aria-label="Navegação principal">
         {% block menu_itens_desktop %}{% endblock %}
-        <a href="{% url 'usuarios:login' %}" class="sidebar-item">
+        <a href="{% url 'usuarios:logout' %}" class="sidebar-item">
             <img src="{% static 'img/portal/icone-sair.svg' %}" alt="" class="sidebar-item-icone">
             <span class="sidebar-item-texto">Sair</span>
         </a>
