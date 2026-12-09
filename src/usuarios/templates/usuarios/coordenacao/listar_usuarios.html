@@ -1,0 +1,18 @@
+{% extends "base_portal.html" %}
+
+{% block title %}Usuários – Portal do Coordenador{% endblock %}
+{% block saudacao %}Usuários{% endblock %}
+{% block perfil_info %}<div>{{ user.nome }}</div>{% endblock %}
+
+{% block portal_content %}
+<ul>
+    {% for usuario in usuarios %}
+        <li>{{ usuario.nome }} - {{ usuario.get_perfil_display }} - {% if usuario.is_active %}Ativo{% else %}Inativo{% endif %} -- <a href="{% url 'usuarios:alterar_usuario' usuario.id %}">Alterar</a> | <a href="{% url 'usuarios:inativar_usuario' usuario.id %}">Inativar</a></li>
+    {% empty %}
+        <li>Nenhum usuário cadastrado.</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'usuarios:cadastrar_usuario' 'ALUNO' %}">Novo aluno</a> |
+<a href="{% url 'usuarios:cadastrar_usuario' 'PROFESSOR' %}">Novo professor</a> |
+<a href="{% url 'usuarios:cadastrar_usuario' 'COORDENADOR' %}">Novo coordenador</a>
+{% endblock %}
