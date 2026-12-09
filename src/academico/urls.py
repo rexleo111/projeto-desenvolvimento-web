@@ -14,4 +14,24 @@ urlpatterns = [
     path('professor/frequencia/', views.professor_frequencia, name='professor_frequencia'),
     path('professor/relatorios/', views.professor_relatorios, name='professor_relatorios'),
     path('coordenacao/', views.coordenacao_inicio, name='coordenacao_inicio'),
+    path('coordenacao/usuarios/', views.coordenacao_usuarios, name='coordenacao_usuarios'),
+    path(
+        'coordenacao/usuarios/cadastrar/',
+        views.coordenacao_usuario_cadastrar,
+        name='coordenacao_usuario_cadastrar',
+    ),
+    path(
+        'coordenacao/usuarios/editar/',
+        views.coordenacao_usuario_editar,
+        name='coordenacao_usuario_editar',
+    ),
+    path('coordenacao/cursos/', views.coordenacao_cursos, name='coordenacao_cursos'),
+    path('coordenacao/turmas/', views.coordenacao_turmas, name='coordenacao_turmas'),
+    path('coordenacao/alocacoes/', views.coordenacao_alocacoes, name='coordenacao_alocacoes'),
+    path(
+        'coordenacao/alocacoes/relatorios/',
+        views.coordenacao_alocacoes_relatorios,
+        name='coordenacao_alocacoes_relatorios',
+    ),
+    path('coordenacao/relatorios/', views.coordenacao_relatorios, name='coordenacao_relatorios'),
 ]

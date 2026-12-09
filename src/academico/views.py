@@ -64,3 +64,67 @@ def coordenacao_inicio(request):
     if request.user.perfil != 'COORDENADOR':
         return acesso_negado(request)
     return render(request, 'academico/coordenacao/inicio.html')
+
+
+@login_required(login_url='usuarios:login')
+def coordenacao_usuarios(request):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    return render(request, 'academico/coordenacao/usuarios.html')
+
+
+@login_required(login_url='usuarios:login')
+def coordenacao_usuario_cadastrar(request):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    return render(
+        request,
+        'academico/coordenacao/usuario_form.html',
+        {'modo_edicao': False},
+    )
+
+
+@login_required(login_url='usuarios:login')
+def coordenacao_usuario_editar(request):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    return render(
+        request,
+        'academico/coordenacao/usuario_form.html',
+        {'modo_edicao': True},
+    )
+
+
+@login_required(login_url='usuarios:login')
+def coordenacao_cursos(request):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    return render(request, 'academico/coordenacao/cursos_disciplinas.html')
+
+
+@login_required(login_url='usuarios:login')
+def coordenacao_turmas(request):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    return render(request, 'academico/coordenacao/turmas.html')
+
+
+@login_required(login_url='usuarios:login')
+def coordenacao_alocacoes(request):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    return render(request, 'academico/coordenacao/alocacoes.html')
+
+
+@login_required(login_url='usuarios:login')
+def coordenacao_alocacoes_relatorios(request):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    return render(request, 'academico/coordenacao/alocacoes_relatorios.html')
+
+
+@login_required(login_url='usuarios:login')
+def coordenacao_relatorios(request):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    return render(request, 'academico/coordenacao/relatorios.html')
