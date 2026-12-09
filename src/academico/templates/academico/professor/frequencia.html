@@ -1,0 +1,60 @@
+{% extends "academico/professor/base_professor.html" %}
+
+{% block title %}Registrar Frequência — Portal do Professor{% endblock %}
+
+{% block professor_content %}
+<section aria-label="Registro de frequência">
+    {% include "academico/professor/_abas_disciplina.html" with aba_ativa="frequencia" %}
+
+    <form method="get" action="{% url 'academico:professor_frequencia' %}">
+        <div class="cartao-tabela-notas">
+            <div class="table-responsive">
+                <table class="tabela-notas tabela-professor">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="col-discente">Discente</th>
+                            <th scope="col">Data</th>
+                            <th scope="col">Frequência</th>
+                            <th scope="col">Total de Faltas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for numero in "123" %}
+                            <tr>
+                                <td class="col-discente">Nome discente {{ numero }}</td>
+                                <td>
+                                    <input
+                                        type="date"
+                                        class="form-control input-data-portal"
+                                        aria-label="Data da aula de Nome discente {{ numero }}"
+                                    >
+                                </td>
+                                <td>
+                                    <select
+                                        class="form-select select-pill-portal mx-auto"
+                                        style="max-width: 150px;"
+                                        aria-label="Frequência de Nome discente {{ numero }}"
+                                    >
+                                        <option value="presente" selected>Presente</option>
+                                        <option value="ausente">Ausente</option>
+                                    </select>
+                                </td>
+                                <td>—</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-end gap-3 mt-4">
+            <a href="{% url 'academico:professor_relatorios' %}" class="botao-acao-secundario">
+                GERAR RELATÓRIO
+            </a>
+            <button type="submit" class="btn botao-acao-primario">
+                SALVAR
+            </button>
+        </div>
+    </form>
+</section>
+{% endblock %}

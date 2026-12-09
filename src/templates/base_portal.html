@@ -72,7 +72,7 @@
 <!-- Sidebar Desktop (fina, com ícone + nome da página sempre visíveis) -->
 <aside class="sidebar-portal d-none d-lg-flex flex-column" aria-label="Menu lateral">
     <div class="sidebar-topo">
-        <a href="{% url 'academico:aluno_inicio' %}" aria-label="Página inicial do Colégio Novo Mundo">
+        <a href="{% block logo_url %}{% url 'academico:aluno_inicio' %}{% endblock %}" aria-label="Página inicial do Colégio Novo Mundo">
             <img
                 src="{% static 'usuarios/img/logo-colegio.png' %}"
                 alt="Logo Colégio Novo Mundo"
