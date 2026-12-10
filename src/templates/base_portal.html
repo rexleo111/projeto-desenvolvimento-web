@@ -101,7 +101,7 @@
                     {% block perfil_info %}
                         <div>{{ user.nome|default:"Nome completo" }}</div>
                         <div>Turma</div>
-                        <div>Semestre atual</div>
+                        <div>Ano letivo {% now "Y" %}</div>
                     {% endblock %}
                 </div>
                 <div class="perfil-avatar-wrapper">

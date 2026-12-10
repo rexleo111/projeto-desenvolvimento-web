@@ -6,7 +6,7 @@
 
 {% block perfil_info %}
     <div>{{ user.nome|default:"Nome completo" }}</div>
-    <div>Semestre atual</div>
+    <div>Ano letivo {% now "Y" %}</div>
 {% endblock %}
 
 {% block menu_itens_desktop %}

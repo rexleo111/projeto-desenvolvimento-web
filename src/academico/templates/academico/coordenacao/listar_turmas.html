@@ -38,7 +38,7 @@
     <!-- Busca e filtro -->
     <div class="cartao-portal mb-4">
         <div class="row g-3 align-items-end">
-            <div class="col-12 col-md-7">
+            <div class="col-12 col-lg-6">
                 <label for="buscaTurma" class="rotulo-gestor">Buscar turma</label>
                 <input
                     type="search"
@@ -47,7 +47,7 @@
                     placeholder="Nome da turma ou ano letivo"
                 >
             </div>
-            <div class="col-12 col-sm-6 col-md-3">
+            <div class="col-12 col-sm-6 col-lg-3">
                 <label for="filtroSituacaoTurma" class="rotulo-gestor">Situação</label>
                 <select id="filtroSituacaoTurma" class="form-select campo-gestor">
                     <option value="">Todas as situações</option>
@@ -55,7 +55,7 @@
                     <option value="INATIVA">Inativa</option>
                 </select>
             </div>
-            <div class="col-12 col-sm-6 col-md-2">
+            <div class="col-12 col-sm-6 col-lg-3">
                 <a href="{% url 'academico:cadastrar_turma' %}" class="btn botao-acao-primario w-100">
                     Nova turma
                 </a>

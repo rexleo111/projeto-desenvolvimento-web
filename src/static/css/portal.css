@@ -28,6 +28,8 @@
     border-right: 2px solid var(--portal-azul-escuro);
     z-index: 1040;
     padding: 24px 12px;
+    overflow-y: auto;
+    scrollbar-width: thin;
 }
 
 .sidebar-topo {
@@ -135,6 +137,11 @@
     background-color: var(--portal-superficie);
     border-right: 2px solid var(--portal-azul-escuro);
     max-width: 248px;
+}
+
+.offcanvas-portal .sidebar-nav {
+    flex: 1 1 auto;
+    overflow-y: auto;
 }
 
 /* ===== Área Principal de Conteúdo ===== */
@@ -517,6 +524,11 @@
     background-color: #eaf2ff;
     border-color: var(--portal-azul-escuro);
     color: var(--portal-azul-escuro);
+}
+
+.botao-acao-primario.w-100,
+.botao-acao-secundario.w-100 {
+    min-width: 0;
 }
 
 .tabela-professor tbody td {
