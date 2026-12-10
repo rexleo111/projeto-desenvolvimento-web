@@ -21,72 +21,136 @@
     </div>
 
     <!-- Filtros -->
-    <div class="row g-3 mb-4">
-        <div class="col-12 col-md-6">
-            <label for="filtroTurmaRel" class="rotulo-gestor">Turma</label>
-            <select id="filtroTurmaRel" class="form-select select-pill-portal py-2">
-                <option value="">Selecione a turma</option>
-            </select>
-        </div>
-        <div class="col-12 col-md-6">
-            <label for="filtroDisciplinaRel" class="rotulo-gestor">Disciplina</label>
-            <select id="filtroDisciplinaRel" class="form-select select-pill-portal py-2">
-                <option value="">Selecione a disciplina</option>
-            </select>
-        </div>
-    </div>
-
-    <!-- Relatório de desempenho do aluno -->
-    <div class="cartao-portal mb-4">
-        <h3 class="cartao-agenda-titulo mb-3">Relatório de Desempenho do Aluno</h3>
-
-        <div class="d-flex flex-wrap gap-3 mb-4">
-            <select class="form-select select-pill-portal" style="max-width: 210px;" aria-label="Filtrar por discente">
-                <option value="" selected>Discente</option>
-                <option value="1">Nome discente 1</option>
-                <option value="2">Nome discente 2</option>
-                <option value="3">Nome discente 3</option>
-            </select>
-
-            <select class="form-select select-pill-portal" style="max-width: 180px;" aria-label="Filtrar por situação">
-                <option value="" selected>Situação</option>
-                <option value="aprovado">Aprovado</option>
-                <option value="reprovado">Reprovado</option>
-            </select>
-        </div>
-
-        <div class="table-responsive">
-            <table class="tabela-notas tabela-professor">
-                <thead>
-                    <tr>
-                        <th scope="col" class="col-discente">Discente</th>
-                        <th scope="col">Nota Final</th>
-                        <th scope="col">Porcentagem de Presença</th>
-                        <th scope="col">Situação do Aluno</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for numero in "123" %}
-                        <tr>
-                            <td class="col-discente">Nome discente {{ numero }}</td>
-                            <td>–</td>
-                            <td>
-                                <div class="progresso-relatorio-wrapper">
-                                    <div class="progresso-relatorio-trilha" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-                                        <div class="progresso-relatorio-barra progresso-azul" style="width: 0%;"></div>
-                                    </div>
-                                    <span class="small text-muted">–%</span>
-                                </div>
-                            </td>
-                            <td>
-                                <span class="badge-relatorio badge-relatorio-neutro">–</span>
-                            </td>
-                        </tr>
+    <form method="get" id="formFiltrosRelatorio">
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-md-6">
+                <label for="filtroTurmaRel" class="rotulo-gestor">Turma</label>
+                <select
+                    id="filtroTurmaRel"
+                    name="turma"
+                    class="form-select select-pill-portal py-2"
+                    onchange="this.form.submit()"
+                >
+                    <option value="">Todas as turmas</option>
+                    {% for t in turmas %}
+                        <option value="{{ t.id }}" {% if turma_id == t.id|stringformat:"s" %}selected{% endif %}>
+                            {{ t }}
+                        </option>
                     {% endfor %}
-                </tbody>
-            </table>
+                </select>
+            </div>
+            <div class="col-12 col-md-6">
+                <label for="filtroDisciplinaRel" class="rotulo-gestor">Disciplina</label>
+                <select
+                    id="filtroDisciplinaRel"
+                    name="disciplina"
+                    class="form-select select-pill-portal py-2"
+                    onchange="this.form.submit()"
+                >
+                    <option value="">Todas as disciplinas</option>
+                    {% for d in disciplinas %}
+                        <option value="{{ d.id }}" {% if disciplina_id == d.id|stringformat:"s" %}selected{% endif %}>
+                            {{ d.nome }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
         </div>
-    </div>
+
+        <!-- Relatório de desempenho do aluno -->
+        <div class="cartao-portal mb-4">
+            <h3 class="cartao-agenda-titulo mb-3">Relatório de Desempenho do Aluno</h3>
+
+            <div class="d-flex flex-wrap gap-3 mb-4">
+                <select
+                    name="aluno"
+                    class="form-select select-pill-portal"
+                    style="max-width: 240px;"
+                    aria-label="Filtrar por discente"
+                    onchange="this.form.submit()"
+                >
+                    <option value="">Todos os discentes</option>
+                    {% for discente in alunos_disponiveis %}
+                        <option value="{{ discente.id }}" {% if aluno_id == discente.id|stringformat:"s" %}selected{% endif %}>
+                            {{ discente.nome }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <select
+                    name="situacao"
+                    class="form-select select-pill-portal"
+                    style="max-width: 200px;"
+                    aria-label="Filtrar por situação"
+                    onchange="this.form.submit()"
+                >
+                    <option value="">Todas as situações</option>
+                    <option value="aprovado" {% if situacao_filtro == 'aprovado' %}selected{% endif %}>Aprovado</option>
+                    <option value="reprovado" {% if situacao_filtro == 'reprovado' %}selected{% endif %}>Reprovado</option>
+                    <option value="em_andamento" {% if situacao_filtro == 'em_andamento' %}selected{% endif %}>Em andamento</option>
+                </select>
+            </div>
+
+            <div class="table-responsive">
+                <table class="tabela-notas tabela-professor">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="col-discente">Discente</th>
+                            <th scope="col">Turma</th>
+                            <th scope="col">Média</th>
+                            <th scope="col">Porcentagem de Presença</th>
+                            <th scope="col">Situação do Aluno</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in desempenho_alunos %}
+                            <tr>
+                                <td class="col-discente fw-semibold">{{ item.aluno }}</td>
+                                <td>{{ item.turma }}</td>
+                                <td class="fw-semibold">
+                                    {% if item.nota_final is not None %}{{ item.nota_final }}{% else %}–{% endif %}
+                                </td>
+                                <td>
+                                    <div class="progresso-relatorio-wrapper">
+                                        <div
+                                            class="progresso-relatorio-trilha"
+                                            role="progressbar"
+                                            aria-valuenow="{% if item.frequencia is not None %}{{ item.frequencia|floatformat:0 }}{% else %}0{% endif %}"
+                                            aria-valuemin="0"
+                                            aria-valuemax="100"
+                                        >
+                                            <div
+                                                class="progresso-relatorio-barra progresso-azul"
+                                                style="width: {% if item.frequencia is not None %}{{ item.frequencia|floatformat:0 }}{% else %}0{% endif %}%;"
+                                            ></div>
+                                        </div>
+                                        <span class="small text-muted">
+                                            {% if item.frequencia is not None %}{{ item.frequencia }}%{% else %}–%{% endif %}
+                                        </span>
+                                    </div>
+                                </td>
+                                <td>
+                                    {% if item.situacao_cod == 'aprovado' %}
+                                        <span class="badge-status-ativo">{{ item.situacao_label }}</span>
+                                    {% elif item.situacao_cod == 'reprovado' %}
+                                        <span class="badge-status-inativo text-danger">{{ item.situacao_label }}</span>
+                                    {% else %}
+                                        <span class="badge-relatorio badge-relatorio-neutro">{{ item.situacao_label }}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">
+                                    Nenhum registro encontrado para os filtros selecionados.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </form>
 
     <!-- Relatório de desempenho da turma -->
     <div class="cartao-portal">
@@ -96,32 +160,60 @@
             <table class="tabela-notas tabela-professor">
                 <thead>
                     <tr>
-                        <th scope="col">Média de Notas<br>da Unidade 1</th>
-                        <th scope="col">Média de Notas<br>da Unidade 2</th>
-                        <th scope="col">Média de Notas<br>da Unidade 3</th>
+                        <th scope="col">Média de Notas<br>Parciais</th>
+                        <th scope="col">Média de Notas<br>Finais</th>
+                        <th scope="col">Média Geral<br>da Turma</th>
                         <th scope="col">Porcentagem de<br>Alunos Aprovados</th>
                         <th scope="col">Porcentagem de<br>Alunos Reprovados</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td class="fw-semibold">–</td>
-                        <td class="fw-semibold">–</td>
-                        <td class="fw-semibold">–</td>
+                        <td class="fw-semibold">
+                            {% if resumo_turma.media_parcial is not None %}{{ resumo_turma.media_parcial }}{% else %}–{% endif %}
+                        </td>
+                        <td class="fw-semibold">
+                            {% if resumo_turma.media_final is not None %}{{ resumo_turma.media_final }}{% else %}–{% endif %}
+                        </td>
+                        <td class="fw-semibold">
+                            {% if resumo_turma.media_geral is not None %}{{ resumo_turma.media_geral }}{% else %}–{% endif %}
+                        </td>
                         <td>
                             <div class="progresso-relatorio-wrapper">
-                                <div class="progresso-relatorio-trilha" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-                                    <div class="progresso-relatorio-barra progresso-verde" style="width: 0%;"></div>
+                                <div
+                                    class="progresso-relatorio-trilha"
+                                    role="progressbar"
+                                    aria-valuenow="{% if resumo_turma.pct_aprovados is not None %}{{ resumo_turma.pct_aprovados|floatformat:0 }}{% else %}0{% endif %}"
+                                    aria-valuemin="0"
+                                    aria-valuemax="100"
+                                >
+                                    <div
+                                        class="progresso-relatorio-barra progresso-verde"
+                                        style="width: {% if resumo_turma.pct_aprovados is not None %}{{ resumo_turma.pct_aprovados|floatformat:0 }}{% else %}0{% endif %}%;"
+                                    ></div>
                                 </div>
-                                <span class="small text-muted">–%</span>
+                                <span class="small text-muted">
+                                    {% if resumo_turma.pct_aprovados is not None %}{{ resumo_turma.pct_aprovados }}%{% else %}–%{% endif %}
+                                </span>
                             </div>
                         </td>
                         <td>
                             <div class="progresso-relatorio-wrapper">
-                                <div class="progresso-relatorio-trilha" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-                                    <div class="progresso-relatorio-barra progresso-vermelho" style="width: 0%;"></div>
+                                <div
+                                    class="progresso-relatorio-trilha"
+                                    role="progressbar"
+                                    aria-valuenow="{% if resumo_turma.pct_reprovados is not None %}{{ resumo_turma.pct_reprovados|floatformat:0 }}{% else %}0{% endif %}"
+                                    aria-valuemin="0"
+                                    aria-valuemax="100"
+                                >
+                                    <div
+                                        class="progresso-relatorio-barra progresso-vermelho"
+                                        style="width: {% if resumo_turma.pct_reprovados is not None %}{{ resumo_turma.pct_reprovados|floatformat:0 }}{% else %}0{% endif %}%;"
+                                    ></div>
                                 </div>
-                                <span class="small text-muted">–%</span>
+                                <span class="small text-muted">
+                                    {% if resumo_turma.pct_reprovados is not None %}{{ resumo_turma.pct_reprovados }}%{% else %}–%{% endif %}
+                                </span>
                             </div>
                         </td>
                     </tr>

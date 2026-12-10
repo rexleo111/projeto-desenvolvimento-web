@@ -31,23 +31,38 @@
 
     <h2 id="titulo-relatorios-alocacao" class="titulo-secao-portal mb-3">Relatórios de Alocação</h2>
 
-    <div class="cartao-portal mb-4">
+    <form method="get" class="cartao-portal mb-4">
         <div class="row g-3 align-items-end">
             <div class="col-12 col-sm-6">
                 <label for="tipoRelatorioAlocacao" class="rotulo-gestor">Tipo</label>
-                <select id="tipoRelatorioAlocacao" class="form-select campo-gestor">
-                    <option value="PROFESSOR" selected>Professores por disciplina</option>
-                    <option value="ALUNO">Alunos matriculados por turma</option>
+                <select
+                    id="tipoRelatorioAlocacao"
+                    name="tipo"
+                    class="form-select campo-gestor"
+                    onchange="this.form.submit()"
+                >
+                    <option value="PROFESSOR" {% if tipo == 'PROFESSOR' %}selected{% endif %}>Professores por disciplina</option>
+                    <option value="ALUNO" {% if tipo == 'ALUNO' %}selected{% endif %}>Alunos matriculados por turma</option>
                 </select>
             </div>
             <div class="col-12 col-sm-6">
                 <label for="filtroTurmaAloc" class="rotulo-gestor">Turma</label>
-                <select id="filtroTurmaAloc" class="form-select campo-gestor">
+                <select
+                    id="filtroTurmaAloc"
+                    name="turma"
+                    class="form-select campo-gestor"
+                    onchange="this.form.submit()"
+                >
                     <option value="">Todas as turmas</option>
+                    {% for t in turmas %}
+                        <option value="{{ t.id }}" {% if turma_id == t.id|stringformat:"s" %}selected{% endif %}>
+                            {{ t }}
+                        </option>
+                    {% endfor %}
                 </select>
             </div>
         </div>
-    </div>
+    </form>
 
     <div class="tabela-gestor-wrapper">
         <div class="table-responsive">
@@ -62,11 +77,27 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td colspan="5" class="text-center text-muted py-4">
-                            Nenhuma alocação para exibir.
-                        </td>
-                    </tr>
+                    {% for item in registros %}
+                        <tr>
+                            <td class="fw-semibold">{{ item.nome }}</td>
+                            <td>{{ item.perfil }}</td>
+                            <td>{{ item.turma }}</td>
+                            <td>{{ item.disciplina }}</td>
+                            <td>
+                                {% if item.ativo %}
+                                    <span class="badge-status-ativo">Ativo</span>
+                                {% else %}
+                                    <span class="badge-status-inativo">Inativo</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">
+                                Nenhuma alocação para exibir.
+                            </td>
+                        </tr>
+                    {% endfor %}
                 </tbody>
             </table>
         </div>
