@@ -1,7 +1,7 @@
 # Colégio Novo Mundo
 
 [![Status](https://img.shields.io/badge/status-[em_desenvolvimento]-yellow)]()
-[![Versão](https://img.shields.io/badge/versão-[0.11.0]-blue)]()
+[![Versão](https://img.shields.io/badge/versão-[0.14.0]-blue)]()
 [![Licença](https://img.shields.io/badge/licença-[acadêmica]-lightgrey)]()
 
 **Instituição:** Centro Universitário de Brasília (UniCEUB)<br>
@@ -98,10 +98,10 @@ A implementação de uma solução web desenvolvida em Python com o ecossistema 
 | Cadastro de usuários          | UC10, UC11, UC12 | Cadastro de alunos, professores e coordenadores                                                                     | Concluída    |
 | Manutenção de usuários        | UC13, UC14       | Edição e inativação de usuários (sem exclusão, para preservar o histórico)                                          | Concluída    |
 | Cadastro de disciplinas       | UC15             | Cadastro das disciplinas oferecidas                                                                                 | Concluída    |
-| Organização de turmas         | UC16             | Criação de turmas e alocação de disciplinas, professores e horários                                                 | Em andamento |
-| Matrícula                     | UC17             | Matrícula de alunos ativos em turmas ativas                                                                         | Em andamento |
+| Organização de turmas         | UC16             | Criação de turmas e alocação de disciplinas, professores e horários                                                 | Concluída    |
+| Matrícula                     | UC17             | Matrícula de alunos ativos em turmas ativas                                                                         | Concluída    |
 | Relatório de rendimento       | UC18             | Relatório consolidado de médias e frequência dos alunos de uma turma                                                | Em andamento |
-| API REST própria              | Sem caso de uso  | Endpoints autenticados para consulta de dados de turmas, alunos e notas (Django REST Framework)                     | Planejada    |
+| API REST própria              | Sem caso de uso  | Endpoints autenticados para consulta de dados de turmas, alunos e notas (Django REST Framework)                     | Concluída    |
 | Consulta de CEP (API externa) | Sem caso de uso  | Preenchimento automático do endereço no cadastro de usuários a partir do CEP                                        | Concluída    |
 
 ### Requisitos não funcionais
@@ -127,7 +127,7 @@ A implementação de uma solução web desenvolvida em Python com o ecossistema 
 | Tela                     | Perfil    | Descrição                                                                                                  |
 | ------------------------ | --------- | ---------------------------------------------------------------------------------------------------------- |
 | **Login e Autenticação** | Geral     | Porta de entrada do sistema com direcionamento seguro e exclusivo para o painel de cada usuário.           |
-| **Painel de Relatórios** | Gestor    | Visão macro do rendimento da escola, com filtros globais de cursos, turmas e disciplinas.                  |
+| **Painel de Relatórios** | Gestor    | Visão macro do rendimento da escola, com filtros globais de turmas e disciplinas.                          |
 | **Cadastro de Usuários** | Gestor    | Interface de matrícula e registros, contando com o preenchimento automático de endereço via API (ViaCEP).  |
 | **Diário de Classe**     | Professor | Ambiente operacional do docente para registro de notas, frequências aula a aula e observações pedagógicas. |
 | **Dashboard Acadêmico**  | Aluno     | Portal para o estudante consultar seu boletim atualizado, horários e percentual de assiduidade.            |
@@ -142,7 +142,7 @@ A implementação de uma solução web desenvolvida em Python com o ecossistema 
 | ------------------ | ---------------------------------------- | -------------- |
 | Linguagem          | Python                                   | 3.12+          |
 | Frontend           | Django Templates, HTML5, CSS3, Bootstrap | Bootstrap 5.3  |
-| Backend            | Django, Requests (integração ViaCEP)     | 6.1.4 / 2.34.2 |
+| Backend            | Django, Django REST Framework, Requests  | 6.1.4 / 3.16.1 / 2.34.2 |
 | Banco de dados     | SQLite                                   | 3              |
 | Testes e segurança | Django TestCase, Bandit (SAST)           | —              |
 | Outras ferramentas | Git, GitHub, Figma, Draw.io              | —              |
@@ -240,6 +240,8 @@ Documentação completa da API: [`docs/API/Contrato Inicial da API - Proj Web.do
 │   │   └── Planejamento - Proj Web.docx.pdf            # Responsáveis, backlog, marcos e riscos
 │   ├── prototipo/
 │   │   └── README.md                                   # Identidade visual e link do Figma
+│   ├── seguranca/
+│   │   └── relatorio-seguranca.md                      # Relatório de análises SAST (Bandit) e DAST
 │   └── visao/
 │       └── documento_de_visao.md                       # Documento de Visão
 ├── images/                                             # Figuras da documentação geral do repositório
@@ -247,8 +249,9 @@ Documentação completa da API: [`docs/API/Contrato Inicial da API - Proj Web.do
     ├── manage.py                                       # Utilitário de linha de comando do Django
     ├── config/                                         # Configurações globais e rotas raiz
     ├── usuarios/                                       # Perfis, autenticação, CRUD de usuários e consulta ViaCEP
-    ├── academico/                                      # CRUD de disciplinas e turmas, matrículas e portais
+    ├── academico/                                      # CRUD de disciplinas/turmas, alocações, matrículas e portais
     ├── avaliacoes/                                     # Notas, frequências e observações pedagógicas
+    ├── api/                                            # Endpoints REST autenticados (DRF), serializers e testes
     ├── templates/                                      # Templates base compartilhados (base.html, base_portal.html, messages.html)
     └── static/                                         # CSS e ícones compartilhados dos portais
 ```
@@ -261,9 +264,10 @@ Documentação completa da API: [`docs/API/Contrato Inicial da API - Proj Web.do
 | `docs/modelagem/classes/`        | Diagrama de classes do domínio                                               |
 | `docs/planejamento/`             | Planejamento do projeto: responsáveis, backlog, estratégia, marcos e riscos  |
 | `docs/prototipo/`                | Identidade visual, paleta de cores, tipografia e acesso ao protótipo Figma   |
+| `docs/seguranca/`                | Relatórios de verificação de segurança (SAST e DAST)                         |
 | `docs/visao/`                    | Documento de Visão: contexto, objetivos, escopo, restrições e riscos         |
 | `images/`                        | Figuras da documentação geral do repositório                                 |
-| `src/`                           | Aplicação web Django (apps `config`, `usuarios`, `academico`, `avaliacoes`)  |
+| `src/`                           | Aplicação web Django (apps `config`, `usuarios`, `academico`, `avaliacoes`, `api`) |
 
 ---
 
@@ -362,7 +366,7 @@ Este repositório segue a política de uso de IA da disciplina (semáforo pedag�
 
 - **Houve uso de IA neste projeto?** Sim
 - **Ferramentas utilizadas:** Claude, Gemini
-- **Finalidade:** Revisão de texto, formatação de documentos, geração de exemplos, tirar dúvidas de modelagem
+- **Finalidade:** Construção de front-end, revisão de texto, formatação de documentos, geração de exemplos, tirar dúvidas de modelagem
 - **O que NÃO foi delegado à IA:** Processo de definição de arquitetura, modelagem, parte central do conteúdo dos documentos
 
 ---
@@ -400,7 +404,9 @@ Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exempl
 
 | Versão   | Data       | Descrição                                                                              |
 | -------- | ---------- | -------------------------------------------------------------------------------------- |
-| `0.12.0` | 09/12/2026 | Implementa API REST própria com autenticação por token e endpoints de turmas e boletim |
+| `0.14.0` | 10/12/2026 | Implementa API REST própria com autenticação por token e inclui relatório de segurança |
+| `0.13.0` | 10/12/2026 | Adiciona matrícula de alunos em turmas, reativação de usuários e telas finais do gestor |
+| `0.12.0` | 10/12/2026 | Adiciona alocação de professores em disciplinas e cadastro de horários de aula         |
 | `0.11.0` | 09/12/2026 | Adiciona portal do gestor e integra CRUDs de usuários, disciplinas e turmas            |
 | `0.10.0` | 09/12/2026 | Adiciona CRUD de turmas no app acadêmico                                               |
 | `0.9.0`  | 09/12/2026 | Adiciona CRUD de disciplinas no app acadêmico                                          |
@@ -414,7 +420,7 @@ Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exempl
 | `0.2.0`  | 08/12/2026 | Adiciona models do app acadêmico                                                       |
 | `0.1.0`  | 08/12/2026 | Cria projeto Django e models de usuário                                                |
 | `0.0.7`  | 09/10/2026 | Adiciona documentação do protótipo e atualiza README                                   |
-| `0.0.6`  | 09/10/2026 | Adicionar Modelo Lógico earquitetura da aplicaçao                                      |
+| `0.0.6`  | 09/10/2026 | Adicionar Modelo Lógico e arquitetura da aplicação                                     |
 | `0.0.5`  | 08/10/2026 | Adicionar planejamento                                                                 |
 | `0.0.4`  | 08/10/2026 | Adicionar contrato inicial da API                                                      |
 | `0.0.3`  | 08/10/2026 | Adicionar plano de integração externa com api do Via CEP                               |
@@ -427,16 +433,17 @@ Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exempl
 
 ### Problemas conhecidos
 
-- Os três portais (Aluno, Professor e Gestor) já possuem front-end estruturado e os CRUDs de usuários, disciplinas e turmas já estão integrados ao banco; ainda faltam integrar alocações/matrículas, lançamentos do professor e consultas dinâmicas do aluno.
-- A API REST própria (Django REST Framework) e o deploy em produção com HTTPS ainda estão pendentes.
+- Os três portais (Aluno, Professor e Gestor) já possuem front-end estruturado; os cadastros da coordenação (usuários, disciplinas, turmas, alocações de professores, horários e matrículas) e a API REST já estão integrados ao banco, restando integrar lançamentos do professor, consultas dinâmicas do aluno e relatórios.
+- O deploy em produção com HTTPS ainda está pendente.
 
 ### Roadmap
 
 - [x] Documentação da Fase 1 completa no repositório.
 - [x] Projeto Django criado, com os models e o login funcionando.
-- [ ] Cadastros de usuários, disciplinas, turmas e matrícula.
-- [ ] Portais do professor e do aluno, relatório de rendimento e API REST.
-- [ ] Sistema publicado com HTTPS e análises de segurança feitas.
+- [x] Cadastros de usuários, disciplinas, turmas, alocações e matrícula.
+- [x] API REST própria com autenticação por token e testes automatizados.
+- [ ] Portais do professor e do aluno e relatório de rendimento integrados ao banco.
+- [ ] Sistema publicado com HTTPS e validação final de segurança.
 - [ ] Correções finais e apresentação da Fase 2.
 
 ---
