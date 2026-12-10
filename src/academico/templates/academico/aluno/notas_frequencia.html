@@ -1,11 +1,25 @@
 {% extends "academico/aluno/base_aluno.html" %}
 
-{% block title %}Unidade Curricular – Notas e Frequência{% endblock %}
+{% block title %}{% if disciplina_atual %}{{ disciplina_atual.disciplina.nome }}{% else %}Boletim Escolar{% endif %} – Notas e Frequência{% endblock %}
 
 {% block aluno_content %}
 <section aria-labelledby="titulo-disciplina-notas">
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
-        <h2 id="titulo-disciplina-notas" class="titulo-secao-portal mb-0">Unidade Curricular X</h2>
+        <div>
+            <h2 id="titulo-disciplina-notas" class="titulo-secao-portal mb-1">
+                {% if disciplina_atual %}
+                    {{ disciplina_atual.disciplina.nome }}
+                {% else %}
+                    Boletim Escolar
+                {% endif %}
+            </h2>
+            {% if disciplina_atual %}
+                <p class="text-muted small mb-0">Prof. {{ disciplina_atual.professor.nome }} – {{ matricula.turma }}</p>
+            {% elif matricula %}
+                <p class="text-muted small mb-0">{{ matricula.turma }} – Notas, médias e frequência por disciplina</p>
+            {% endif %}
+        </div>
+
         <a href="{% url 'academico:aluno_inicio' %}" class="botao-voltar-portal">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="15 18 9 12 15 6"></polyline>
@@ -14,20 +28,41 @@
         </a>
     </div>
 
-    <div class="d-flex flex-wrap gap-3 mb-4" role="tablist" aria-label="Seções da unidade curricular">
-        <a
-            href="{% url 'academico:aluno_conteudo' %}"
-            class="aba-disciplina"
-        >
-            Conteúdo
-        </a>
-        <a
-            href="{% url 'academico:aluno_notas' %}"
-            class="aba-disciplina ativa"
-            aria-current="page"
-        >
-            Notas e Frequência
-        </a>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div class="d-flex flex-wrap gap-3" role="tablist" aria-label="Seções da unidade curricular">
+            <a
+                href="{% url 'academico:aluno_conteudo' %}{% if disciplina_atual %}?disciplina={{ disciplina_atual.id }}{% endif %}"
+                class="aba-disciplina"
+            >
+                Conteúdo
+            </a>
+            <a
+                href="{% url 'academico:aluno_notas' %}{% if disciplina_atual %}?disciplina={{ disciplina_atual.id }}{% endif %}"
+                class="aba-disciplina ativa"
+                aria-current="page"
+            >
+                Notas e Frequência
+            </a>
+        </div>
+
+        {% if turma_disciplinas %}
+            <form method="get" class="d-flex align-items-center gap-2">
+                <label for="seletorDisciplinaNotas" class="visually-hidden">Filtrar por disciplina</label>
+                <select
+                    id="seletorDisciplinaNotas"
+                    name="disciplina"
+                    class="form-select select-pill-portal py-2"
+                    onchange="this.form.submit()"
+                >
+                    <option value="">Todas as disciplinas</option>
+                    {% for td in turma_disciplinas %}
+                        <option value="{{ td.id }}" {% if disciplina_atual and disciplina_atual.id == td.id %}selected{% endif %}>
+                            {{ td.disciplina.nome }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </form>
+        {% endif %}
     </div>
 
     <div class="cartao-tabela-notas">
@@ -35,25 +70,71 @@
             <table class="tabela-notas">
                 <thead>
                     <tr>
-                        <th scope="col">Unidade 1</th>
-                        <th scope="col">Unidade 2</th>
-                        <th scope="col">Unidade 3</th>
-                        <th scope="col">Reposição</th>
+                        <th scope="col">Disciplina</th>
+                        <th scope="col">Notas Parciais</th>
                         <th scope="col">Nota Final</th>
+                        <th scope="col">Média</th>
                         <th scope="col">Frequência (%)</th>
                         <th scope="col">Situação</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>–</td>
-                        <td>–</td>
-                        <td>–</td>
-                        <td>–</td>
-                        <td>–</td>
-                        <td>–</td>
-                        <td>–</td>
-                    </tr>
+                    {% for item in boletim %}
+                        <tr>
+                            <td class="fw-semibold text-start px-3">
+                                <div>{{ item.turma_disciplina.disciplina.nome }}</div>
+                                <div class="small text-muted fw-normal">Prof. {{ item.turma_disciplina.professor.nome }}</div>
+                            </td>
+                            <td>
+                                {% if item.notas_parciais %}
+                                    {% for valor in item.notas_parciais %}
+                                        {{ valor }}{% if not forloop.last %}, {% endif %}
+                                    {% endfor %}
+                                {% else %}
+                                    –
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if item.notas_finais %}
+                                    {% for valor in item.notas_finais %}
+                                        {{ valor }}{% if not forloop.last %}, {% endif %}
+                                    {% endfor %}
+                                {% else %}
+                                    –
+                                {% endif %}
+                            </td>
+                            <td class="fw-semibold">
+                                {% if item.media is not None %}{{ item.media }}{% else %}–{% endif %}
+                            </td>
+                            <td>
+                                {% if item.frequencia is not None %}
+                                    {{ item.frequencia }}%
+                                    <div class="small text-muted fw-normal">{{ item.total_aulas }} aula{% if item.total_aulas != 1 %}s{% endif %}</div>
+                                {% else %}
+                                    –
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if item.situacao == 'Aprovado' %}
+                                    <span class="badge-status-ativo">Aprovado</span>
+                                {% elif item.situacao == 'Reprovado' %}
+                                    <span class="badge-status-inativo text-danger">Reprovado</span>
+                                {% else %}
+                                    <span class="badge-relatorio badge-relatorio-neutro">Em andamento</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4 fw-normal">
+                                {% if matricula %}
+                                    Nenhuma disciplina alocada para a turma {{ matricula.turma }}.
+                                {% else %}
+                                    Você ainda não está matriculado em nenhuma turma.
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
                 </tbody>
             </table>
         </div>

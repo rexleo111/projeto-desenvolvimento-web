@@ -4,32 +4,83 @@
 {% block title %}Portal do Aluno – Colégio Novo Mundo{% endblock %}
 
 {% block aluno_content %}
-<section aria-labelledby="titulo-unidades-curriculares">
+<section aria-labelledby="titulo-unidades-curriculares" class="mb-4">
     <h2 id="titulo-unidades-curriculares" class="titulo-secao-portal">Minhas Unidades Curriculares</h2>
 
-    <div class="row row-cols-1 row-cols-md-2 g-4">
-        {% for numero in "123456" %}
-            <div class="col">
-                <article class="cartao-disciplina">
-                    <div>
-                        <h3 class="disciplina-titulo">Unidade Curricular {{ numero }}</h3>
-                        <p class="disciplina-professor">Prof. nome do professor</p>
-                    </div>
+    {% if turma_disciplinas %}
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            {% for td in turma_disciplinas %}
+                <div class="col">
+                    <article class="cartao-disciplina">
+                        <div>
+                            <h3 class="disciplina-titulo">{{ td.disciplina.nome }}</h3>
+                            <p class="disciplina-professor mb-2">Prof. {{ td.professor.nome }}</p>
 
-                    <div class="disciplina-acoes">
-                        <a href="{% url 'academico:aluno_conteudo' %}" class="disciplina-link">
-                            <img src="{% static 'img/portal/icone-conteudo.svg' %}" alt="" class="disciplina-link-icone">
-                            <span>Conteúdo</span>
-                        </a>
+                            {% if td.horarios.all %}
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                    {% for horario in td.horarios.all %}
+                                        <span class="badge-relatorio badge-relatorio-neutro">
+                                            {{ horario.get_dia_semana_display }} {{ horario.hora_inicio|time:"H:i" }}–{{ horario.hora_fim|time:"H:i" }}
+                                        </span>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
 
-                        <a href="{% url 'academico:aluno_notas' %}" class="disciplina-link">
-                            <img src="{% static 'img/portal/icone-notas.svg' %}" alt="" class="disciplina-link-icone">
-                            <span>Notas e Frequência</span>
-                        </a>
-                    </div>
-                </article>
-            </div>
-        {% endfor %}
+                        <div class="disciplina-acoes">
+                            <a href="{% url 'academico:aluno_conteudo' %}?disciplina={{ td.id }}" class="disciplina-link">
+                                <img src="{% static 'img/portal/icone-conteudo.svg' %}" alt="" class="disciplina-link-icone">
+                                <span>Conteúdo</span>
+                            </a>
+
+                            <a href="{% url 'academico:aluno_notas' %}?disciplina={{ td.id }}" class="disciplina-link">
+                                <img src="{% static 'img/portal/icone-notas.svg' %}" alt="" class="disciplina-link-icone">
+                                <span>Notas e Frequência</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="cartao-portal text-center text-muted py-4">
+            {% if matricula %}
+                Nenhuma disciplina alocada para a turma <strong>{{ matricula.turma }}</strong> até o momento.
+            {% else %}
+                Você ainda não está matriculado em nenhuma turma.
+            {% endif %}
+        </div>
+    {% endif %}
+</section>
+
+{% if grade_horaria %}
+<section aria-labelledby="titulo-grade-horaria" class="mt-4">
+    <h2 id="titulo-grade-horaria" class="titulo-secao-portal">Grade Horária</h2>
+
+    <div class="tabela-gestor-wrapper">
+        <div class="table-responsive">
+            <table class="tabela-gestor">
+                <thead>
+                    <tr>
+                        <th scope="col">Dia da semana</th>
+                        <th scope="col">Horário</th>
+                        <th scope="col">Disciplina</th>
+                        <th scope="col">Professor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for horario in grade_horaria %}
+                        <tr>
+                            <td class="fw-semibold">{{ horario.get_dia_semana_display }}</td>
+                            <td>{{ horario.hora_inicio|time:"H:i" }} – {{ horario.hora_fim|time:"H:i" }}</td>
+                            <td>{{ horario.turma_disciplina.disciplina.nome }}</td>
+                            <td>{{ horario.turma_disciplina.professor.nome }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
 </section>
+{% endif %}
 {% endblock %}
