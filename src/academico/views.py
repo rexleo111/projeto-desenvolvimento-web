@@ -348,14 +348,168 @@ def reativar_turma(request, id):
 def coordenacao_alocacoes_relatorios(request):
     if request.user.perfil != 'COORDENADOR':
         return acesso_negado(request)
-    return render(request, 'academico/coordenacao/alocacoes_relatorios.html')
+
+    tipo = request.GET.get('tipo', 'PROFESSOR')
+    if tipo not in ('PROFESSOR', 'ALUNO'):
+        tipo = 'PROFESSOR'
+    turma_id = request.GET.get('turma', '')
+    turmas = Turma.objects.all()
+    registros = []
+
+    if tipo == 'ALUNO':
+        matriculas = Matricula.objects.select_related('aluno', 'turma')
+        if turma_id:
+            matriculas = matriculas.filter(turma_id=turma_id)
+        for mat in matriculas:
+            registros.append({
+                'nome': mat.aluno.nome,
+                'perfil': 'Aluno',
+                'turma': str(mat.turma),
+                'disciplina': 'Todas as disciplinas da turma',
+                'ativo': mat.turma.ativa and mat.aluno.is_active,
+            })
+    else:
+        alocacoes = TurmaDisciplina.objects.select_related('turma', 'disciplina', 'professor')
+        if turma_id:
+            alocacoes = alocacoes.filter(turma_id=turma_id)
+        for aloc in alocacoes:
+            registros.append({
+                'nome': aloc.professor.nome,
+                'perfil': 'Professor',
+                'turma': str(aloc.turma),
+                'disciplina': aloc.disciplina.nome,
+                'ativo': aloc.turma.ativa and aloc.professor.is_active,
+            })
+
+    return render(
+        request,
+        'academico/coordenacao/alocacoes_relatorios.html',
+        {
+            'tipo': tipo,
+            'turma_id': turma_id,
+            'turmas': turmas,
+            'registros': registros,
+        },
+    )
 
 
 @login_required(login_url='usuarios:login')
 def coordenacao_relatorios(request):
     if request.user.perfil != 'COORDENADOR':
         return acesso_negado(request)
-    return render(request, 'academico/coordenacao/relatorios.html')
+
+    turma_id = request.GET.get('turma', '')
+    disciplina_id = request.GET.get('disciplina', '')
+    aluno_id = request.GET.get('aluno', '')
+    situacao_filtro = request.GET.get('situacao', '')
+
+    turmas = Turma.objects.all()
+    if turma_id:
+        disciplinas = Disciplina.objects.filter(turma_disciplinas__turma_id=turma_id).distinct()
+    else:
+        disciplinas = Disciplina.objects.all()
+
+    matriculas = Matricula.objects.select_related('aluno', 'turma').prefetch_related(
+        'notas',
+        'frequencias',
+        'turma__turma_disciplinas__disciplina',
+    )
+    if turma_id:
+        matriculas = matriculas.filter(turma_id=turma_id)
+
+    alunos_disponiveis = []
+    ids_vistos = set()
+    for mat in matriculas:
+        if mat.aluno_id not in ids_vistos:
+            ids_vistos.add(mat.aluno_id)
+            alunos_disponiveis.append(mat.aluno)
+
+    desempenho_alunos = []
+    notas_parciais_turma = []
+    notas_finais_turma = []
+    medias_turma = []
+    total_avaliados = 0
+    total_aprovados = 0
+    total_reprovados = 0
+
+    for mat in matriculas:
+        tds = list(mat.turma.turma_disciplinas.all())
+        if disciplina_id:
+            tds = [td for td in tds if str(td.disciplina_id) == str(disciplina_id)]
+
+        medias_aluno = []
+        frequencias_aluno = []
+        for td in tds:
+            notas_td = mat.notas.filter(turma_disciplina=td)
+            for nota in notas_td:
+                if nota.tipo == 'PARCIAL':
+                    notas_parciais_turma.append(float(nota.valor))
+                elif nota.tipo == 'FINAL':
+                    notas_finais_turma.append(float(nota.valor))
+
+            media = mat.calcular_media(td)
+            freq = mat.calcular_frequencia(td)
+            if media is not None:
+                medias_aluno.append(float(media))
+            if freq is not None:
+                frequencias_aluno.append(float(freq))
+
+        nota_final = round(sum(medias_aluno) / len(medias_aluno), 2) if medias_aluno else None
+        frequencia = round(sum(frequencias_aluno) / len(frequencias_aluno), 1) if frequencias_aluno else None
+
+        if nota_final is None:
+            situacao_cod = 'em_andamento'
+            situacao_label = 'Em andamento'
+        elif nota_final >= 6 and (frequencia is None or frequencia >= 75):
+            situacao_cod = 'aprovado'
+            situacao_label = 'Aprovado'
+            total_avaliados += 1
+            total_aprovados += 1
+            medias_turma.append(nota_final)
+        else:
+            situacao_cod = 'reprovado'
+            situacao_label = 'Reprovado'
+            total_avaliados += 1
+            total_reprovados += 1
+            medias_turma.append(nota_final)
+
+        if aluno_id and str(mat.aluno_id) != str(aluno_id):
+            continue
+        if situacao_filtro and situacao_cod != situacao_filtro:
+            continue
+
+        desempenho_alunos.append({
+            'aluno': mat.aluno.nome,
+            'turma': str(mat.turma),
+            'nota_final': nota_final,
+            'frequencia': frequencia,
+            'situacao_cod': situacao_cod,
+            'situacao_label': situacao_label,
+        })
+
+    resumo_turma = {
+        'media_parcial': round(sum(notas_parciais_turma) / len(notas_parciais_turma), 2) if notas_parciais_turma else None,
+        'media_final': round(sum(notas_finais_turma) / len(notas_finais_turma), 2) if notas_finais_turma else None,
+        'media_geral': round(sum(medias_turma) / len(medias_turma), 2) if medias_turma else None,
+        'pct_aprovados': round(total_aprovados * 100 / total_avaliados, 1) if total_avaliados else None,
+        'pct_reprovados': round(total_reprovados * 100 / total_avaliados, 1) if total_avaliados else None,
+    }
+
+    return render(
+        request,
+        'academico/coordenacao/relatorios.html',
+        {
+            'turmas': turmas,
+            'disciplinas': disciplinas,
+            'alunos_disponiveis': alunos_disponiveis,
+            'turma_id': turma_id,
+            'disciplina_id': disciplina_id,
+            'aluno_id': aluno_id,
+            'situacao_filtro': situacao_filtro,
+            'desempenho_alunos': desempenho_alunos,
+            'resumo_turma': resumo_turma,
+        },
+    )
 
 @login_required(login_url='usuarios:login')
 def alocar_professor(request):
