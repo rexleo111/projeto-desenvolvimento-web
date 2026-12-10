@@ -1,7 +1,6 @@
 from django import forms
 
-from .models import Disciplina, HorarioAula, Turma, TurmaDisciplina
-
+from .models import Disciplina, HorarioAula, Matricula, Turma, TurmaDisciplina
 
 class DisciplinaForm(forms.ModelForm):
     class Meta:
@@ -106,3 +105,33 @@ class HorarioAulaForm(forms.ModelForm):
             'hora_inicio': 'Hora de início',
             'hora_fim': 'Hora de fim',
         }
+        
+class MatriculaForm(forms.ModelForm):
+    class Meta:
+        model = Matricula
+        fields = ['turma', 'aluno']
+        widgets = {
+            'turma': forms.Select(attrs={'class': 'form-select campo-gestor'}),
+            'aluno': forms.Select(attrs={'class': 'form-select campo-gestor'}),
+        }
+        labels = {
+            'turma': 'Turma',
+            'aluno': 'Aluno',
+        }
+
+    def clean_turma(self):
+        turma = self.cleaned_data['turma']
+        if not turma.ativa:
+            raise forms.ValidationError('Não é possível matricular em uma turma inativa.')
+        return turma
+
+    def clean_aluno(self):
+        aluno = self.cleaned_data['aluno']
+        if not aluno.is_active:
+            raise forms.ValidationError('Este aluno está inativo.')
+        turma = self.cleaned_data.get('turma')
+        if turma:
+            repetida = Matricula.objects.filter(turma=turma, aluno=aluno).exclude(pk=self.instance.pk)
+            if repetida.exists():
+                raise forms.ValidationError('Este aluno já está matriculado nesta turma.')
+        return aluno
