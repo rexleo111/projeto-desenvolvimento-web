@@ -17,7 +17,7 @@
     min-height: 100vh;
 }
 
-/* ===== Sidebar Desktop (mais fina, com ícones compactos e rótulos visíveis) ===== */
+/* ===== Sidebar Desktop ===== */
 .sidebar-portal {
     position: fixed;
     top: 0;
@@ -104,7 +104,7 @@
     flex: 1 1 auto;
 }
 
-/* ===== Barra e Offcanvas Mobile (< 992px) ===== */
+/* ===== Barra e Offcanvas Mobile ===== */
 .barra-mobile-portal {
     background-color: var(--portal-superficie);
     border-bottom: 2px solid var(--portal-azul-escuro);
@@ -144,7 +144,7 @@
     overflow-y: auto;
 }
 
-/* ===== Área Principal de Conteúdo ===== */
+/* ===== Conteúdo Principal ===== */
 .area-principal-portal {
     padding: 24px 16px 44px;
 }
@@ -260,7 +260,7 @@
     color: var(--portal-azul-escuro);
 }
 
-/* ===== Cards de Unidades Curriculares ===== */
+/* ===== Cards de Disciplinas ===== */
 .cartao-disciplina {
     background-color: var(--portal-superficie);
     border-radius: 20px;
@@ -324,7 +324,7 @@
     object-fit: contain;
 }
 
-/* ===== Abas Pill (Conteúdo / Notas e Frequência) ===== */
+/* ===== Abas de Navegação ===== */
 .aba-disciplina {
     display: inline-flex;
     align-items: center;
@@ -436,7 +436,7 @@
     padding-bottom: 32px;
 }
 
-/* ===== Componentes do Portal do Professor ===== */
+/* ===== Portal do Professor ===== */
 .aba-professor {
     min-width: 175px;
     padding: 10px 20px;
@@ -641,7 +641,7 @@
     color: var(--portal-azul-escuro);
 }
 
-/* Barras de progresso e badges dos Relatórios */
+/* Progresso e badges dos relatórios */
 .progresso-relatorio-wrapper {
     display: inline-flex;
     align-items: center;
@@ -690,7 +690,7 @@
     color: var(--portal-azul-escuro);
 }
 
-/* ===== Componentes do Portal do Gestor / Coordenação ===== */
+/* ===== Portal do Gestor ===== */
 .cartao-atalho-gestor {
     background-color: var(--portal-superficie);
     border-radius: 20px;

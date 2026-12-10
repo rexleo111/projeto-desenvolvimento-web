@@ -8,7 +8,7 @@
 {% endblock %}
 
 {% block content %}
-<!-- Barra superior mobile com botão para abrir o menu lateral (Bootstrap Offcanvas) -->
+<!-- Barra superior mobile -->
 <header class="barra-mobile-portal d-flex d-lg-none align-items-center justify-content-between">
     <div class="d-flex align-items-center gap-3">
         <button
@@ -69,7 +69,7 @@
     </nav>
 </div>
 
-<!-- Sidebar Desktop (fina, com ícone + nome da página sempre visíveis) -->
+<!-- Sidebar Desktop -->
 <aside class="sidebar-portal d-none d-lg-flex flex-column" aria-label="Menu lateral">
     <div class="sidebar-topo">
         <a href="{% block logo_url %}{% url 'academico:aluno_inicio' %}{% endblock %}" aria-label="Página inicial do Colégio Novo Mundo">
@@ -90,7 +90,7 @@
     </nav>
 </aside>
 
-<!-- Área de conteúdo principal -->
+<!-- Conteúdo principal -->
 <main class="area-principal-portal">
     <div class="container-portal">
         <header class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-1">
