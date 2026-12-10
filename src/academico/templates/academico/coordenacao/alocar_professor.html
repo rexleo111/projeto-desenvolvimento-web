@@ -1,0 +1,25 @@
+{% extends "academico/coordenacao/base_coordenacao.html" %}
+
+{% block title %}Alocar Professor – Portal do Gestor{% endblock %}
+
+{% block gestor_content %}
+<h2>Alocar professor</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Alocar</button>
+</form>
+
+<h3>Alocações cadastradas</h3>
+<ul>
+    {% for alocacao in alocacoes %}
+        <li>
+            {{ alocacao.turma }} -- {{ alocacao.disciplina }} -- {{ alocacao.professor }}
+            -- <a href="{% url 'academico:cadastrar_horario' alocacao.id %}">Horários</a>
+        </li>
+    {% empty %}
+        <li>Nenhuma alocação cadastrada.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

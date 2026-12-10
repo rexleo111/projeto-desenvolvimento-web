@@ -1,0 +1,30 @@
+{% extends "academico/coordenacao/base_coordenacao.html" %}
+
+{% block title %}Horários – Portal do Gestor{% endblock %}
+
+{% block gestor_content %}
+<h2 class="titulo-secao-portal">Horários</h2>
+<p>{{ alocacao.turma }} – {{ alocacao.disciplina }} – Prof. {{ alocacao.professor }}</p>
+
+<div class="cartao-portal mb-4">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn botao-acao-primario">Adicionar horário</button>
+    </form>
+</div>
+
+<h2 class="titulo-secao-portal">Horários cadastrados</h2>
+
+<div class="cartao-portal mb-4">
+    <ul class="mb-0">
+        {% for horario in horarios %}
+            <li>{{ horario }}</li>
+        {% empty %}
+            <li>Nenhum horário cadastrado.</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<a href="{% url 'academico:alocar_professor' %}">Voltar para alocações</a>
+{% endblock %}

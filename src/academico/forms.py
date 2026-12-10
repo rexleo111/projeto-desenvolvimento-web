@@ -1,5 +1,6 @@
 from django import forms
-from .models import Disciplina, Turma
+
+from .models import Disciplina, HorarioAula, Turma, TurmaDisciplina
 
 
 class DisciplinaForm(forms.ModelForm):
@@ -52,3 +53,56 @@ class TurmaForm(forms.ModelForm):
             if repetida.exists():
                 raise forms.ValidationError('Já existe uma turma com este nome neste ano letivo.')
         return cleaned_data
+
+
+class TurmaDisciplinaForm(forms.ModelForm):
+    class Meta:
+        model = TurmaDisciplina
+        fields = ['turma', 'disciplina', 'professor']
+        widgets = {
+            'turma': forms.Select(attrs={'class': 'form-select campo-gestor'}),
+            'disciplina': forms.Select(attrs={'class': 'form-select campo-gestor'}),
+            'professor': forms.Select(attrs={'class': 'form-select campo-gestor'}),
+        }
+        labels = {
+            'turma': 'Turma',
+            'disciplina': 'Disciplina',
+            'professor': 'Professor',
+        }
+
+    def clean_turma(self):
+        turma = self.cleaned_data['turma']
+        if not turma.ativa:
+            raise forms.ValidationError('Não é possível alocar em uma turma inativa.')
+        return turma
+
+    def clean_professor(self):
+        professor = self.cleaned_data['professor']
+        if not professor.is_active:
+            raise forms.ValidationError('Este professor está inativo.')
+        return professor
+
+    def clean_disciplina(self):
+        disciplina = self.cleaned_data['disciplina']
+        turma = self.cleaned_data.get('turma')
+        if turma:
+            repetida = TurmaDisciplina.objects.filter(turma=turma, disciplina=disciplina).exclude(pk=self.instance.pk)
+            if repetida.exists():
+                raise forms.ValidationError('Esta disciplina já está alocada nesta turma.')
+        return disciplina
+
+
+class HorarioAulaForm(forms.ModelForm):
+    class Meta:
+        model = HorarioAula
+        fields = ['dia_semana', 'hora_inicio', 'hora_fim']
+        widgets = {
+            'dia_semana': forms.Select(attrs={'class': 'form-select campo-gestor'}),
+            'hora_inicio': forms.TimeInput(attrs={'class': 'form-control campo-gestor', 'type': 'time'}, format='%H:%M'),
+            'hora_fim': forms.TimeInput(attrs={'class': 'form-control campo-gestor', 'type': 'time'}, format='%H:%M'),
+        }
+        labels = {
+            'dia_semana': 'Dia da semana',
+            'hora_inicio': 'Hora de início',
+            'hora_fim': 'Hora de fim',
+        }

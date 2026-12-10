@@ -1,10 +1,9 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
-
 from usuarios.views import acesso_negado
-from .forms import DisciplinaForm, TurmaForm
-from .models import Disciplina, Turma
+from .forms import DisciplinaForm, HorarioAulaForm, TurmaDisciplinaForm, TurmaForm
+from .models import Disciplina, HorarioAula, Turma, TurmaDisciplina
 
 
 @login_required(login_url='usuarios:login')
@@ -255,3 +254,44 @@ def coordenacao_relatorios(request):
     if request.user.perfil != 'COORDENADOR':
         return acesso_negado(request)
     return render(request, 'academico/coordenacao/relatorios.html')
+
+@login_required(login_url='usuarios:login')
+def alocar_professor(request):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    if request.POST:
+        form = TurmaDisciplinaForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Professor alocado com sucesso.")
+            return redirect('academico:alocar_professor')
+        messages.error(request, "Erro no preenchimento do formulário.")
+    else:
+        form = TurmaDisciplinaForm()
+    alocacoes = TurmaDisciplina.objects.all()
+    return render(
+        request,
+        'academico/coordenacao/alocar_professor.html',
+        {'form': form, 'alocacoes': alocacoes},
+    )
+
+@login_required(login_url='usuarios:login')
+def cadastrar_horario(request, id):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    alocacao = TurmaDisciplina.objects.get(pk=id)
+    if request.POST:
+        form = HorarioAulaForm(request.POST, instance=HorarioAula(turma_disciplina=alocacao))
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Horário cadastrado com sucesso.")
+            return redirect('academico:cadastrar_horario', id=alocacao.id)
+        messages.error(request, "Erro no preenchimento do formulário.")
+    else:
+        form = HorarioAulaForm()
+    horarios = alocacao.horarios.all()
+    return render(
+        request,
+        'academico/coordenacao/cadastrar_horario.html',
+        {'alocacao': alocacao, 'form': form, 'horarios': horarios},
+    )
