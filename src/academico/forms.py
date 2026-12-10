@@ -7,7 +7,7 @@ class DisciplinaForm(forms.ModelForm):
         model = Disciplina
         fields = ['nome']
         widgets = {
-            'nome': forms.TextInput(attrs={'class': 'form-control'}),
+            'nome': forms.TextInput(attrs={'class': 'form-control campo-gestor'}),
         }
         labels = {
             'nome': 'Nome da disciplina',
@@ -20,13 +20,14 @@ class DisciplinaForm(forms.ModelForm):
             raise forms.ValidationError('Já existe uma disciplina com este nome.')
         return nome
 
+
 class TurmaForm(forms.ModelForm):
     class Meta:
         model = Turma
         fields = ['nome', 'ano_letivo']
         widgets = {
-            'nome': forms.TextInput(attrs={'class': 'form-control', 'placeholder': '9º ano A'}),
-            'ano_letivo': forms.NumberInput(attrs={'class': 'form-control'}),
+            'nome': forms.TextInput(attrs={'class': 'form-control campo-gestor', 'placeholder': '9º ano A'}),
+            'ano_letivo': forms.NumberInput(attrs={'class': 'form-control campo-gestor'}),
         }
         labels = {
             'nome': 'Nome da turma',
