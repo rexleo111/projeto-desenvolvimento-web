@@ -149,3 +149,21 @@ def inativar_usuario(request, id):
         messages.success(request, "Usuário inativado com sucesso.")
         return redirect('usuarios:listar_usuarios')
     return render(request, 'usuarios/coordenacao/inativar_usuario.html', {'usuario': usuario})
+
+
+@login_required(login_url='usuarios:login')
+def reativar_usuario(request, id):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    usuario = Usuario.objects.get(pk=id)
+
+    if usuario.is_active:
+        messages.error(request, "Este usuário já está ativo.")
+        return redirect('usuarios:listar_usuarios')
+
+    if request.POST:
+        usuario.is_active = True
+        usuario.save()
+        messages.success(request, "Usuário reativado com sucesso.")
+        return redirect('usuarios:listar_usuarios')
+    return render(request, 'usuarios/coordenacao/reativar_usuario.html', {'usuario': usuario})

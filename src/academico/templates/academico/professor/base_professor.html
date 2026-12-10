@@ -6,7 +6,7 @@
 
 {% block perfil_info %}
     <div>{{ user.nome|default:"Nome completo" }}</div>
-    <div>Semestre atual</div>
+    <div>Ano letivo {% now "Y" %}</div>
 {% endblock %}
 
 {% block menu_itens_desktop %}
@@ -90,7 +90,7 @@
 {% endblock %}
 
 {% block portal_content %}
-<!-- Cards superiores: Horários de Hoje e Datas Importantes -->
+<!-- Resumo do dia -->
 <section class="row g-4 mb-4 pb-1" aria-label="Resumo do dia">
     <div class="col-12 col-md-6">
         <div class="cartao-portal h-100">

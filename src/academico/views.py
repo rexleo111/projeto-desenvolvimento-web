@@ -236,13 +236,6 @@ def reativar_turma(request, id):
 
 
 @login_required(login_url='usuarios:login')
-def coordenacao_alocacoes(request):
-    if request.user.perfil != 'COORDENADOR':
-        return acesso_negado(request)
-    return render(request, 'academico/coordenacao/alocacoes.html')
-
-
-@login_required(login_url='usuarios:login')
 def coordenacao_alocacoes_relatorios(request):
     if request.user.perfil != 'COORDENADOR':
         return acesso_negado(request)

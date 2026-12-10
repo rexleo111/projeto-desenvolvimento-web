@@ -42,7 +42,7 @@
         </div>
     </div>
 
-    <!-- Barra de busca e filtros -->
+    <!-- Busca e filtros -->
     <div class="cartao-portal mb-4">
         <div class="row g-3 align-items-end">
             <div class="col-12 col-lg-6">
@@ -74,7 +74,7 @@
         </div>
     </div>
 
-    <!-- Tabela real de usuários -->
+    <!-- Tabela de usuários -->
     <div class="tabela-gestor-wrapper">
         <div class="table-responsive">
             <table class="tabela-gestor" id="tabelaUsuarios">
@@ -116,7 +116,14 @@
                                         <img src="{% static 'img/portal/icone-editar.svg' %}" alt="" width="15" height="15">
                                         <span>Alterar</span>
                                     </a>
-                                    {% if usuario.is_active and usuario != request.user %}
+                                    {% if not usuario.is_active %}
+                                        <a
+                                            href="{% url 'usuarios:reativar_usuario' usuario.id %}"
+                                            class="acao-tabela-link acao-tabela-reativar"
+                                        >
+                                            <span>Reativar</span>
+                                        </a>
+                                    {% elif usuario != request.user %}
                                         <a
                                             href="{% url 'usuarios:inativar_usuario' usuario.id %}"
                                             class="acao-tabela-link acao-tabela-inativar"
@@ -124,7 +131,12 @@
                                             <span>Inativar</span>
                                         </a>
                                     {% else %}
-                                        <button type="button" class="acao-tabela-link acao-tabela-inativar" disabled>
+                                        <button
+                                            type="button"
+                                            class="acao-tabela-link acao-tabela-inativar"
+                                            title="Não é possível inativar o próprio usuário logado"
+                                            disabled
+                                        >
                                             <span>Inativar</span>
                                         </button>
                                     {% endif %}
@@ -144,7 +156,7 @@
     </div>
 
     <p class="small text-muted mt-3 mb-0">
-        Inativar bloqueia o acesso, mas preserva os dados e o histórico. Usuários já inativos não podem ser inativados novamente.
+        Inativar bloqueia o acesso ao sistema, mas preserva os dados e o histórico. Perfis inativos podem ser reativados a qualquer momento; não é possível inativar o próprio usuário logado.
     </p>
 </section>
 {% endblock %}

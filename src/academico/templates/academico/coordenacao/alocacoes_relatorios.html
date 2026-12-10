@@ -5,12 +5,12 @@
 {% block gestor_content %}
 <section aria-labelledby="titulo-relatorios-alocacao">
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
-        <div class="d-flex flex-wrap gap-3">
+        <div class="d-flex flex-wrap gap-2">
             <a
-                href="{% url 'academico:coordenacao_alocacoes' %}"
+                href="{% url 'academico:alocar_professor' %}"
                 class="aba-disciplina aba-professor"
             >
-                Gerenciar Alocações
+                Alocar Professor
             </a>
             <a
                 href="{% url 'academico:coordenacao_alocacoes_relatorios' %}"
@@ -21,7 +21,7 @@
             </a>
         </div>
 
-        <a href="{% url 'academico:coordenacao_alocacoes' %}" class="botao-voltar-portal">
+        <a href="{% url 'academico:alocar_professor' %}" class="botao-voltar-portal">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="15 18 9 12 15 6"></polyline>
             </svg>
@@ -33,20 +33,14 @@
 
     <div class="cartao-portal mb-4">
         <div class="row g-3 align-items-end">
-            <div class="col-12 col-sm-4">
-                <label for="tipoRelatorioAlocacao" class="rotulo-gestor">Tipo de alocação</label>
+            <div class="col-12 col-sm-6">
+                <label for="tipoRelatorioAlocacao" class="rotulo-gestor">Tipo</label>
                 <select id="tipoRelatorioAlocacao" class="form-select campo-gestor">
-                    <option value="ALUNO" selected>Alunos</option>
-                    <option value="PROFESSOR">Professores</option>
+                    <option value="PROFESSOR" selected>Professores por disciplina</option>
+                    <option value="ALUNO">Alunos matriculados por turma</option>
                 </select>
             </div>
-            <div class="col-12 col-sm-4">
-                <label for="filtroCursoAloc" class="rotulo-gestor">Curso</label>
-                <select id="filtroCursoAloc" class="form-select campo-gestor">
-                    <option value="">Todos os cursos</option>
-                </select>
-            </div>
-            <div class="col-12 col-sm-4">
+            <div class="col-12 col-sm-6">
                 <label for="filtroTurmaAloc" class="rotulo-gestor">Turma</label>
                 <select id="filtroTurmaAloc" class="form-select campo-gestor">
                     <option value="">Todas as turmas</option>
@@ -60,23 +54,19 @@
             <table class="tabela-gestor">
                 <thead>
                     <tr>
-                        <th scope="col">Código</th>
                         <th scope="col">Nome</th>
                         <th scope="col">Perfil</th>
                         <th scope="col">Turma</th>
+                        <th scope="col">Disciplina</th>
                         <th scope="col">Situação</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {% for item in "123" %}
-                        <tr>
-                            <td>ALOC-00{{ item }}</td>
-                            <td class="fw-semibold">Nome {{ item }}</td>
-                            <td>–</td>
-                            <td>Turma {{ item }}</td>
-                            <td><span class="badge-status-ativo">Alocado</span></td>
-                        </tr>
-                    {% endfor %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">
+                            Nenhuma alocação para exibir.
+                        </td>
+                    </tr>
                 </tbody>
             </table>
         </div>
