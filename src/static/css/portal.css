@@ -895,6 +895,15 @@
     cursor: not-allowed;
 }
 
+.acao-tabela-reativar {
+    color: #1b5e20;
+}
+
+.acao-tabela-reativar:hover {
+    background-color: rgba(27, 94, 32, 0.09);
+    color: #1b5e20;
+}
+
 .banner-cep-status {
     background-color: #eaf2ff;
     color: var(--portal-azul-escuro);

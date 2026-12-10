@@ -1,0 +1,41 @@
+{% extends "academico/coordenacao/base_coordenacao.html" %}
+
+{% block title %}Reativar Usuário – Portal do Gestor{% endblock %}
+
+{% block gestor_content %}
+<section aria-labelledby="titulo-reativar-usuario">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <h2 id="titulo-reativar-usuario" class="titulo-secao-portal mb-0">Reativar usuário</h2>
+        <a href="{% url 'usuarios:listar_usuarios' %}" class="botao-voltar-portal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Voltar</span>
+        </a>
+    </div>
+
+    <div class="cartao-gestor-cabecalho">
+        <span class="fw-semibold">Confirmação de reativação</span>
+    </div>
+
+    <div class="cartao-gestor-corpo">
+        <p class="mb-2">
+            Tem certeza que deseja reativar <strong>{{ usuario.nome }}</strong>
+            (<span class="text-muted">{{ usuario.username }} – {{ usuario.get_perfil_display }}</span>)?
+        </p>
+        <p class="small text-muted mb-4">
+            O usuário voltará a ter acesso ao sistema normalmente com suas permissões anteriores.
+        </p>
+
+        <form method="post" class="d-flex flex-wrap justify-content-end gap-3">
+            {% csrf_token %}
+            <a href="{% url 'usuarios:listar_usuarios' %}" class="btn botao-modal-cancelar">
+                Cancelar
+            </a>
+            <button type="submit" class="btn botao-acao-primario">
+                Sim, reativar
+            </button>
+        </form>
+    </div>
+</section>
+{% endblock %}
