@@ -146,7 +146,7 @@
             <h3 class="secao-form-titulo">Endereço *</h3>
             <div class="row g-3 align-items-end mb-3">
                 <div class="col-12 col-sm-5 col-md-3">
-                    <label for="id_cep" class="rotulo-gestor">CEP</label>
+                    <label for="id_cep" class="rotulo-gestor">CEP *</label>
                     {{ endereco_form.cep }}
                     {% if endereco_form.cep.errors %}
                         <div class="text-danger small mt-1">{{ endereco_form.cep.errors|striptags }}</div>
@@ -170,35 +170,35 @@
 
             <div class="row g-3 mb-4">
                 <div class="col-12 col-md-6">
-                    <label for="id_logradouro" class="rotulo-gestor">Rua / Logradouro</label>
+                    <label for="id_logradouro" class="rotulo-gestor">Rua / Logradouro *</label>
                     {{ endereco_form.logradouro }}
                     {% if endereco_form.logradouro.errors %}
                         <div class="text-danger small mt-1">{{ endereco_form.logradouro.errors|striptags }}</div>
                     {% endif %}
                 </div>
                 <div class="col-12 col-md-6">
-                    <label for="id_bairro" class="rotulo-gestor">Bairro</label>
+                    <label for="id_bairro" class="rotulo-gestor">Bairro *</label>
                     {{ endereco_form.bairro }}
                     {% if endereco_form.bairro.errors %}
                         <div class="text-danger small mt-1">{{ endereco_form.bairro.errors|striptags }}</div>
                     {% endif %}
                 </div>
                 <div class="col-12 col-md-5">
-                    <label for="id_cidade" class="rotulo-gestor">Cidade</label>
+                    <label for="id_cidade" class="rotulo-gestor">Cidade *</label>
                     {{ endereco_form.cidade }}
                     {% if endereco_form.cidade.errors %}
                         <div class="text-danger small mt-1">{{ endereco_form.cidade.errors|striptags }}</div>
                     {% endif %}
                 </div>
                 <div class="col-6 col-md-3">
-                    <label for="id_estado" class="rotulo-gestor">Estado (UF)</label>
+                    <label for="id_estado" class="rotulo-gestor">Estado (UF) *</label>
                     {{ endereco_form.estado }}
                     {% if endereco_form.estado.errors %}
                         <div class="text-danger small mt-1">{{ endereco_form.estado.errors|striptags }}</div>
                     {% endif %}
                 </div>
                 <div class="col-6 col-md-4">
-                    <label for="id_numero" class="rotulo-gestor">Número</label>
+                    <label for="id_numero" class="rotulo-gestor">Número *</label>
                     {{ endereco_form.numero }}
                     {% if endereco_form.numero.errors %}
                         <div class="text-danger small mt-1">{{ endereco_form.numero.errors|striptags }}</div>
