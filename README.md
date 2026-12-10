@@ -141,8 +141,8 @@ A implementação de uma solução web desenvolvida em Python com o ecossistema 
 | Camada             | Tecnologia                               | Versão         |
 | ------------------ | ---------------------------------------- | -------------- |
 | Linguagem          | Python                                   | 3.12+          |
-| Frontend           | Django Templates, HTML5, CSS3, Bootstrap | Bootstrap 5.3  |
-| Backend            | Django, Django REST Framework, Requests  | 6.1.4 / 3.16.1 / 2.34.2 |
+| Frontend           | Django Templates, HTML5, CSS3, Bootstrap, JavaScript | Bootstrap 5.3.3 |
+| Backend            | Django, Django REST Framework, Requests  | 6.1.4 / 3.18.3 / 2.34.2 |
 | Banco de dados     | SQLite                                   | 3              |
 | Testes e segurança | Django TestCase, Bandit (SAST)           | —              |
 | Outras ferramentas | Git, GitHub, Figma, Draw.io              | —              |
