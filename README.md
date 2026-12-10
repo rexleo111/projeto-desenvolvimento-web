@@ -1,7 +1,7 @@
 # Colégio Novo Mundo
 
 [![Status](https://img.shields.io/badge/status-[em_desenvolvimento]-yellow)]()
-[![Versão](https://img.shields.io/badge/versão-[0.14.0]-blue)]()
+[![Versão](https://img.shields.io/badge/versão-[0.15.1]-blue)]()
 [![Licença](https://img.shields.io/badge/licença-[acadêmica]-lightgrey)]()
 
 **Instituição:** Centro Universitário de Brasília (UniCEUB)<br>
@@ -193,7 +193,7 @@ O sistema segue uma arquitetura web cliente-servidor construída com Django. A i
 Resumo do plano de integração:
 
 - **Por que o ViaCEP:** é gratuito, não exige cadastro nem chave de acesso, precisa de uma única chamada por CEP e devolve os dados em JSON.
-- **Onde é usado:** nos casos de uso Cadastrar aluno, Cadastrar professor, Cadastrar coordenador e Editar usuário. O endereço é opcional, então o cadastro pode ser concluído sem ele.
+- **Onde é usado:** nos casos de uso Cadastrar aluno, Cadastrar professor, Cadastrar coordenador e Editar usuário. O preenchimento do endereço é obrigatório no cadastro e na edição.
 - **Endpoint consumido:** `GET https://viacep.com.br/ws/{cep}/json/`, com o CEP de 8 números, sem ponto e sem hífen.
 - **Dados utilizados:** `cep`, `logradouro`, `bairro`, `localidade` (cidade) e `uf` (estado), guardados na classe Endereco. Os campos continuam editáveis depois de preenchidos.
 - **Limites:** o sistema só chama o ViaCEP quando o CEP tem 8 números e faz uma consulta por vez, para evitar bloqueio por uso em massa.
@@ -404,6 +404,8 @@ Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exempl
 
 | Versão   | Data       | Descrição                                                                              |
 | -------- | ---------- | -------------------------------------------------------------------------------------- |
+| `0.15.1` | 10/12/2026 | Atualiza versão do Django REST Framework para 3.18.3 e tecnologias do README           |
+| `0.15.0` | 10/12/2026 | Adiciona validação e persistência obrigatória de endereço no cadastro de usuários      |
 | `0.14.0` | 10/12/2026 | Implementa API REST própria com autenticação por token e inclui relatório de segurança |
 | `0.13.0` | 10/12/2026 | Adiciona matrícula de alunos em turmas, reativação de usuários e telas finais do gestor |
 | `0.12.0` | 10/12/2026 | Adiciona alocação de professores em disciplinas e cadastro de horários de aula         |
