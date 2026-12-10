@@ -28,13 +28,6 @@ def aluno_notas(request):
 
 
 @login_required(login_url='usuarios:login')
-def professor_inicio(request):
-    if request.user.perfil != 'PROFESSOR':
-        return acesso_negado(request)
-    return render(request, 'academico/professor/inicio.html')
-
-
-@login_required(login_url='usuarios:login')
 def professor_conteudo(request):
     if request.user.perfil != 'PROFESSOR':
         return acesso_negado(request)
@@ -60,6 +53,14 @@ def professor_relatorios(request):
     if request.user.perfil != 'PROFESSOR':
         return acesso_negado(request)
     return render(request, 'academico/professor/relatorios.html')
+
+
+@login_required(login_url='usuarios:login')
+def professor_inicio(request):
+    if request.user.perfil != 'PROFESSOR':
+        return acesso_negado(request)
+    alocacoes = TurmaDisciplina.objects.filter(professor_id=request.user.id, turma__ativa=True)
+    return render(request, 'academico/professor/inicio.html', {'alocacoes': alocacoes})
 
 
 @login_required(login_url='usuarios:login')

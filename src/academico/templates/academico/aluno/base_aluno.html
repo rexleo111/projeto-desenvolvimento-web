@@ -56,38 +56,5 @@
 {% endblock %}
 
 {% block portal_content %}
-<!-- Resumo do dia -->
-<section class="row g-4 mb-4 pb-1" aria-label="Resumo do dia">
-    <div class="col-12 col-md-6">
-        <div class="cartao-portal h-100">
-            <div class="d-flex align-items-center gap-2">
-                <img src="{% static 'img/portal/icone-relogio.svg' %}" alt="" class="cartao-agenda-icone">
-                <h2 class="cartao-agenda-titulo">Horários de Hoje</h2>
-            </div>
-
-            <ul class="lista-agenda">
-                <li>Hora - Aula X</li>
-                <li>Hora - Aula Y</li>
-                <li>Hora - Aula D</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="col-12 col-md-6" id="datas-importantes">
-        <div class="cartao-portal h-100">
-            <div class="d-flex align-items-center gap-2">
-                <img src="{% static 'img/portal/icone-calendario.svg' %}" alt="" class="cartao-agenda-icone">
-                <h2 class="cartao-agenda-titulo">Datas Importantes</h2>
-            </div>
-
-            <ul class="lista-agenda">
-                <li>Data - Prova X</li>
-                <li>Data - Prova Y</li>
-                <li>Data - Prova D</li>
-            </ul>
-        </div>
-    </div>
-</section>
-
 {% block aluno_content %}{% endblock %}
 {% endblock %}
