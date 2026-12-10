@@ -1,7 +1,7 @@
 # Colégio Novo Mundo
 
 [![Status](https://img.shields.io/badge/status-[em_desenvolvimento]-yellow)]()
-[![Versão](https://img.shields.io/badge/versão-[0.18.0]-blue)]()
+[![Versão](https://img.shields.io/badge/versão-[0.18.1]-blue)]()
 [![Licença](https://img.shields.io/badge/licença-[acadêmica]-lightgrey)]()
 
 **Instituição:** Centro Universitário de Brasília (UniCEUB)<br>
@@ -337,16 +337,16 @@ Credenciais e chaves reais devem ficar apenas em variáveis de ambiente / arquiv
 
 ```bash
 python src/manage.py check
-python src/manage.py test
+python src/manage.py test usuarios academico avaliacoes api
 ```
 
-| Tipo      | Ferramenta          | O que verifica                                        |
-| --------- | ------------------- | ----------------------------------------------------- |
-| Unitários | Django `TestCase`   | Regras de negócio, models e permissões (em evolução)  |
-| Segurança | Bandit (SAST)       | Análise estática de vulnerabilidades em código Python |
-| Manuais   | Navegador / Postman | Fluxos de login, portais e integração ViaCEP          |
+| Tipo      | Ferramenta          | O que verifica                                                          |
+| --------- | ------------------- | ----------------------------------------------------------------------- |
+| Unitários | Django `TestCase`   | Autenticação, permissões, CRUDs, portais, cálculos e API REST (16 testes) |
+| Segurança | Bandit (SAST)       | Análise estática de vulnerabilidades em código Python                   |
+| Manuais   | Navegador / Postman | Fluxos de login, portais e integração ViaCEP                            |
 
-**Cobertura atual:** não medida (suíte de testes automatizados em desenvolvimento).
+**Cobertura atual:** 16 testes automatizados aprovados (`usuarios`, `academico`, `avaliacoes` e `api`); cobertura percentual de linhas não medida.
 
 ---
 
@@ -404,6 +404,7 @@ Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exempl
 
 | Versão   | Data       | Descrição                                                                              |
 | -------- | ---------- | -------------------------------------------------------------------------------------- |
+| `0.18.1` | 10/12/2026 | Adiciona testes automatizados nos apps usuários, acadêmico e avaliações                |
 | `0.18.0` | 10/12/2026 | Integra relatórios de rendimento e alocação do gestor com o banco                      |
 | `0.17.0` | 10/12/2026 | Integra portal do aluno com disciplinas, horários, boletim e observações               |
 | `0.16.0` | 10/12/2026 | Integra tela inicial do professor e remove cards de resumo do dia                      |
