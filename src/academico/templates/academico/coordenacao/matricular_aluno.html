@@ -1,0 +1,22 @@
+{% extends "academico/coordenacao/base_coordenacao.html" %}
+
+{% block title %}Matricular Aluno – Portal do Gestor{% endblock %}
+
+{% block gestor_content %}
+<h2>Matricular aluno</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Matricular</button>
+</form>
+
+<h3>Matrículas realizadas</h3>
+<ul>
+    {% for matricula in matriculas %}
+        <li>{{ matricula.aluno }} -- {{ matricula.turma }} -- {{ matricula.data_matricula|date:"d/m/Y" }}</li>
+    {% empty %}
+        <li>Nenhuma matrícula realizada.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
