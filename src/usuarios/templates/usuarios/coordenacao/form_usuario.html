@@ -143,11 +143,14 @@
             </div>
 
             <!-- Endereço (consulta ViaCEP) -->
-            <h3 class="secao-form-titulo">Endereço (opcional)</h3>
+            <h3 class="secao-form-titulo">Endereço *</h3>
             <div class="row g-3 align-items-end mb-3">
                 <div class="col-12 col-sm-5 col-md-3">
                     <label for="id_cep" class="rotulo-gestor">CEP</label>
-                    <input type="text" id="id_cep" name="cep" class="form-control campo-gestor" maxlength="9" placeholder="00000-000">
+                    {{ endereco_form.cep }}
+                    {% if endereco_form.cep.errors %}
+                        <div class="text-danger small mt-1">{{ endereco_form.cep.errors|striptags }}</div>
+                    {% endif %}
                 </div>
                 <div class="col-12 col-sm-7 col-md-auto">
                     <button type="button" id="btnConsultarCep" class="botao-voltar-portal py-2 px-4">
@@ -168,23 +171,38 @@
             <div class="row g-3 mb-4">
                 <div class="col-12 col-md-6">
                     <label for="id_logradouro" class="rotulo-gestor">Rua / Logradouro</label>
-                    <input type="text" id="id_logradouro" name="logradouro" class="form-control campo-gestor">
+                    {{ endereco_form.logradouro }}
+                    {% if endereco_form.logradouro.errors %}
+                        <div class="text-danger small mt-1">{{ endereco_form.logradouro.errors|striptags }}</div>
+                    {% endif %}
                 </div>
                 <div class="col-12 col-md-6">
                     <label for="id_bairro" class="rotulo-gestor">Bairro</label>
-                    <input type="text" id="id_bairro" name="bairro" class="form-control campo-gestor">
+                    {{ endereco_form.bairro }}
+                    {% if endereco_form.bairro.errors %}
+                        <div class="text-danger small mt-1">{{ endereco_form.bairro.errors|striptags }}</div>
+                    {% endif %}
                 </div>
                 <div class="col-12 col-md-5">
                     <label for="id_cidade" class="rotulo-gestor">Cidade</label>
-                    <input type="text" id="id_cidade" name="cidade" class="form-control campo-gestor">
+                    {{ endereco_form.cidade }}
+                    {% if endereco_form.cidade.errors %}
+                        <div class="text-danger small mt-1">{{ endereco_form.cidade.errors|striptags }}</div>
+                    {% endif %}
                 </div>
                 <div class="col-6 col-md-3">
                     <label for="id_estado" class="rotulo-gestor">Estado (UF)</label>
-                    <input type="text" id="id_estado" name="estado" class="form-control campo-gestor" maxlength="2" placeholder="DF">
+                    {{ endereco_form.estado }}
+                    {% if endereco_form.estado.errors %}
+                        <div class="text-danger small mt-1">{{ endereco_form.estado.errors|striptags }}</div>
+                    {% endif %}
                 </div>
                 <div class="col-6 col-md-4">
                     <label for="id_numero" class="rotulo-gestor">Número</label>
-                    <input type="text" id="id_numero" name="numero" class="form-control campo-gestor" placeholder="Informe manualmente">
+                    {{ endereco_form.numero }}
+                    {% if endereco_form.numero.errors %}
+                        <div class="text-danger small mt-1">{{ endereco_form.numero.errors|striptags }}</div>
+                    {% endif %}
                 </div>
             </div>
 

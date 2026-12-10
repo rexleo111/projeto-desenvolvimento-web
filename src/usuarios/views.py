@@ -4,8 +4,8 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
-from .forms import UsuarioEdicaoForm, UsuarioForm
-from .models import Aluno, Coordenador, Professor, Usuario
+from .forms import EnderecoForm, UsuarioEdicaoForm, UsuarioForm
+from .models import Aluno, Coordenador, Endereco, Professor, Usuario
 
 MODELOS_POR_PERFIL = {
     'ALUNO': Aluno,
@@ -103,17 +103,25 @@ def cadastrar_usuario(request, perfil):
     Modelo = MODELOS_POR_PERFIL[perfil]
     if request.POST:
         form = UsuarioForm(request.POST, instance=Modelo())
-        if form.is_valid():
+        endereco_form = EnderecoForm(request.POST)
+        if form.is_valid() and endereco_form.is_valid():
             usuario = form.save(commit=False)
             usuario.set_password(form.cleaned_data['senha'])
             usuario.perfil = perfil
             usuario.save()
+            endereco = endereco_form.save(commit=False)
+            endereco.usuario = usuario
+            endereco.save()
             messages.success(request, "Usuário cadastrado com sucesso.")
             return redirect('usuarios:listar_usuarios')
         messages.error(request, "Erro no preenchimento do formulário.")
     else:
         form = UsuarioForm()
-    return render(request, 'usuarios/coordenacao/form_usuario.html', {'form': form, 'perfil': perfil})
+        endereco_form = EnderecoForm()
+    return render(
+        request,
+        'usuarios/coordenacao/form_usuario.html',
+        {'form': form, 'endereco_form': endereco_form, 'perfil': perfil},)
 
 
 @login_required(login_url='usuarios:login')
@@ -121,16 +129,26 @@ def alterar_usuario(request, id):
     if request.user.perfil != 'COORDENADOR':
         return acesso_negado(request)
     usuario = Usuario.objects.get(pk=id)
+    endereco = Endereco.objects.filter(usuario=usuario).first()
     if request.POST:
         form = UsuarioEdicaoForm(request.POST, instance=usuario)
-        if form.is_valid():
+        endereco_form = EnderecoForm(request.POST, instance=endereco)
+        if form.is_valid() and endereco_form.is_valid():
             form.save()
+            endereco = endereco_form.save(commit=False)
+            endereco.usuario = usuario
+            endereco.save()
             messages.success(request, "Usuário alterado com sucesso.")
             return redirect('usuarios:listar_usuarios')
         messages.error(request, "Erro no preenchimento do formulário.")
     else:
         form = UsuarioEdicaoForm(instance=usuario)
-    return render(request, 'usuarios/coordenacao/form_usuario.html', {'form': form, 'editar': True})
+        endereco_form = EnderecoForm(instance=endereco)
+    return render(
+        request,
+        'usuarios/coordenacao/form_usuario.html',
+        {'form': form, 'endereco_form': endereco_form, 'editar': True},
+    )
 
 
 @login_required(login_url='usuarios:login')
