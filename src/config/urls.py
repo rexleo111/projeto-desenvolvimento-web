@@ -31,4 +31,6 @@ urlpatterns = [
     path('api/', include('api.urls')),
     path('', include('usuarios.urls')),
     path('', include('academico.urls')),
+    path('', include('avaliacoes.urls')),
 ]
+

@@ -19,22 +19,15 @@
     <span class="sidebar-item-texto">Minhas Turmas</span>
 </a>
 <a
-    href="{% url 'academico:professor_conteudo' %}"
-    class="sidebar-item {% if rota == 'professor_conteudo' %}ativo{% endif %}"
->
-    <img src="{% static 'img/portal/icone-conteudo.svg' %}" alt="" class="sidebar-item-icone">
-    <span class="sidebar-item-texto">Conteúdos</span>
-</a>
-<a
     href="{% url 'academico:professor_notas' %}"
-    class="sidebar-item {% if rota == 'professor_notas' %}ativo{% endif %}"
+    class="sidebar-item {% if rota == 'professor_notas' or rota == 'lancar_nota' or rota == 'alterar_nota' %}ativo{% endif %}"
 >
     <img src="{% static 'img/portal/icone-notas.svg' %}" alt="" class="sidebar-item-icone">
     <span class="sidebar-item-texto">Notas</span>
 </a>
 <a
     href="{% url 'academico:professor_frequencia' %}"
-    class="sidebar-item {% if rota == 'professor_frequencia' %}ativo{% endif %}"
+    class="sidebar-item {% if rota == 'professor_frequencia' or rota == 'lancar_frequencia' %}ativo{% endif %}"
 >
     <img src="{% static 'img/portal/icone-calendario.svg' %}" alt="" class="sidebar-item-icone">
     <span class="sidebar-item-texto">Frequência</span>
@@ -59,22 +52,15 @@
     <span class="sidebar-item-texto">Minhas Turmas</span>
 </a>
 <a
-    href="{% url 'academico:professor_conteudo' %}"
-    class="sidebar-item {% if rota == 'professor_conteudo' %}ativo{% endif %}"
->
-    <img src="{% static 'img/portal/icone-conteudo.svg' %}" alt="" class="sidebar-item-icone">
-    <span class="sidebar-item-texto">Conteúdos</span>
-</a>
-<a
     href="{% url 'academico:professor_notas' %}"
-    class="sidebar-item {% if rota == 'professor_notas' %}ativo{% endif %}"
+    class="sidebar-item {% if rota == 'professor_notas' or rota == 'lancar_nota' or rota == 'alterar_nota' %}ativo{% endif %}"
 >
     <img src="{% static 'img/portal/icone-notas.svg' %}" alt="" class="sidebar-item-icone">
     <span class="sidebar-item-texto">Notas</span>
 </a>
 <a
     href="{% url 'academico:professor_frequencia' %}"
-    class="sidebar-item {% if rota == 'professor_frequencia' %}ativo{% endif %}"
+    class="sidebar-item {% if rota == 'professor_frequencia' or rota == 'lancar_frequencia' %}ativo{% endif %}"
 >
     <img src="{% static 'img/portal/icone-calendario.svg' %}" alt="" class="sidebar-item-icone">
     <span class="sidebar-item-texto">Frequência</span>

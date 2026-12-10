@@ -17,7 +17,7 @@
                     </div>
 
                     <div class="disciplina-acoes gap-3">
-                        <a href="{% url 'academico:professor_notas' %}" class="disciplina-link">
+                            <a href="{% url 'avaliacoes:lancar_nota' alocacao.id %}" class="disciplina-link">
                             <img src="{% static 'img/portal/icone-notas.svg' %}" alt="" class="disciplina-link-icone">
                             <span>Registrar Notas e Frequência</span>
                         </a>

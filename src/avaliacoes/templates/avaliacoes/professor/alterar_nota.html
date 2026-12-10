@@ -1,0 +1,14 @@
+{% extends "academico/professor/base_professor.html" %}
+
+{% block title %}Alterar Nota – Portal do Professor{% endblock %}
+
+{% block professor_content %}
+<h2>Alterar Nota – {{ alocacao.disciplina }} ({{ alocacao.turma }})</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Salvar</button>
+    <a href="{% url 'avaliacoes:lancar_nota' alocacao.id %}">Cancelar</a>
+</form>
+{% endblock %}

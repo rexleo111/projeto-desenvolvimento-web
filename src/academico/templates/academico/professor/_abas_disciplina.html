@@ -1,5 +1,5 @@
 <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
-    <h2 class="titulo-secao-portal mb-0">Unidade Curricular X</h2>
+    <h2 class="titulo-secao-portal mb-0">{% if alocacao %}{{ alocacao.disciplina }} – {{ alocacao.turma }}{% else %}Unidade Curricular X{% endif %}</h2>
     <a href="{% url 'academico:professor_inicio' %}" class="botao-voltar-portal">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="15 18 9 12 15 6"></polyline>
@@ -10,21 +10,14 @@
 
 <div class="d-flex flex-wrap gap-3 mb-4" role="tablist" aria-label="Ações da unidade curricular">
     <a
-        href="{% url 'academico:professor_conteudo' %}"
-        class="aba-disciplina aba-professor {% if aba_ativa == 'conteudo' %}ativa{% endif %}"
-        {% if aba_ativa == 'conteudo' %}aria-current="page"{% endif %}
-    >
-        Registrar Conteúdo
-    </a>
-    <a
-        href="{% url 'academico:professor_notas' %}"
+        href="{% if alocacao %}{% url 'avaliacoes:lancar_nota' alocacao.id %}{% else %}{% url 'academico:professor_notas' %}{% endif %}"
         class="aba-disciplina aba-professor {% if aba_ativa == 'notas' %}ativa{% endif %}"
         {% if aba_ativa == 'notas' %}aria-current="page"{% endif %}
     >
         Registrar Notas
     </a>
     <a
-        href="{% url 'academico:professor_frequencia' %}"
+        href="{% if alocacao %}{% url 'avaliacoes:lancar_frequencia' alocacao.id %}{% else %}{% url 'academico:professor_frequencia' %}{% endif %}"
         class="aba-disciplina aba-professor {% if aba_ativa == 'frequencia' %}ativa{% endif %}"
         {% if aba_ativa == 'frequencia' %}aria-current="page"{% endif %}
     >

@@ -136,24 +136,19 @@ def aluno_notas(request):
 
 
 @login_required(login_url='usuarios:login')
-def professor_conteudo(request):
-    if request.user.perfil != 'PROFESSOR':
-        return acesso_negado(request)
-    return render(request, 'academico/professor/conteudo.html')
-
-
-@login_required(login_url='usuarios:login')
 def professor_notas(request):
     if request.user.perfil != 'PROFESSOR':
         return acesso_negado(request)
-    return render(request, 'academico/professor/notas.html')
+    messages.info(request, "Escolha uma turma para lançar as notas.")
+    return redirect('academico:professor_inicio')
 
 
 @login_required(login_url='usuarios:login')
 def professor_frequencia(request):
     if request.user.perfil != 'PROFESSOR':
         return acesso_negado(request)
-    return render(request, 'academico/professor/frequencia.html')
+    messages.info(request, "Escolha uma turma para registrar a frequência.")
+    return redirect('academico:professor_inicio')
 
 
 @login_required(login_url='usuarios:login')

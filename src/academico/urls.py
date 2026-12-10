@@ -9,7 +9,6 @@ urlpatterns = [
     path('aluno/conteudo/', views.aluno_conteudo, name='aluno_conteudo'),
     path('aluno/notas/', views.aluno_notas, name='aluno_notas'),
     path('professor/', views.professor_inicio, name='professor_inicio'),
-    path('professor/conteudo/', views.professor_conteudo, name='professor_conteudo'),
     path('professor/notas/', views.professor_notas, name='professor_notas'),
     path('professor/frequencia/', views.professor_frequencia, name='professor_frequencia'),
     path('professor/relatorios/', views.professor_relatorios, name='professor_relatorios'),
