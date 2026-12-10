@@ -1,30 +1,138 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
+from avaliacoes.models import ObservacaoPedagogica
 from usuarios.views import acesso_negado
 from .forms import DisciplinaForm, HorarioAulaForm, MatriculaForm, TurmaDisciplinaForm, TurmaForm
-from .models import Disciplina, HorarioAula, Matricula, Turma, TurmaDisciplina
+from .models import DIAS_SEMANA, Disciplina, HorarioAula, Matricula, Turma, TurmaDisciplina
+
+
+def obter_dados_aluno(request):
+    matricula = (
+        Matricula.objects.filter(aluno_id=request.user.id)
+        .select_related('turma')
+        .order_by('-turma__ativa', '-turma__ano_letivo', '-data_matricula')
+        .first()
+    )
+    if not matricula:
+        return None, [], None
+
+    turma_disciplinas = list(
+        matricula.turma.turma_disciplinas
+        .select_related('disciplina', 'professor')
+        .prefetch_related('horarios')
+        .all()
+    )
+    disciplina_id = request.GET.get('disciplina')
+    disciplina_atual = None
+    if disciplina_id:
+        for td in turma_disciplinas:
+            if str(td.id) == str(disciplina_id):
+                disciplina_atual = td
+                break
+
+    return matricula, turma_disciplinas, disciplina_atual
 
 
 @login_required(login_url='usuarios:login')
 def aluno_inicio(request):
     if request.user.perfil != 'ALUNO':
         return acesso_negado(request)
-    return render(request, 'academico/aluno/inicio.html')
+
+    matricula, turma_disciplinas, _ = obter_dados_aluno(request)
+    ordem_dias = {codigo: indice for indice, (codigo, _) in enumerate(DIAS_SEMANA)}
+    grade_horaria = []
+    if matricula:
+        horarios = (
+            HorarioAula.objects.filter(turma_disciplina__turma=matricula.turma)
+            .select_related('turma_disciplina__disciplina', 'turma_disciplina__professor')
+        )
+        grade_horaria = sorted(
+            horarios,
+            key=lambda h: (ordem_dias.get(h.dia_semana, 99), h.hora_inicio),
+        )
+
+    return render(
+        request,
+        'academico/aluno/inicio.html',
+        {
+            'matricula': matricula,
+            'turma_disciplinas': turma_disciplinas,
+            'grade_horaria': grade_horaria,
+        },
+    )
 
 
 @login_required(login_url='usuarios:login')
 def aluno_conteudo(request):
     if request.user.perfil != 'ALUNO':
         return acesso_negado(request)
-    return render(request, 'academico/aluno/conteudo.html')
+
+    matricula, turma_disciplinas, disciplina_atual = obter_dados_aluno(request)
+    if not disciplina_atual and turma_disciplinas:
+        disciplina_atual = turma_disciplinas[0]
+
+    observacoes = ObservacaoPedagogica.objects.filter(aluno_id=request.user.id).select_related('professor')
+    if disciplina_atual:
+        observacoes = observacoes.filter(professor=disciplina_atual.professor)
+
+    return render(
+        request,
+        'academico/aluno/conteudo.html',
+        {
+            'matricula': matricula,
+            'turma_disciplinas': turma_disciplinas,
+            'disciplina_atual': disciplina_atual,
+            'observacoes': observacoes,
+        },
+    )
 
 
 @login_required(login_url='usuarios:login')
 def aluno_notas(request):
     if request.user.perfil != 'ALUNO':
         return acesso_negado(request)
-    return render(request, 'academico/aluno/notas_frequencia.html')
+
+    matricula, turma_disciplinas, disciplina_atual = obter_dados_aluno(request)
+    lista_exibir = [disciplina_atual] if disciplina_atual else turma_disciplinas
+    boletim = []
+
+    if matricula:
+        for td in lista_exibir:
+            notas = list(matricula.notas.filter(turma_disciplina=td))
+            notas_parciais = [n.valor for n in notas if n.tipo == 'PARCIAL']
+            notas_finais = [n.valor for n in notas if n.tipo == 'FINAL']
+            media = matricula.calcular_media(td)
+            frequencia = matricula.calcular_frequencia(td)
+            total_aulas = matricula.frequencias.filter(turma_disciplina=td).count()
+
+            if media is None:
+                situacao = 'Em andamento'
+            elif media >= 6 and (frequencia is None or frequencia >= 75):
+                situacao = 'Aprovado'
+            else:
+                situacao = 'Reprovado'
+
+            boletim.append({
+                'turma_disciplina': td,
+                'notas_parciais': notas_parciais,
+                'notas_finais': notas_finais,
+                'media': media,
+                'frequencia': frequencia,
+                'total_aulas': total_aulas,
+                'situacao': situacao,
+            })
+
+    return render(
+        request,
+        'academico/aluno/notas_frequencia.html',
+        {
+            'matricula': matricula,
+            'turma_disciplinas': turma_disciplinas,
+            'disciplina_atual': disciplina_atual,
+            'boletim': boletim,
+        },
+    )
 
 
 @login_required(login_url='usuarios:login')

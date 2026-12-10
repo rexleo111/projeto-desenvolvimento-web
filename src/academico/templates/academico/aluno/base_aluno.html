@@ -3,6 +3,12 @@
 
 {% block saudacao %}Olá, Aluno!{% endblock %}
 
+{% block perfil_info %}
+    <div>{{ user.nome|default:"Nome completo" }}</div>
+    <div>{% if matricula %}{{ matricula.turma }}{% else %}Sem matrícula ativa{% endif %}</div>
+    <div>Ano letivo {% if matricula %}{{ matricula.turma.ano_letivo }}{% else %}{% now "Y" %}{% endif %}</div>
+{% endblock %}
+
 {% block menu_itens_desktop %}
 {% with rota=request.resolver_match.url_name %}
 <a

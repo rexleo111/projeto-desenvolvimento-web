@@ -1,11 +1,23 @@
 {% extends "academico/aluno/base_aluno.html" %}
 
-{% block title %}Unidade Curricular – Conteúdo{% endblock %}
+{% block title %}{% if disciplina_atual %}{{ disciplina_atual.disciplina.nome }}{% else %}Unidade Curricular{% endif %} – Conteúdo{% endblock %}
 
 {% block aluno_content %}
 <section aria-labelledby="titulo-disciplina-conteudo">
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
-        <h2 id="titulo-disciplina-conteudo" class="titulo-secao-portal mb-0">Unidade Curricular X</h2>
+        <div>
+            <h2 id="titulo-disciplina-conteudo" class="titulo-secao-portal mb-1">
+                {% if disciplina_atual %}
+                    {{ disciplina_atual.disciplina.nome }}
+                {% else %}
+                    Conteúdo e Observações
+                {% endif %}
+            </h2>
+            {% if disciplina_atual %}
+                <p class="text-muted small mb-0">Prof. {{ disciplina_atual.professor.nome }} – {{ matricula.turma }}</p>
+            {% endif %}
+        </div>
+
         <a href="{% url 'academico:aluno_inicio' %}" class="botao-voltar-portal">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="15 18 9 12 15 6"></polyline>
@@ -14,31 +26,70 @@
         </a>
     </div>
 
-    <div class="d-flex flex-wrap gap-3 mb-4" role="tablist" aria-label="Seções da unidade curricular">
-        <a
-            href="{% url 'academico:aluno_conteudo' %}"
-            class="aba-disciplina ativa"
-            aria-current="page"
-        >
-            Conteúdo
-        </a>
-        <a
-            href="{% url 'academico:aluno_notas' %}"
-            class="aba-disciplina"
-        >
-            Notas e Frequência
-        </a>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div class="d-flex flex-wrap gap-3" role="tablist" aria-label="Seções da unidade curricular">
+            <a
+                href="{% url 'academico:aluno_conteudo' %}{% if disciplina_atual %}?disciplina={{ disciplina_atual.id }}{% endif %}"
+                class="aba-disciplina ativa"
+                aria-current="page"
+            >
+                Conteúdo
+            </a>
+            <a
+                href="{% url 'academico:aluno_notas' %}{% if disciplina_atual %}?disciplina={{ disciplina_atual.id }}{% endif %}"
+                class="aba-disciplina"
+            >
+                Notas e Frequência
+            </a>
+        </div>
+
+        {% if turma_disciplinas %}
+            <form method="get" class="d-flex align-items-center gap-2">
+                <label for="seletorDisciplinaConteudo" class="visually-hidden">Selecionar disciplina</label>
+                <select
+                    id="seletorDisciplinaConteudo"
+                    name="disciplina"
+                    class="form-select select-pill-portal py-2"
+                    onchange="this.form.submit()"
+                >
+                    {% for td in turma_disciplinas %}
+                        <option value="{{ td.id }}" {% if disciplina_atual and disciplina_atual.id == td.id %}selected{% endif %}>
+                            {{ td.disciplina.nome }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </form>
+        {% endif %}
     </div>
 
+    {% if disciplina_atual and disciplina_atual.horarios.all %}
+        <div class="cartao-portal mb-4">
+            <h3 class="cartao-agenda-titulo mb-3">Horários da disciplina</h3>
+            <div class="d-flex flex-wrap gap-2">
+                {% for horario in disciplina_atual.horarios.all %}
+                    <span class="badge-relatorio badge-relatorio-neutro">
+                        {{ horario.get_dia_semana_display }} – {{ horario.hora_inicio|time:"H:i" }} às {{ horario.hora_fim|time:"H:i" }}
+                    </span>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
     <div class="cartao-portal">
-        {% for numero in "123" %}
+        <h3 class="cartao-agenda-titulo mb-3">Observações pedagógicas</h3>
+
+        {% for obs in observacoes %}
             <article class="item-conteudo">
                 <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2">
-                    <h3 class="conteudo-titulo">Título do Conteúdo {{ numero }}</h3>
-                    <span class="conteudo-data">(Dia/Mês/Ano)</span>
+                    <h4 class="conteudo-titulo">Prof. {{ obs.professor.nome }}</h4>
+                    <span class="conteudo-data">{{ obs.data|date:"d/m/Y" }}</span>
                 </div>
-                <p class="conteudo-descricao">Descrição do conteúdo {{ numero }}</p>
+                <p class="conteudo-descricao">{{ obs.texto }}</p>
             </article>
+        {% empty %}
+            <p class="text-muted mb-0">
+                Nenhuma observação pedagógica registrada até o momento.
+            </p>
         {% endfor %}
     </div>
 </section>
