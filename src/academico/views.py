@@ -2,8 +2,8 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from usuarios.views import acesso_negado
-from .forms import DisciplinaForm, HorarioAulaForm, TurmaDisciplinaForm, TurmaForm
-from .models import Disciplina, HorarioAula, Turma, TurmaDisciplina
+from .forms import DisciplinaForm, HorarioAulaForm, MatriculaForm, TurmaDisciplinaForm, TurmaForm
+from .models import Disciplina, HorarioAula, Matricula, Turma, TurmaDisciplina
 
 
 @login_required(login_url='usuarios:login')
@@ -294,4 +294,24 @@ def cadastrar_horario(request, id):
         request,
         'academico/coordenacao/cadastrar_horario.html',
         {'alocacao': alocacao, 'form': form, 'horarios': horarios},
+    )
+    
+@login_required(login_url='usuarios:login')
+def matricular_aluno(request):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    if request.POST:
+        form = MatriculaForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Aluno matriculado com sucesso.")
+            return redirect('academico:matricular_aluno')
+        messages.error(request, "Erro no preenchimento do formulário.")
+    else:
+        form = MatriculaForm()
+    matriculas = Matricula.objects.all()
+    return render(
+        request,
+        'academico/coordenacao/matricular_aluno.html',
+        {'form': form, 'matriculas': matriculas},
     )
