@@ -8,9 +8,9 @@ class UsuarioEdicaoForm(forms.ModelForm):
         model = Usuario
         fields = ['nome', 'username', 'email']
         widgets = {
-            'nome': forms.TextInput(attrs={'class': 'form-control'}),
-            'username': forms.TextInput(attrs={'class': 'form-control'}),
-            'email': forms.EmailInput(attrs={'class': 'form-control'}),
+            'nome': forms.TextInput(attrs={'class': 'form-control campo-gestor'}),
+            'username': forms.TextInput(attrs={'class': 'form-control campo-gestor'}),
+            'email': forms.EmailInput(attrs={'class': 'form-control campo-gestor'}),
         }
         labels = {
             'nome': 'Nome completo',
@@ -20,8 +20,8 @@ class UsuarioEdicaoForm(forms.ModelForm):
 
 
 class UsuarioForm(UsuarioEdicaoForm):
-    senha = forms.CharField(label='Senha', widget=forms.PasswordInput(attrs={'class': 'form-control'}))
-    confirmar_senha = forms.CharField(label='Confirme a senha', widget=forms.PasswordInput(attrs={'class': 'form-control'}))
+    senha = forms.CharField(label='Senha', widget=forms.PasswordInput(attrs={'class': 'form-control campo-gestor'}))
+    confirmar_senha = forms.CharField(label='Confirme a senha', widget=forms.PasswordInput(attrs={'class': 'form-control campo-gestor'}))
 
     def clean(self):
         cleaned_data = super().clean()
