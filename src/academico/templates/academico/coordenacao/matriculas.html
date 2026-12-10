@@ -1,0 +1,91 @@
+{% extends "academico/coordenacao/base_coordenacao.html" %}
+
+{% block title %}Matrículas – Portal do Gestor{% endblock %}
+
+{% block gestor_content %}
+<section aria-labelledby="titulo-matriculas">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <div>
+            <h2 id="titulo-matriculas" class="titulo-secao-portal mb-1">Matrículas</h2>
+            <p class="text-muted small mb-0">
+                Matricule alunos ativos em turmas ativas. Ao matricular, o aluno é vinculado automaticamente às disciplinas da turma.
+            </p>
+        </div>
+
+        <a href="{% url 'academico:coordenacao_inicio' %}" class="botao-voltar-portal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Voltar</span>
+        </a>
+    </div>
+
+    <!-- Formulário de matrícula (Aluno -> Turma) -->
+    <form method="get" action="{% url 'academico:coordenacao_matriculas' %}" class="mb-4" novalidate>
+        <div class="cartao-gestor-cabecalho d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="fw-semibold">Nova matrícula</span>
+            <span class="small opacity-75">* Campos obrigatórios</span>
+        </div>
+
+        <div class="cartao-gestor-corpo">
+            <div class="row g-3 mb-4">
+                <div class="col-12 col-md-6">
+                    <label for="id_aluno_matricula" class="rotulo-gestor">Aluno *</label>
+                    <select id="id_aluno_matricula" name="aluno" class="form-select campo-gestor">
+                        <option value="">Selecione o aluno ativo</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label for="id_turma_matricula" class="rotulo-gestor">Turma *</label>
+                    <select id="id_turma_matricula" name="turma" class="form-select campo-gestor">
+                        <option value="">Selecione a turma ativa</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end">
+                <button type="submit" class="btn botao-acao-primario">
+                    Matricular aluno
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <!-- Lista de matrículas -->
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+        <h3 class="titulo-secao-portal fs-4 mb-0">Matrículas registradas</h3>
+        <div style="min-width: 240px;">
+            <label for="buscaMatricula" class="visually-hidden">Buscar matrícula</label>
+            <input
+                type="search"
+                id="buscaMatricula"
+                class="form-control campo-gestor"
+                placeholder="Buscar por aluno ou turma"
+            >
+        </div>
+    </div>
+
+    <div class="tabela-gestor-wrapper">
+        <div class="table-responsive">
+            <table class="tabela-gestor">
+                <thead>
+                    <tr>
+                        <th scope="col">Aluno</th>
+                        <th scope="col">Turma</th>
+                        <th scope="col">Data da Matrícula</th>
+                        <th scope="col">Situação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-4">
+                            Nenhuma matrícula registrada.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

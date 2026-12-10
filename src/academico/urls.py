@@ -35,7 +35,7 @@ urlpatterns = [
     path('coordenacao/turmas/alterar/<int:id>/', views.alterar_turma, name='alterar_turma'),
     path('coordenacao/turmas/inativar/<int:id>/', views.inativar_turma, name='inativar_turma'),
     path('coordenacao/turmas/reativar/<int:id>/', views.reativar_turma, name='reativar_turma'),
-    path('coordenacao/alocacoes/', views.coordenacao_alocacoes, name='coordenacao_alocacoes'),
+    path('coordenacao/matriculas/', views.coordenacao_matriculas, name='coordenacao_matriculas'),
     path('coordenacao/alocacoes/professor/', views.alocar_professor, name='alocar_professor'),
     path('coordenacao/alocacoes/<int:id>/horarios/', views.cadastrar_horario, name='cadastrar_horario'),
     path(

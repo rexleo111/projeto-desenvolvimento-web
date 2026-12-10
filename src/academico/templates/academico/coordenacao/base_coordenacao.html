@@ -49,11 +49,23 @@
     <span class="sidebar-item-texto">Turmas</span>
 </a>
 <a
-    href="{% url 'academico:coordenacao_alocacoes' %}"
-    class="sidebar-item {% if 'coordenacao_alocacoes' in rota %}ativo{% endif %}"
+    href="{% url 'academico:coordenacao_matriculas' %}"
+    class="sidebar-item {% if 'matricula' in rota %}ativo{% endif %}"
+>
+    <svg class="sidebar-item-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <line x1="19" y1="8" x2="19" y2="14"></line>
+        <line x1="22" y1="11" x2="16" y2="11"></line>
+    </svg>
+    <span class="sidebar-item-texto">Matrículas</span>
+</a>
+<a
+    href="{% url 'academico:alocar_professor' %}"
+    class="sidebar-item {% if rota == 'alocar_professor' or rota == 'cadastrar_horario' or rota == 'coordenacao_alocacoes_relatorios' %}ativo{% endif %}"
 >
     <img src="{% static 'img/portal/icone-notas.svg' %}" alt="" class="sidebar-item-icone">
-    <span class="sidebar-item-texto">Alocações</span>
+    <span class="sidebar-item-texto">Alocar Professores</span>
 </a>
 <a
     href="{% url 'academico:coordenacao_relatorios' %}"
@@ -105,11 +117,23 @@
     <span class="sidebar-item-texto">Turmas</span>
 </a>
 <a
-    href="{% url 'academico:coordenacao_alocacoes' %}"
-    class="sidebar-item {% if 'coordenacao_alocacoes' in rota %}ativo{% endif %}"
+    href="{% url 'academico:coordenacao_matriculas' %}"
+    class="sidebar-item {% if 'matricula' in rota %}ativo{% endif %}"
+>
+    <svg class="sidebar-item-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <line x1="19" y1="8" x2="19" y2="14"></line>
+        <line x1="22" y1="11" x2="16" y2="11"></line>
+    </svg>
+    <span class="sidebar-item-texto">Matrículas</span>
+</a>
+<a
+    href="{% url 'academico:alocar_professor' %}"
+    class="sidebar-item {% if rota == 'alocar_professor' or rota == 'cadastrar_horario' or rota == 'coordenacao_alocacoes_relatorios' %}ativo{% endif %}"
 >
     <img src="{% static 'img/portal/icone-notas.svg' %}" alt="" class="sidebar-item-icone">
-    <span class="sidebar-item-texto">Alocações</span>
+    <span class="sidebar-item-texto">Alocar Professores</span>
 </a>
 <a
     href="{% url 'academico:coordenacao_relatorios' %}"
