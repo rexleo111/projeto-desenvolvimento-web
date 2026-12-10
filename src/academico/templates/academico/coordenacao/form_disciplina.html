@@ -1,14 +1,65 @@
-{% extends "base_portal.html" %}
+{% extends "academico/coordenacao/base_coordenacao.html" %}
 
-{% block title %}Disciplina – Portal do Coordenador{% endblock %}
-{% block saudacao %}{% if editar %}Alterar disciplina{% else %}Nova disciplina{% endif %}{% endblock %}
-{% block perfil_info %}<div>{{ user.nome }}</div>{% endblock %}
+{% block title %}{% if editar %}Alterar Disciplina{% else %}Nova Disciplina{% endif %} – Portal do Gestor{% endblock %}
 
-{% block portal_content %}
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Salvar</button>
-    <a href="{% url 'academico:listar_disciplinas' %}">Cancelar</a>
-</form>
+{% block gestor_content %}
+<section aria-labelledby="titulo-form-disciplina">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <div>
+            <h2 id="titulo-form-disciplina" class="titulo-secao-portal mb-1">
+                {% if editar %}Alterar disciplina{% else %}Nova disciplina{% endif %}
+            </h2>
+            <p class="text-muted small mb-0">
+                {% if editar %}
+                    Atualize o nome da disciplina selecionada.
+                {% else %}
+                    Informe o nome da nova disciplina oferecida pela instituição.
+                {% endif %}
+            </p>
+        </div>
+
+        <a href="{% url 'academico:listar_disciplinas' %}" class="botao-voltar-portal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Voltar</span>
+        </a>
+    </div>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="cartao-gestor-cabecalho d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="fw-semibold">Dados da disciplina</span>
+            <span class="small opacity-75">* Campo obrigatório</span>
+        </div>
+
+        <div class="cartao-gestor-corpo">
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger rounded-4 mb-4" role="alert">
+                    {% for erro in form.non_field_errors %}
+                        <div>{{ erro }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="mb-4">
+                <label for="{{ form.nome.id_for_label }}" class="rotulo-gestor">{{ form.nome.label }} *</label>
+                {{ form.nome }}
+                {% if form.nome.errors %}
+                    <div class="text-danger small mt-1">{{ form.nome.errors|striptags }}</div>
+                {% endif %}
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-end gap-3 pt-2">
+                <a href="{% url 'academico:listar_disciplinas' %}" class="btn botao-modal-cancelar">
+                    Cancelar
+                </a>
+                <button type="submit" class="btn botao-acao-primario">
+                    Salvar
+                </button>
+            </div>
+        </div>
+    </form>
+</section>
 {% endblock %}

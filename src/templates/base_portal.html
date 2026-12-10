@@ -99,7 +99,7 @@
             <div class="d-flex align-items-center gap-3 ms-auto">
                 <div class="perfil-info-texto text-end">
                     {% block perfil_info %}
-                        <div>Nome completo</div>
+                        <div>{{ user.nome|default:"Nome completo" }}</div>
                         <div>Curso</div>
                         <div>Semestre atual</div>
                     {% endblock %}

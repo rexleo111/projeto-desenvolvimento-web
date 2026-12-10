@@ -1,16 +1,107 @@
-{% extends "base_portal.html" %}
+{% extends "academico/coordenacao/base_coordenacao.html" %}
+{% load static %}
 
-{% block title %}Disciplinas – Portal do Coordenador{% endblock %}
-{% block saudacao %}Disciplinas{% endblock %}
-{% block perfil_info %}<div>{{ user.nome }}</div>{% endblock %}
+{% block title %}Gerenciar Disciplinas – Portal do Gestor{% endblock %}
 
-{% block portal_content %}
-<ul>
-    {% for disciplina in disciplinas %}
-        <li>{{ disciplina.nome }} -- <a href="{% url 'academico:alterar_disciplina' disciplina.id %}">Alterar</a> | <a href="{% url 'academico:excluir_disciplina' disciplina.id %}">Excluir</a></li>
-    {% empty %}
-        <li>Nenhuma disciplina cadastrada.</li>
-    {% endfor %}
-</ul>
-<a href="{% url 'academico:cadastrar_disciplina' %}">Nova disciplina</a>
+{% block gestor_content %}
+<section aria-labelledby="titulo-disciplinas">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <div>
+            <h2 id="titulo-disciplinas" class="titulo-secao-portal mb-1">Gerenciar Disciplinas</h2>
+            <p class="text-muted small mb-0">Consulte, cadastre, altere e exclua disciplinas da instituição.</p>
+        </div>
+
+        <a href="{% url 'academico:coordenacao_inicio' %}" class="botao-voltar-portal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Voltar</span>
+        </a>
+    </div>
+
+    <!-- Busca e ação de cadastro -->
+    <div class="cartao-portal mb-4">
+        <div class="row g-3 align-items-end">
+            <div class="col-12 col-md">
+                <label for="buscaDisciplina" class="rotulo-gestor">Buscar disciplina</label>
+                <input
+                    type="search"
+                    id="buscaDisciplina"
+                    class="form-control campo-gestor"
+                    placeholder="Digite o nome da disciplina"
+                >
+            </div>
+            <div class="col-12 col-md-auto">
+                <a
+                    href="{% url 'academico:cadastrar_disciplina' %}"
+                    class="btn botao-acao-primario w-100"
+                >
+                    Nova disciplina
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabela real de disciplinas -->
+    <div class="tabela-gestor-wrapper">
+        <div class="table-responsive">
+            <table class="tabela-gestor" id="tabelaDisciplinas">
+                <thead>
+                    <tr>
+                        <th scope="col">Disciplina</th>
+                        <th scope="col" style="width: 220px;">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for disciplina in disciplinas %}
+                        <tr data-busca="{{ disciplina.nome|lower }}">
+                            <td class="fw-semibold">{{ disciplina.nome }}</td>
+                            <td>
+                                <div class="d-flex flex-wrap align-items-center gap-2">
+                                    <a
+                                        href="{% url 'academico:alterar_disciplina' disciplina.id %}"
+                                        class="acao-tabela-link acao-tabela-editar"
+                                    >
+                                        <img src="{% static 'img/portal/icone-editar.svg' %}" alt="" width="15" height="15">
+                                        <span>Alterar</span>
+                                    </a>
+                                    <a
+                                        href="{% url 'academico:excluir_disciplina' disciplina.id %}"
+                                        class="acao-tabela-link acao-tabela-inativar"
+                                    >
+                                        <span>Excluir</span>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="2" class="text-center text-muted py-4">
+                                Nenhuma disciplina cadastrada.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    (function () {
+        const inputBusca = document.getElementById('buscaDisciplina');
+        const linhas = document.querySelectorAll('#tabelaDisciplinas tbody tr[data-busca]');
+        if (!inputBusca) return;
+
+        inputBusca.addEventListener('input', function () {
+            const termo = (inputBusca.value || '').trim().toLowerCase();
+            linhas.forEach(function (linha) {
+                const texto = linha.getAttribute('data-busca') || '';
+                linha.classList.toggle('d-none', termo && !texto.includes(termo));
+            });
+        });
+    })();
+</script>
 {% endblock %}

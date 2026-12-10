@@ -1,24 +1,160 @@
-{% extends "base_portal.html" %}
+{% extends "academico/coordenacao/base_coordenacao.html" %}
+{% load static %}
 
-{% block title %}Turmas – Portal do Coordenador{% endblock %}
-{% block saudacao %}Turmas{% endblock %}
-{% block perfil_info %}<div>{{ user.nome }}</div>{% endblock %}
+{% block title %}Gerenciar Turmas – Portal do Gestor{% endblock %}
 
-{% block portal_content %}
-<ul>
-    {% for turma in turmas %}
-        <li>
-            {{ turma.nome }} ({{ turma.ano_letivo }}) -- {% if turma.ativa %}Ativa{% else %}Inativa{% endif %}
-            -- <a href="{% url 'academico:alterar_turma' turma.id %}">Alterar</a>
-                        {% if turma.ativa %}
-                | <a href="{% url 'academico:inativar_turma' turma.id %}">Inativar</a>
-            {% else %}
-                | <a href="{% url 'academico:reativar_turma' turma.id %}">Reativar</a>
-            {% endif %}
-        </li>
-    {% empty %}
-        <li>Nenhuma turma cadastrada.</li>
-    {% endfor %}
-</ul>
-<a href="{% url 'academico:cadastrar_turma' %}">Nova turma</a>
+{% block gestor_content %}
+<section aria-labelledby="titulo-turmas">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <div class="d-flex flex-wrap gap-2">
+            <a
+                href="{% url 'academico:listar_turmas' %}"
+                class="aba-disciplina aba-professor ativa"
+                aria-current="page"
+            >
+                Consultar Turmas
+            </a>
+            <a
+                href="{% url 'academico:cadastrar_turma' %}"
+                class="aba-disciplina aba-professor"
+            >
+                Criar Turma
+            </a>
+        </div>
+
+        <a href="{% url 'academico:coordenacao_inicio' %}" class="botao-voltar-portal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Voltar</span>
+        </a>
+    </div>
+
+    <div class="mb-3">
+        <h2 id="titulo-turmas" class="titulo-secao-portal mb-1">Gerenciar Turmas</h2>
+        <p class="text-muted small mb-0">Consulte, cadastre, altere, inative e reative turmas da instituição.</p>
+    </div>
+
+    <!-- Busca e filtro -->
+    <div class="cartao-portal mb-4">
+        <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-7">
+                <label for="buscaTurma" class="rotulo-gestor">Buscar turma</label>
+                <input
+                    type="search"
+                    id="buscaTurma"
+                    class="form-control campo-gestor"
+                    placeholder="Nome da turma ou ano letivo"
+                >
+            </div>
+            <div class="col-12 col-sm-6 col-md-3">
+                <label for="filtroSituacaoTurma" class="rotulo-gestor">Situação</label>
+                <select id="filtroSituacaoTurma" class="form-select campo-gestor">
+                    <option value="">Todas as situações</option>
+                    <option value="ATIVA">Ativa</option>
+                    <option value="INATIVA">Inativa</option>
+                </select>
+            </div>
+            <div class="col-12 col-sm-6 col-md-2">
+                <a href="{% url 'academico:cadastrar_turma' %}" class="btn botao-acao-primario w-100">
+                    Nova turma
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabela real de turmas -->
+    <div class="tabela-gestor-wrapper">
+        <div class="table-responsive">
+            <table class="tabela-gestor" id="tabelaTurmas">
+                <thead>
+                    <tr>
+                        <th scope="col">Turma</th>
+                        <th scope="col">Ano Letivo</th>
+                        <th scope="col">Situação</th>
+                        <th scope="col" style="width: 240px;">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for turma in turmas %}
+                        <tr
+                            data-busca="{{ turma.nome|lower }} {{ turma.ano_letivo }}"
+                            data-situacao="{% if turma.ativa %}ATIVA{% else %}INATIVA{% endif %}"
+                        >
+                            <td class="fw-semibold">{{ turma.nome }}</td>
+                            <td>{{ turma.ano_letivo }}</td>
+                            <td>
+                                {% if turma.ativa %}
+                                    <span class="badge-status-ativo">Ativa</span>
+                                {% else %}
+                                    <span class="badge-status-inativo">Inativa</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="d-flex flex-wrap align-items-center gap-2">
+                                    <a
+                                        href="{% url 'academico:alterar_turma' turma.id %}"
+                                        class="acao-tabela-link acao-tabela-editar"
+                                    >
+                                        <img src="{% static 'img/portal/icone-editar.svg' %}" alt="" width="15" height="15">
+                                        <span>Alterar</span>
+                                    </a>
+                                    {% if turma.ativa %}
+                                        <a
+                                            href="{% url 'academico:inativar_turma' turma.id %}"
+                                            class="acao-tabela-link acao-tabela-inativar"
+                                        >
+                                            <span>Inativar</span>
+                                        </a>
+                                    {% else %}
+                                        <a
+                                            href="{% url 'academico:reativar_turma' turma.id %}"
+                                            class="acao-tabela-link acao-tabela-editar"
+                                        >
+                                            <span>Reativar</span>
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-4">
+                                Nenhuma turma cadastrada.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <p class="small text-muted mt-3 mb-0">
+        Turmas não são excluídas: ao inativar, o histórico de matrículas, notas e frequências permanece preservado.
+    </p>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    (function () {
+        const inputBusca = document.getElementById('buscaTurma');
+        const selectSituacao = document.getElementById('filtroSituacaoTurma');
+        const linhas = document.querySelectorAll('#tabelaTurmas tbody tr[data-busca]');
+
+        function filtrarTurmas() {
+            const termo = (inputBusca ? inputBusca.value : '').trim().toLowerCase();
+            const situacao = selectSituacao ? selectSituacao.value : '';
+            linhas.forEach(function (linha) {
+                const texto = linha.getAttribute('data-busca') || '';
+                const s = linha.getAttribute('data-situacao') || '';
+                const ok = (!termo || texto.includes(termo)) && (!situacao || s === situacao);
+                linha.classList.toggle('d-none', !ok);
+            });
+        }
+
+        if (inputBusca) inputBusca.addEventListener('input', filtrarTurmas);
+        if (selectSituacao) selectSituacao.addEventListener('change', filtrarTurmas);
+    })();
+</script>
 {% endblock %}

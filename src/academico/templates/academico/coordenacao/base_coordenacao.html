@@ -1,0 +1,159 @@
+{% extends "base_portal.html" %}
+{% load static %}
+
+{% block logo_url %}{% url 'academico:coordenacao_inicio' %}{% endblock %}
+{% block saudacao %}Olá, Gestor!{% endblock %}
+
+{% block perfil_info %}
+    <div>{{ user.nome|default:"Nome completo" }}</div>
+    <div>Semestre atual</div>
+{% endblock %}
+
+{% block menu_itens_desktop %}
+{% with rota=request.resolver_match.url_name %}
+<a
+    href="{% url 'academico:coordenacao_inicio' %}"
+    class="sidebar-item {% if rota == 'coordenacao_inicio' %}ativo{% endif %}"
+>
+    <img src="{% static 'img/portal/icone-disciplinas.svg' %}" alt="" class="sidebar-item-icone">
+    <span class="sidebar-item-texto">Início</span>
+</a>
+<a
+    href="{% url 'usuarios:listar_usuarios' %}"
+    class="sidebar-item {% if 'usuario' in rota %}ativo{% endif %}"
+>
+    <svg class="sidebar-item-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+    </svg>
+    <span class="sidebar-item-texto">Usuários</span>
+</a>
+<a
+    href="{% url 'academico:listar_disciplinas' %}"
+    class="sidebar-item {% if 'disciplina' in rota %}ativo{% endif %}"
+>
+    <img src="{% static 'img/portal/icone-conteudo.svg' %}" alt="" class="sidebar-item-icone">
+    <span class="sidebar-item-texto">Disciplinas</span>
+</a>
+<a
+    href="{% url 'academico:listar_turmas' %}"
+    class="sidebar-item {% if 'turma' in rota %}ativo{% endif %}"
+>
+    <svg class="sidebar-item-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+        <line x1="8" y1="21" x2="16" y2="21"></line>
+        <line x1="12" y1="18" x2="12" y2="21"></line>
+    </svg>
+    <span class="sidebar-item-texto">Turmas</span>
+</a>
+<a
+    href="{% url 'academico:coordenacao_alocacoes' %}"
+    class="sidebar-item {% if 'coordenacao_alocacoes' in rota %}ativo{% endif %}"
+>
+    <img src="{% static 'img/portal/icone-notas.svg' %}" alt="" class="sidebar-item-icone">
+    <span class="sidebar-item-texto">Alocações</span>
+</a>
+<a
+    href="{% url 'academico:coordenacao_relatorios' %}"
+    class="sidebar-item {% if rota == 'coordenacao_relatorios' %}ativo{% endif %}"
+>
+    <img src="{% static 'img/portal/icone-relatorios.svg' %}" alt="" class="sidebar-item-icone">
+    <span class="sidebar-item-texto">Relatórios</span>
+</a>
+{% endwith %}
+{% endblock %}
+
+{% block menu_itens_mobile %}
+{% with rota=request.resolver_match.url_name %}
+<a
+    href="{% url 'academico:coordenacao_inicio' %}"
+    class="sidebar-item {% if rota == 'coordenacao_inicio' %}ativo{% endif %}"
+>
+    <img src="{% static 'img/portal/icone-disciplinas.svg' %}" alt="" class="sidebar-item-icone">
+    <span class="sidebar-item-texto">Início</span>
+</a>
+<a
+    href="{% url 'usuarios:listar_usuarios' %}"
+    class="sidebar-item {% if 'usuario' in rota %}ativo{% endif %}"
+>
+    <svg class="sidebar-item-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+    </svg>
+    <span class="sidebar-item-texto">Usuários</span>
+</a>
+<a
+    href="{% url 'academico:listar_disciplinas' %}"
+    class="sidebar-item {% if 'disciplina' in rota %}ativo{% endif %}"
+>
+    <img src="{% static 'img/portal/icone-conteudo.svg' %}" alt="" class="sidebar-item-icone">
+    <span class="sidebar-item-texto">Disciplinas</span>
+</a>
+<a
+    href="{% url 'academico:listar_turmas' %}"
+    class="sidebar-item {% if 'turma' in rota %}ativo{% endif %}"
+>
+    <svg class="sidebar-item-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+        <line x1="8" y1="21" x2="16" y2="21"></line>
+        <line x1="12" y1="18" x2="12" y2="21"></line>
+    </svg>
+    <span class="sidebar-item-texto">Turmas</span>
+</a>
+<a
+    href="{% url 'academico:coordenacao_alocacoes' %}"
+    class="sidebar-item {% if 'coordenacao_alocacoes' in rota %}ativo{% endif %}"
+>
+    <img src="{% static 'img/portal/icone-notas.svg' %}" alt="" class="sidebar-item-icone">
+    <span class="sidebar-item-texto">Alocações</span>
+</a>
+<a
+    href="{% url 'academico:coordenacao_relatorios' %}"
+    class="sidebar-item {% if rota == 'coordenacao_relatorios' %}ativo{% endif %}"
+>
+    <img src="{% static 'img/portal/icone-relatorios.svg' %}" alt="" class="sidebar-item-icone">
+    <span class="sidebar-item-texto">Relatórios</span>
+</a>
+{% endwith %}
+{% endblock %}
+
+{% block portal_content %}
+<!-- Cards superiores: Horários de Hoje e Datas Importantes -->
+<section class="row g-4 mb-4 pb-1" aria-label="Resumo do dia">
+    <div class="col-12 col-md-6">
+        <div class="cartao-portal h-100">
+            <div class="d-flex align-items-center gap-2">
+                <img src="{% static 'img/portal/icone-relogio.svg' %}" alt="" class="cartao-agenda-icone">
+                <h2 class="cartao-agenda-titulo">Horários de Hoje</h2>
+            </div>
+
+            <ul class="lista-agenda">
+                <li>Hora - Aula X</li>
+                <li>Hora - Aula Y</li>
+                <li>Hora - Aula D</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-6">
+        <div class="cartao-portal h-100">
+            <div class="d-flex align-items-center gap-2">
+                <img src="{% static 'img/portal/icone-calendario.svg' %}" alt="" class="cartao-agenda-icone">
+                <h2 class="cartao-agenda-titulo">Datas Importantes</h2>
+            </div>
+
+            <ul class="lista-agenda">
+                <li>Data - Prova X</li>
+                <li>Data - Prova Y</li>
+                <li>Data - Prova D</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+{% block gestor_content %}{% endblock %}
+{% endblock %}

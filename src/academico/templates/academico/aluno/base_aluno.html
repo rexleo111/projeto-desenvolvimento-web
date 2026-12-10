@@ -4,23 +4,55 @@
 {% block saudacao %}Olá, Aluno!{% endblock %}
 
 {% block menu_itens_desktop %}
+{% with rota=request.resolver_match.url_name %}
 <a
     href="{% url 'academico:aluno_inicio' %}"
-    class="sidebar-item ativo"
+    class="sidebar-item {% if rota == 'aluno_inicio' %}ativo{% endif %}"
 >
     <img src="{% static 'img/portal/icone-disciplinas.svg' %}" alt="" class="sidebar-item-icone">
-    <span class="sidebar-item-texto">Unidades Curriculares</span>
+    <span class="sidebar-item-texto">Início</span>
 </a>
+<a
+    href="{% url 'academico:aluno_conteudo' %}"
+    class="sidebar-item {% if rota == 'aluno_conteudo' %}ativo{% endif %}"
+>
+    <img src="{% static 'img/portal/icone-conteudo.svg' %}" alt="" class="sidebar-item-icone">
+    <span class="sidebar-item-texto">Conteúdos</span>
+</a>
+<a
+    href="{% url 'academico:aluno_notas' %}"
+    class="sidebar-item {% if rota == 'aluno_notas' %}ativo{% endif %}"
+>
+    <img src="{% static 'img/portal/icone-notas.svg' %}" alt="" class="sidebar-item-icone">
+    <span class="sidebar-item-texto">Notas e Frequência</span>
+</a>
+{% endwith %}
 {% endblock %}
 
 {% block menu_itens_mobile %}
+{% with rota=request.resolver_match.url_name %}
 <a
     href="{% url 'academico:aluno_inicio' %}"
-    class="sidebar-item ativo"
+    class="sidebar-item {% if rota == 'aluno_inicio' %}ativo{% endif %}"
 >
     <img src="{% static 'img/portal/icone-disciplinas.svg' %}" alt="" class="sidebar-item-icone">
-    <span class="sidebar-item-texto">Unidades Curriculares</span>
+    <span class="sidebar-item-texto">Início</span>
 </a>
+<a
+    href="{% url 'academico:aluno_conteudo' %}"
+    class="sidebar-item {% if rota == 'aluno_conteudo' %}ativo{% endif %}"
+>
+    <img src="{% static 'img/portal/icone-conteudo.svg' %}" alt="" class="sidebar-item-icone">
+    <span class="sidebar-item-texto">Conteúdos</span>
+</a>
+<a
+    href="{% url 'academico:aluno_notas' %}"
+    class="sidebar-item {% if rota == 'aluno_notas' %}ativo{% endif %}"
+>
+    <img src="{% static 'img/portal/icone-notas.svg' %}" alt="" class="sidebar-item-icone">
+    <span class="sidebar-item-texto">Notas e Frequência</span>
+</a>
+{% endwith %}
 {% endblock %}
 
 {% block portal_content %}

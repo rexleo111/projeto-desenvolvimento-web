@@ -1,7 +1,7 @@
 # Colégio Novo Mundo
 
 [![Status](https://img.shields.io/badge/status-[em_desenvolvimento]-yellow)]()
-[![Versão](https://img.shields.io/badge/versão-[0.7.0]-blue)]()
+[![Versão](https://img.shields.io/badge/versão-[0.11.0]-blue)]()
 [![Licença](https://img.shields.io/badge/licença-[acadêmica]-lightgrey)]()
 
 **Instituição:** Centro Universitário de Brasília (UniCEUB)<br>
@@ -62,24 +62,24 @@ A implementação de uma solução web desenvolvida em Python com o ecossistema 
 
 ## 2. Funcionalidades
 
-| Funcionalidade                | Casos de uso     | Descrição                                                                                                           | Status    |
-| ----------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------- | --------- |
+| Funcionalidade                | Casos de uso     | Descrição                                                                                                           | Status       |
+| ----------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------- | ------------ |
 | Autenticação por perfil       | UC01             | Login com direcionamento ao portal do perfil (Aluno, Professor ou Coordenação) e bloqueio de áreas de outros perfis | Concluída    |
-| Boletim escolar               | UC02             | Consulta de notas, médias e frequência por disciplina, sempre atualizadas                                           | Planejada |
-| Consulta de frequência        | UC03             | Percentual de frequência do aluno por disciplina                                                                    | Planejada |
-| Grade horária e disciplinas   | UC04, UC05       | Consulta da grade horária e das disciplinas em que o aluno está matriculado                                         | Planejada |
-| Alunos da turma               | UC06             | Lista de turmas e alunos sob responsabilidade do professor                                                          | Planejada |
-| Registro de frequência        | UC07             | Chamada por aula, com presença ou ausência de cada aluno                                                            | Planejada |
-| Lançamento de notas           | UC08             | Registro e atualização de notas parciais e finais                                                                   | Planejada |
-| Observações pedagógicas       | UC09             | Registro de observações do professor sobre o aluno                                                                  | Planejada |
-| Cadastro de usuários          | UC10, UC11, UC12 | Cadastro de alunos, professores e coordenadores                                                                     | Planejada |
-| Manutenção de usuários        | UC13, UC14       | Edição e inativação de usuários (sem exclusão, para preservar o histórico)                                          | Planejada |
-| Cadastro de disciplinas       | UC15             | Cadastro das disciplinas oferecidas                                                                                 | Planejada |
-| Organização de turmas         | UC16             | Criação de turmas e alocação de disciplinas, professores e horários                                                 | Planejada |
-| Matrícula                     | UC17             | Matrícula de alunos ativos em turmas ativas                                                                         | Planejada |
-| Relatório de rendimento       | UC18             | Relatório consolidado de médias e frequência dos alunos de uma turma                                                | Planejada |
-| API REST própria              | Sem caso de uso  | Endpoints autenticados para consulta de dados de turmas, alunos e notas (Django REST Framework)                     | Planejada |
-| Consulta de CEP (API externa) | Sem caso de uso  | Preenchimento automático do endereço no cadastro de usuários a partir do CEP                                        | Em andamento |
+| Boletim escolar               | UC02             | Consulta de notas, médias e frequência por disciplina, sempre atualizadas                                           | Em andamento |
+| Consulta de frequência        | UC03             | Percentual de frequência do aluno por disciplina                                                                    | Em andamento |
+| Grade horária e disciplinas   | UC04, UC05       | Consulta da grade horária e das disciplinas em que o aluno está matriculado                                         | Em andamento |
+| Alunos da turma               | UC06             | Lista de turmas e alunos sob responsabilidade do professor                                                          | Em andamento |
+| Registro de frequência        | UC07             | Chamada por aula, com presença ou ausência de cada aluno                                                            | Em andamento |
+| Lançamento de notas           | UC08             | Registro e atualização de notas parciais e finais                                                                   | Em andamento |
+| Observações pedagógicas       | UC09             | Registro de observações do professor sobre o aluno                                                                  | Em andamento |
+| Cadastro de usuários          | UC10, UC11, UC12 | Cadastro de alunos, professores e coordenadores                                                                     | Concluída    |
+| Manutenção de usuários        | UC13, UC14       | Edição e inativação de usuários (sem exclusão, para preservar o histórico)                                          | Concluída    |
+| Cadastro de disciplinas       | UC15             | Cadastro das disciplinas oferecidas                                                                                 | Concluída    |
+| Organização de turmas         | UC16             | Criação de turmas e alocação de disciplinas, professores e horários                                                 | Em andamento |
+| Matrícula                     | UC17             | Matrícula de alunos ativos em turmas ativas                                                                         | Em andamento |
+| Relatório de rendimento       | UC18             | Relatório consolidado de médias e frequência dos alunos de uma turma                                                | Em andamento |
+| API REST própria              | Sem caso de uso  | Endpoints autenticados para consulta de dados de turmas, alunos e notas (Django REST Framework)                     | Planejada    |
+| Consulta de CEP (API externa) | Sem caso de uso  | Preenchimento automático do endereço no cadastro de usuários a partir do CEP                                        | Concluída    |
 
 ### Requisitos não funcionais
 
@@ -96,9 +96,9 @@ A implementação de uma solução web desenvolvida em Python com o ecossistema 
 ## 3. Demonstração
 
 <div align="center">
-  <img src="images/pagina-inicial-gestor.jpg" alt="Tela principal do Gestor" width="700">
+  <img src="images/pagina-inicial-gestor.png" alt="Tela principal do Gestor" width="700">
   <br>
-  <sub><em>Essa é a página inicial da tela do perfil de gestor</em></sub>
+  <sub><em>Página inicial do portal do gestor implementada em Django e Bootstrap</em></sub>
 </div><br>
 
 | Tela                     | Perfil    | Descrição                                                                                                  |
@@ -142,6 +142,7 @@ O sistema segue uma arquitetura web cliente-servidor construída com Django. A i
 ### Camadas do Django
 
 - **Models:** representam as classes do domínio (Usuario, Turma, Matricula, Nota etc.) e fazem o acesso ao banco.
+- **Forms:** validam os dados enviados nos formulários de cadastro e edição no servidor.
 - **Views:** recebem as requisições, checam as permissões e aplicam as regras de negócio.
 - **Templates:** montam as páginas HTML que o navegador exibe.
 - **Django REST Framework:** expõe parte dos dados em formato JSON pela API REST própria.
@@ -152,7 +153,7 @@ O sistema segue uma arquitetura web cliente-servidor construída com Django. A i
 2. O Django recebe o pedido, confere se o perfil tem permissão e executa a regra de negócio.
 3. Quando precisa, o Django lê ou grava os dados no banco SQLite.
 4. O Django devolve uma página HTML (telas) ou um JSON (API REST).
-5. No cadastro de usuário, o navegador consulta a API ViaCEP com o CEP digitado e preenche o endereço automaticamente.
+5. No cadastro de usuário, o navegador consulta o endpoint interno `/buscar-cep/`, que consome a API ViaCEP e devolve o endereço para preenchimento automático.
 
 ### Decisões relevantes
 
@@ -222,10 +223,10 @@ Documentação completa da API: [`docs/API/Contrato Inicial da API - Proj Web.do
 └── src/                                                # Código-fonte da aplicação Django
     ├── manage.py                                       # Utilitário de linha de comando do Django
     ├── config/                                         # Configurações globais e rotas raiz
-    ├── usuarios/                                       # Perfis, autenticação, login e consulta ViaCEP
-    ├── academico/                                      # Turmas, disciplinas, matrículas e portais
+    ├── usuarios/                                       # Perfis, autenticação, CRUD de usuários e consulta ViaCEP
+    ├── academico/                                      # CRUD de disciplinas e turmas, matrículas e portais
     ├── avaliacoes/                                     # Notas, frequências e observações pedagógicas
-    ├── templates/                                      # Templates base compartilhados (base.html, base_portal.html)
+    ├── templates/                                      # Templates base compartilhados (base.html, base_portal.html, messages.html)
     └── static/                                         # CSS e ícones compartilhados dos portais
 ```
 
@@ -374,9 +375,13 @@ Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exempl
 
 ## 13. Histórico de versões
 
-| Versão  | Data       | Descrição                                                             |
-| ------- | ---------- | --------------------------------------------------------------------- |
-| `0.7.0` | 09/12/2026 | Adiciona telas do portal do professor                                 |
+| Versão   | Data       | Descrição                                                                 |
+| -------- | ---------- | ------------------------------------------------------------------------- |
+| `0.11.0` | 09/12/2026 | Adiciona portal do gestor e integra CRUDs de usuários, disciplinas e turmas |
+| `0.10.0` | 09/12/2026 | Adiciona CRUD de turmas no app acadêmico                                  |
+| `0.9.0`  | 09/12/2026 | Adiciona CRUD de disciplinas no app acadêmico                             |
+| `0.8.0`  | 09/12/2026 | Adiciona CRUD de usuários no app usuários                                 |
+| `0.7.0`  | 09/12/2026 | Adiciona telas do portal do professor                                     |
 | `0.6.0` | 09/12/2026 | Adiciona login por perfil, controle de acesso e logout                |
 | `0.5.0` | 09/12/2026 | Adiciona models do app avaliações                                     |
 | `0.4.1` | 09/12/2026 | Configura variáveis de ambiente para segurança e valida SAST (Bandit) |
@@ -398,8 +403,8 @@ Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exempl
 
 ### Problemas conhecidos
 
-- O sistema está em desenvolvimento ativo: os portais de Aluno e Professor já possuem front-end estruturado, mas ainda sem conexão completa com os dados do back-end.
-- O portal da Coordenação, os fluxos de cadastro/matrícula, a API REST própria e o deploy com HTTPS ainda estão pendentes.
+- Os três portais (Aluno, Professor e Gestor) já possuem front-end estruturado e os CRUDs de usuários, disciplinas e turmas já estão integrados ao banco; ainda faltam integrar alocações/matrículas, lançamentos do professor e consultas dinâmicas do aluno.
+- A API REST própria (Django REST Framework) e o deploy em produção com HTTPS ainda estão pendentes.
 
 ### Roadmap
 

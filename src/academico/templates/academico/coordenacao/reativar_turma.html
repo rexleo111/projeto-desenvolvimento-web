@@ -1,14 +1,40 @@
-{% extends "base_portal.html" %}
+{% extends "academico/coordenacao/base_coordenacao.html" %}
 
-{% block title %}Reativar turma – Portal do Coordenador{% endblock %}
-{% block saudacao %}Reativar turma{% endblock %}
-{% block perfil_info %}<div>{{ user.nome }}</div>{% endblock %}
+{% block title %}Reativar Turma – Portal do Gestor{% endblock %}
 
-{% block portal_content %}
-<p>Tem certeza que deseja reativar a turma <strong>{{ turma }}</strong>?</p>
-<form method="post">
-    {% csrf_token %}
-    <button type="submit">Sim, reativar</button>
-    <a href="{% url 'academico:listar_turmas' %}">Cancelar</a>
-</form>
+{% block gestor_content %}
+<section aria-labelledby="titulo-reativar-turma">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <h2 id="titulo-reativar-turma" class="titulo-secao-portal mb-0">Reativar turma</h2>
+        <a href="{% url 'academico:listar_turmas' %}" class="botao-voltar-portal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Voltar</span>
+        </a>
+    </div>
+
+    <div class="cartao-gestor-cabecalho">
+        <span class="fw-semibold">Confirmação de reativação</span>
+    </div>
+
+    <div class="cartao-gestor-corpo">
+        <p class="mb-2">
+            Tem certeza que deseja reativar a turma <strong>{{ turma }}</strong>?
+        </p>
+        <p class="small text-muted mb-4">
+            A turma voltará a ficar ativa para receber matrículas e registros acadêmicos.
+        </p>
+
+        <form method="post" class="d-flex flex-wrap justify-content-end gap-3">
+            {% csrf_token %}
+            <a href="{% url 'academico:listar_turmas' %}" class="btn botao-modal-cancelar">
+                Cancelar
+            </a>
+            <button type="submit" class="btn botao-acao-primario">
+                Sim, reativar
+            </button>
+        </form>
+    </div>
+</section>
 {% endblock %}

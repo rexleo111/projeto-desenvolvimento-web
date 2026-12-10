@@ -1,14 +1,87 @@
-{% extends "base_portal.html" %}
+{% extends "academico/coordenacao/base_coordenacao.html" %}
 
-{% block title %}Turma – Portal do Coordenador{% endblock %}
-{% block saudacao %}{% if editar %}Alterar turma{% else %}Nova turma{% endif %}{% endblock %}
-{% block perfil_info %}<div>{{ user.nome }}</div>{% endblock %}
+{% block title %}{% if editar %}Alterar Turma{% else %}Nova Turma{% endif %} – Portal do Gestor{% endblock %}
 
-{% block portal_content %}
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Salvar</button>
-    <a href="{% url 'academico:listar_turmas' %}">Cancelar</a>
-</form>
+{% block gestor_content %}
+<section aria-labelledby="titulo-form-turma">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <div class="d-flex flex-wrap gap-2">
+            <a
+                href="{% url 'academico:listar_turmas' %}"
+                class="aba-disciplina aba-professor"
+            >
+                Consultar Turmas
+            </a>
+            <span class="aba-disciplina aba-professor ativa" aria-current="page">
+                {% if editar %}Alterar Turma{% else %}Criar Turma{% endif %}
+            </span>
+        </div>
+
+        <a href="{% url 'academico:listar_turmas' %}" class="botao-voltar-portal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Voltar</span>
+        </a>
+    </div>
+
+    <div class="mb-3">
+        <h2 id="titulo-form-turma" class="titulo-secao-portal mb-1">
+            {% if editar %}Alterar turma{% else %}Nova turma{% endif %}
+        </h2>
+        <p class="text-muted small mb-0">
+            {% if editar %}
+                Atualize o nome ou o ano letivo da turma selecionada.
+            {% else %}
+                Informe o nome e o ano letivo para cadastrar uma nova turma ativa.
+            {% endif %}
+        </p>
+    </div>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="cartao-gestor-cabecalho d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="fw-semibold">Dados da Turma</span>
+            <span class="small opacity-75">* Campos obrigatórios</span>
+        </div>
+
+        <div class="cartao-gestor-corpo">
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger rounded-4 mb-4" role="alert">
+                    {% for erro in form.non_field_errors %}
+                        <div>{{ erro }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="row g-3 mb-4">
+                <div class="col-12 col-md-8">
+                    <label for="{{ form.nome.id_for_label }}" class="rotulo-gestor">{{ form.nome.label }} *</label>
+                    {{ form.nome }}
+                    {% if form.nome.errors %}
+                        <div class="text-danger small mt-1">{{ form.nome.errors|striptags }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <label for="{{ form.ano_letivo.id_for_label }}" class="rotulo-gestor">{{ form.ano_letivo.label }} *</label>
+                    {{ form.ano_letivo }}
+                    {% if form.ano_letivo.errors %}
+                        <div class="text-danger small mt-1">{{ form.ano_letivo.errors|striptags }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-end gap-3 pt-2">
+                <a href="{% url 'academico:listar_turmas' %}" class="btn botao-modal-cancelar">
+                    Cancelar
+                </a>
+                <button type="submit" class="btn botao-acao-primario">
+                    Salvar
+                </button>
+            </div>
+        </div>
+    </form>
+</section>
 {% endblock %}

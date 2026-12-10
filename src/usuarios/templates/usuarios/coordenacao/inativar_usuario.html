@@ -1,14 +1,41 @@
-{% extends "base_portal.html" %}
+{% extends "academico/coordenacao/base_coordenacao.html" %}
 
-{% block title %}Inativar usuário – Portal do Coordenador{% endblock %}
-{% block saudacao %}Inativar usuário{% endblock %}
-{% block perfil_info %}<div>{{ user.nome }}</div>{% endblock %}
+{% block title %}Inativar Usuário – Portal do Gestor{% endblock %}
 
-{% block portal_content %}
-<p>Tem certeza que deseja inativar <strong>{{ usuario.nome }}</strong>?</p>
-<form method="post">
-    {% csrf_token %}
-    <button type="submit">Sim, inativar</button>
-    <a href="{% url 'usuarios:listar_usuarios' %}">Cancelar</a>
-</form>
+{% block gestor_content %}
+<section aria-labelledby="titulo-inativar-usuario">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <h2 id="titulo-inativar-usuario" class="titulo-secao-portal mb-0">Inativar usuário</h2>
+        <a href="{% url 'usuarios:listar_usuarios' %}" class="botao-voltar-portal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Voltar</span>
+        </a>
+    </div>
+
+    <div class="cartao-gestor-cabecalho">
+        <span class="fw-semibold">Confirmação de inativação</span>
+    </div>
+
+    <div class="cartao-gestor-corpo">
+        <p class="mb-2">
+            Tem certeza que deseja inativar <strong>{{ usuario.nome }}</strong>
+            (<span class="text-muted">{{ usuario.username }} – {{ usuario.get_perfil_display }}</span>)?
+        </p>
+        <p class="small text-muted mb-4">
+            O acesso ao sistema será bloqueado imediatamente, mas o histórico de notas, frequências e registros será preservado.
+        </p>
+
+        <form method="post" class="d-flex flex-wrap justify-content-end gap-3">
+            {% csrf_token %}
+            <a href="{% url 'usuarios:listar_usuarios' %}" class="btn botao-modal-cancelar">
+                Cancelar
+            </a>
+            <button type="submit" class="btn btn-danger rounded-pill fw-semibold px-4 py-2">
+                Sim, inativar
+            </button>
+        </form>
+    </div>
+</section>
 {% endblock %}
