@@ -1,7 +1,7 @@
 # Colégio Novo Mundo
 
 [![Status](https://img.shields.io/badge/status-[em_desenvolvimento]-yellow)]()
-[![Versão](https://img.shields.io/badge/versão-[0.15.1]-blue)]()
+[![Versão](https://img.shields.io/badge/versão-[0.18.0]-blue)]()
 [![Licença](https://img.shields.io/badge/licença-[acadêmica]-lightgrey)]()
 
 **Instituição:** Centro Universitário de Brasília (UniCEUB)<br>
@@ -88,9 +88,9 @@ A implementação de uma solução web desenvolvida em Python com o ecossistema 
 | Funcionalidade                | Casos de uso     | Descrição                                                                                                           | Status       |
 | ----------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------- | ------------ |
 | Autenticação por perfil       | UC01             | Login com direcionamento ao portal do perfil (Aluno, Professor ou Coordenação) e bloqueio de áreas de outros perfis | Concluída    |
-| Boletim escolar               | UC02             | Consulta de notas, médias e frequência por disciplina, sempre atualizadas                                           | Em andamento |
-| Consulta de frequência        | UC03             | Percentual de frequência do aluno por disciplina                                                                    | Em andamento |
-| Grade horária e disciplinas   | UC04, UC05       | Consulta da grade horária e das disciplinas em que o aluno está matriculado                                         | Em andamento |
+| Boletim escolar               | UC02             | Consulta de notas, médias e frequência por disciplina, sempre atualizadas                                           | Concluída    |
+| Consulta de frequência        | UC03             | Percentual de frequência do aluno por disciplina                                                                    | Concluída    |
+| Grade horária e disciplinas   | UC04, UC05       | Consulta da grade horária e das disciplinas em que o aluno está matriculado                                         | Concluída    |
 | Alunos da turma               | UC06             | Lista de turmas e alunos sob responsabilidade do professor                                                          | Em andamento |
 | Registro de frequência        | UC07             | Chamada por aula, com presença ou ausência de cada aluno                                                            | Em andamento |
 | Lançamento de notas           | UC08             | Registro e atualização de notas parciais e finais                                                                   | Em andamento |
@@ -100,7 +100,7 @@ A implementação de uma solução web desenvolvida em Python com o ecossistema 
 | Cadastro de disciplinas       | UC15             | Cadastro das disciplinas oferecidas                                                                                 | Concluída    |
 | Organização de turmas         | UC16             | Criação de turmas e alocação de disciplinas, professores e horários                                                 | Concluída    |
 | Matrícula                     | UC17             | Matrícula de alunos ativos em turmas ativas                                                                         | Concluída    |
-| Relatório de rendimento       | UC18             | Relatório consolidado de médias e frequência dos alunos de uma turma                                                | Em andamento |
+| Relatório de rendimento       | UC18             | Relatório consolidado de médias e frequência dos alunos de uma turma                                                | Concluída    |
 | API REST própria              | Sem caso de uso  | Endpoints autenticados para consulta de dados de turmas, alunos e notas (Django REST Framework)                     | Concluída    |
 | Consulta de CEP (API externa) | Sem caso de uso  | Preenchimento automático do endereço no cadastro de usuários a partir do CEP                                        | Concluída    |
 
@@ -404,6 +404,9 @@ Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exempl
 
 | Versão   | Data       | Descrição                                                                              |
 | -------- | ---------- | -------------------------------------------------------------------------------------- |
+| `0.18.0` | 10/12/2026 | Integra relatórios de rendimento e alocação do gestor com o banco                      |
+| `0.17.0` | 10/12/2026 | Integra portal do aluno com disciplinas, horários, boletim e observações               |
+| `0.16.0` | 10/12/2026 | Integra tela inicial do professor e remove cards de resumo do dia                      |
 | `0.15.1` | 10/12/2026 | Atualiza versão do Django REST Framework para 3.18.3 e tecnologias do README           |
 | `0.15.0` | 10/12/2026 | Adiciona validação e persistência obrigatória de endereço no cadastro de usuários      |
 | `0.14.0` | 10/12/2026 | Implementa API REST própria com autenticação por token e inclui relatório de segurança |
@@ -435,7 +438,7 @@ Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exempl
 
 ### Problemas conhecidos
 
-- Os três portais (Aluno, Professor e Gestor) já possuem front-end estruturado; os cadastros da coordenação (usuários, disciplinas, turmas, alocações de professores, horários e matrículas) e a API REST já estão integrados ao banco, restando integrar lançamentos do professor, consultas dinâmicas do aluno e relatórios.
+- Os portais do Gestor (cadastros, alocações, matrículas e relatórios), do Aluno (disciplinas, grade horária, boletim e observações) e a API REST já estão integrados ao banco; restam concluir os lançamentos do portal do professor (notas, frequência e observações pedagógicas).
 - O deploy em produção com HTTPS ainda está pendente.
 
 ### Roadmap
@@ -444,7 +447,8 @@ Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exempl
 - [x] Projeto Django criado, com os models e o login funcionando.
 - [x] Cadastros de usuários, disciplinas, turmas, alocações e matrícula.
 - [x] API REST própria com autenticação por token e testes automatizados.
-- [ ] Portais do professor e do aluno e relatório de rendimento integrados ao banco.
+- [x] Portal do aluno e relatórios de rendimento do gestor integrados ao banco.
+- [ ] Lançamentos do portal do professor (notas, frequência e observações) integrados ao banco.
 - [ ] Sistema publicado com HTTPS e validação final de segurança.
 - [ ] Correções finais e apresentação da Fase 2.
 
