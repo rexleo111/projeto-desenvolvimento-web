@@ -28,6 +28,7 @@ urlpatterns = [
         ),
     ),
     path('admin/', admin.site.urls),
+    path('api/', include('api.urls')),
     path('', include('usuarios.urls')),
     path('', include('academico.urls')),
 ]

@@ -15,21 +15,44 @@
 
 ## Sumário
 
-- [1. Descrição do projeto](#1-descrição-do-projeto)
-- [2. Funcionalidades](#2-funcionalidades)
-- [3. Demonstração](#3-demonstração)
-- [4. Tecnologias utilizadas](#4-tecnologias-utilizadas)
-- [5. Arquitetura](#5-arquitetura)
-- [6. Organização dos diretórios](#6-organização-dos-diretórios)
-- [7. Participantes](#7-participantes)
-- [8. Como executar](#8-como-executar)
-- [9. Configuração](#9-configuração)
-- [10. Testes](#10-testes)
-- [11. Uso de inteligência artificial](#11-uso-de-inteligência-artificial)
-- [12. Contribuição e fluxo de trabalho](#12-contribuição-e-fluxo-de-trabalho)
-- [13. Histórico de versões](#13-histórico-de-versões)
-- [14. Limitações e próximos passos](#14-limitações-e-próximos-passos)
-- [15. Licença, referências e contato](#15-licença-referências-e-contato)
+- [Colégio Novo Mundo](#colégio-novo-mundo)
+  - [Sumário](#sumário)
+  - [1. Descrição do projeto](#1-descrição-do-projeto)
+    - [Objetivos](#objetivos)
+    - [Público-alvo](#público-alvo)
+  - [2. Funcionalidades](#2-funcionalidades)
+    - [Requisitos não funcionais](#requisitos-não-funcionais)
+  - [3. Demonstração](#3-demonstração)
+  - [4. Tecnologias utilizadas](#4-tecnologias-utilizadas)
+  - [5. Arquitetura](#5-arquitetura)
+    - [Componentes](#componentes)
+    - [Camadas do Django](#camadas-do-django)
+    - [Como funciona](#como-funciona)
+    - [Decisões relevantes](#decisões-relevantes)
+    - [API externa](#api-externa)
+    - [Endpoints principais](#endpoints-principais)
+  - [6. Organização dos diretórios](#6-organização-dos-diretórios)
+  - [7. Participantes](#7-participantes)
+  - [8. Como executar](#8-como-executar)
+    - [Pré-requisitos](#pré-requisitos)
+    - [Instalação e execução](#instalação-e-execução)
+    - [Implantação](#implantação)
+  - [9. Configuração](#9-configuração)
+  - [10. Testes](#10-testes)
+  - [11. Uso de inteligência artificial](#11-uso-de-inteligência-artificial)
+    - [Declaração de uso](#declaração-de-uso)
+  - [12. Contribuição e fluxo de trabalho](#12-contribuição-e-fluxo-de-trabalho)
+    - [Branches](#branches)
+    - [Commits](#commits)
+    - [Passos adotados](#passos-adotados)
+  - [13. Histórico de versões](#13-histórico-de-versões)
+  - [14. Limitações e próximos passos](#14-limitações-e-próximos-passos)
+    - [Problemas conhecidos](#problemas-conhecidos)
+    - [Roadmap](#roadmap)
+  - [15. Licença, referências e contato](#15-licença-referências-e-contato)
+    - [Documentação complementar](#documentação-complementar)
+    - [Referências](#referências)
+    - [Contato](#contato)
 
 ---
 
@@ -115,14 +138,14 @@ A implementação de uma solução web desenvolvida em Python com o ecossistema 
 
 ## 4. Tecnologias utilizadas
 
-| Camada             | Tecnologia                                | Versão           |
-| ------------------ | ----------------------------------------- | ---------------- |
-| Linguagem          | Python                                    | 3.12+            |
-| Frontend           | Django Templates, HTML5, CSS3, Bootstrap  | Bootstrap 5.3    |
-| Backend            | Django, Requests (integração ViaCEP)      | 6.1.4 / 2.34.2   |
-| Banco de dados     | SQLite                                    | 3                |
-| Testes e segurança | Django TestCase, Bandit (SAST)            | —                |
-| Outras ferramentas | Git, GitHub, Figma, Draw.io               | —                |
+| Camada             | Tecnologia                               | Versão         |
+| ------------------ | ---------------------------------------- | -------------- |
+| Linguagem          | Python                                   | 3.12+          |
+| Frontend           | Django Templates, HTML5, CSS3, Bootstrap | Bootstrap 5.3  |
+| Backend            | Django, Requests (integração ViaCEP)     | 6.1.4 / 2.34.2 |
+| Banco de dados     | SQLite                                   | 3              |
+| Testes e segurança | Django TestCase, Bandit (SAST)           | —              |
+| Outras ferramentas | Git, GitHub, Figma, Draw.io              | —              |
 
 ---
 
@@ -297,10 +320,10 @@ python src/manage.py runserver
 
 ## 9. Configuração
 
-| Variável            | Obrigatória            | Descrição                                      | Exemplo               |
-| ------------------- | ---------------------- | ---------------------------------------------- | --------------------- |
-| `DJANGO_SECRET_KEY` | Obrigatória em produção | Chave secreta usada pelo Django para sessões   | `[gerar localmente]`  |
-| `DJANGO_DEBUG`      | Não (padrão: `True`)   | Habilita ou desabilita o modo de depuração     | `False`               |
+| Variável            | Obrigatória             | Descrição                                    | Exemplo              |
+| ------------------- | ----------------------- | -------------------------------------------- | -------------------- |
+| `DJANGO_SECRET_KEY` | Obrigatória em produção | Chave secreta usada pelo Django para sessões | `[gerar localmente]` |
+| `DJANGO_DEBUG`      | Não (padrão: `True`)    | Habilita ou desabilita o modo de depuração   | `False`              |
 
 Credenciais e chaves reais devem ficar apenas em variáveis de ambiente / arquivo `.env` (não versionado).
 
@@ -313,11 +336,11 @@ python src/manage.py check
 python src/manage.py test
 ```
 
-| Tipo       | Ferramenta            | O que verifica                                      |
-| ---------- | --------------------- | --------------------------------------------------- |
-| Unitários  | Django `TestCase`     | Regras de negócio, models e permissões (em evolução) |
-| Segurança  | Bandit (SAST)         | Análise estática de vulnerabilidades em código Python |
-| Manuais    | Navegador / Postman   | Fluxos de login, portais e integração ViaCEP        |
+| Tipo      | Ferramenta          | O que verifica                                        |
+| --------- | ------------------- | ----------------------------------------------------- |
+| Unitários | Django `TestCase`   | Regras de negócio, models e permissões (em evolução)  |
+| Segurança | Bandit (SAST)       | Análise estática de vulnerabilidades em código Python |
+| Manuais   | Navegador / Postman | Fluxos de login, portais e integração ViaCEP          |
 
 **Cobertura atual:** não medida (suíte de testes automatizados em desenvolvimento).
 
@@ -375,27 +398,28 @@ Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exempl
 
 ## 13. Histórico de versões
 
-| Versão   | Data       | Descrição                                                                 |
-| -------- | ---------- | ------------------------------------------------------------------------- |
-| `0.11.0` | 09/12/2026 | Adiciona portal do gestor e integra CRUDs de usuários, disciplinas e turmas |
-| `0.10.0` | 09/12/2026 | Adiciona CRUD de turmas no app acadêmico                                  |
-| `0.9.0`  | 09/12/2026 | Adiciona CRUD de disciplinas no app acadêmico                             |
-| `0.8.0`  | 09/12/2026 | Adiciona CRUD de usuários no app usuários                                 |
-| `0.7.0`  | 09/12/2026 | Adiciona telas do portal do professor                                     |
-| `0.6.0` | 09/12/2026 | Adiciona login por perfil, controle de acesso e logout                |
-| `0.5.0` | 09/12/2026 | Adiciona models do app avaliações                                     |
-| `0.4.1` | 09/12/2026 | Configura variáveis de ambiente para segurança e valida SAST (Bandit) |
-| `0.4.0` | 08/12/2026 | Adiciona telas de login e portal do aluno                             |
-| `0.3.0` | 08/12/2026 | Adiciona integração com API ViaCEP                                    |
-| `0.2.0` | 08/12/2026 | Adiciona models do app acadêmico                                      |
-| `0.1.0` | 08/12/2026 | Cria projeto Django e models de usuário                               |
-| `0.0.7` | 09/10/2026 | Adiciona documentação do protótipo e atualiza README                  |
-| `0.0.6` | 09/10/2026 | Adicionar Modelo Lógico earquitetura da aplicaçao                     |
-| `0.0.5` | 08/10/2026 | Adicionar planejamento                                                |
-| `0.0.4` | 08/10/2026 | Adicionar contrato inicial da API                                     |
-| `0.0.3` | 08/10/2026 | Adicionar plano de integração externa com api do Via CEP              |
-| `0.0.2` | 08/10/2026 | Preenchimento inicial do README                                       |
-| `0.0.1` | 07/10/2026 | Estrutura inicial do repositório                                      |
+| Versão   | Data       | Descrição                                                                              |
+| -------- | ---------- | -------------------------------------------------------------------------------------- |
+| `0.12.0` | 09/12/2026 | Implementa API REST própria com autenticação por token e endpoints de turmas e boletim |
+| `0.11.0` | 09/12/2026 | Adiciona portal do gestor e integra CRUDs de usuários, disciplinas e turmas            |
+| `0.10.0` | 09/12/2026 | Adiciona CRUD de turmas no app acadêmico                                               |
+| `0.9.0`  | 09/12/2026 | Adiciona CRUD de disciplinas no app acadêmico                                          |
+| `0.8.0`  | 09/12/2026 | Adiciona CRUD de usuários no app usuários                                              |
+| `0.7.0`  | 09/12/2026 | Adiciona telas do portal do professor                                                  |
+| `0.6.0`  | 09/12/2026 | Adiciona login por perfil, controle de acesso e logout                                 |
+| `0.5.0`  | 09/12/2026 | Adiciona models do app avaliações                                                      |
+| `0.4.1`  | 09/12/2026 | Configura variáveis de ambiente para segurança e valida SAST (Bandit)                  |
+| `0.4.0`  | 08/12/2026 | Adiciona telas de login e portal do aluno                                              |
+| `0.3.0`  | 08/12/2026 | Adiciona integração com API ViaCEP                                                     |
+| `0.2.0`  | 08/12/2026 | Adiciona models do app acadêmico                                                       |
+| `0.1.0`  | 08/12/2026 | Cria projeto Django e models de usuário                                                |
+| `0.0.7`  | 09/10/2026 | Adiciona documentação do protótipo e atualiza README                                   |
+| `0.0.6`  | 09/10/2026 | Adicionar Modelo Lógico earquitetura da aplicaçao                                      |
+| `0.0.5`  | 08/10/2026 | Adicionar planejamento                                                                 |
+| `0.0.4`  | 08/10/2026 | Adicionar contrato inicial da API                                                      |
+| `0.0.3`  | 08/10/2026 | Adicionar plano de integração externa com api do Via CEP                               |
+| `0.0.2`  | 08/10/2026 | Preenchimento inicial do README                                                        |
+| `0.0.1`  | 07/10/2026 | Estrutura inicial do repositório                                                       |
 
 ---
 
