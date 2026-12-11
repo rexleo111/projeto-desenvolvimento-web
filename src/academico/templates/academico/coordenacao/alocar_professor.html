@@ -128,16 +128,24 @@
                                 </span>
                             </td>
                             <td>
-                                <a
-                                    href="{% url 'academico:cadastrar_horario' alocacao.id %}"
-                                    class="acao-tabela-link acao-tabela-editar"
-                                >
-                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <polyline points="12 6 12 12 16 14"></polyline>
-                                    </svg>
-                                    <span>Horários</span>
-                                </a>
+                                <div class="d-flex flex-wrap align-items-center gap-2">
+                                    <a
+                                        href="{% url 'academico:cadastrar_horario' alocacao.id %}"
+                                        class="acao-tabela-link acao-tabela-editar"
+                                    >
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <polyline points="12 6 12 12 16 14"></polyline>
+                                        </svg>
+                                        <span>Horários</span>
+                                    </a>
+                                    <a
+                                        href="{% url 'academico:excluir_alocacao' alocacao.id %}"
+                                        class="acao-tabela-link acao-tabela-inativar"
+                                    >
+                                        <span>Excluir</span>
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     {% empty %}
