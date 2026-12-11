@@ -28,6 +28,7 @@ if os.environ.get('VERCEL'):
         from django.core.management import call_command
 
         call_command('migrate', verbosity=0)
-        call_command('carregar_dados_demo', verbosity=0)
+        if os.environ.get('DJANGO_DEMO_PASSWORD'):
+            call_command('carregar_dados_demo', verbosity=0)
 
 app = application
