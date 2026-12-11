@@ -9,4 +9,5 @@ urlpatterns = [
     path('professor/notas/alterar/<int:id>/', views.alterar_nota, name='alterar_nota'),
     path('professor/alocacao/<int:id>/frequencia/', views.lancar_frequencia, name='lancar_frequencia'),
     path('professor/alocacao/<int:id>/observacao/', views.registrar_observacao, name='registrar_observacao'),
+    path('professor/alocacao/<int:id>/relatorio/', views.relatorio_turma, name='relatorio_turma'),
 ]

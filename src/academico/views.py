@@ -155,7 +155,8 @@ def professor_frequencia(request):
 def professor_relatorios(request):
     if request.user.perfil != 'PROFESSOR':
         return acesso_negado(request)
-    return render(request, 'academico/professor/relatorios.html')
+    messages.info(request, "Escolha uma turma para acompanhar os relatórios.")
+    return redirect('academico:professor_inicio')
 
 
 @login_required(login_url='usuarios:login')

@@ -34,7 +34,7 @@
 </a>
 <a
     href="{% url 'academico:professor_relatorios' %}"
-    class="sidebar-item {% if rota == 'professor_relatorios' %}ativo{% endif %}"
+    class="sidebar-item {% if rota == 'professor_relatorios' or rota == 'relatorio_turma' %}ativo{% endif %}"
 >
     <img src="{% static 'img/portal/icone-relatorios.svg' %}" alt="" class="sidebar-item-icone">
     <span class="sidebar-item-texto">Relatórios</span>
@@ -67,7 +67,7 @@
 </a>
 <a
     href="{% url 'academico:professor_relatorios' %}"
-    class="sidebar-item {% if rota == 'professor_relatorios' %}ativo{% endif %}"
+    class="sidebar-item {% if rota == 'professor_relatorios' or rota == 'relatorio_turma' %}ativo{% endif %}"
 >
     <img src="{% static 'img/portal/icone-relatorios.svg' %}" alt="" class="sidebar-item-icone">
     <span class="sidebar-item-texto">Relatórios</span>
