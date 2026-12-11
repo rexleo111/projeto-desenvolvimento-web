@@ -1,7 +1,7 @@
 # Colégio Novo Mundo
 
 [![Status](https://img.shields.io/badge/status-[concluído]-brightgreen)]()
-[![Versão](https://img.shields.io/badge/versão-[1.0.0]-blue)]()
+[![Versão](https://img.shields.io/badge/versão-[1.0.1]-blue)]()
 [![Licença](https://img.shields.io/badge/licença-[acadêmica]-lightgrey)]()
 
 **Instituição:** Centro Universitário de Brasília (UniCEUB)<br>
@@ -362,11 +362,11 @@ python src/manage.py test usuarios academico avaliacoes api
 
 | Tipo      | Ferramenta          | O que verifica                                                              |
 | --------- | ------------------- | --------------------------------------------------------------------------- |
-| Unitários | Django `TestCase`   | Autenticação, permissões, CRUDs, portais, avaliações, cálculos, dados demo e API REST (24 testes) |
+| Unitários | Django `TestCase`   | Autenticação, permissões, CRUDs, portais, avaliações, cálculos, dados demo e API REST (25 testes) |
 | Segurança | Bandit (SAST), `check --deploy` e DAST | Análise estática (`0` issues em produção), cabeçalhos HTTPS, CSRF e controle de acesso ([relatório](docs/seguranca/relatorio-seguranca.md)) |
 | Manuais   | Navegador / Postman | Fluxos de login, portais, Swagger/ReDoc e integração ViaCEP                 |
 
-**Cobertura atual:** 24 testes automatizados aprovados (`usuarios`, `academico`, `avaliacoes` e `api`); cobertura percentual de linhas não medida.
+**Cobertura atual:** 25 testes automatizados aprovados (`usuarios`, `academico`, `avaliacoes` e `api`); cobertura percentual de linhas não medida.
 
 ---
 
@@ -424,6 +424,7 @@ Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exempl
 
 | Versão   | Data       | Descrição                                                                              |
 | -------- | ---------- | -------------------------------------------------------------------------------------- |
+| `1.0.1`  | 11/12/2026 | Corrige sessão entre instâncias serverless na Vercel e conclui roadmap                 |
 | `1.0.0`  | 11/12/2026 | Versão final publicada na Vercel (HTTPS), com carga demo por ambiente, SAST/DAST e 24 testes |
 | `0.22.0` | 11/12/2026 | Padroniza telas do professor, amplia testes, configura deploy na Vercel e atualiza SAST/DAST |
 | `0.21.0` | 10/12/2026 | Adiciona exclusão de alocação na coordenação                                           |
