@@ -9,6 +9,7 @@ __pycache__/
 # Banco local e variáveis de ambiente
 db.sqlite3
 .env
+src/staticfiles/
 
 # Editores
 .vscode/

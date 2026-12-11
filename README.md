@@ -1,7 +1,7 @@
 # Colégio Novo Mundo
 
 [![Status](https://img.shields.io/badge/status-[em_desenvolvimento]-yellow)]()
-[![Versão](https://img.shields.io/badge/versão-[0.21.0]-blue)]()
+[![Versão](https://img.shields.io/badge/versão-[0.22.0]-blue)]()
 [![Licença](https://img.shields.io/badge/licença-[acadêmica]-lightgrey)]()
 
 **Instituição:** Centro Universitário de Brasília (UniCEUB)<br>
@@ -91,10 +91,10 @@ A implementação de uma solução web desenvolvida em Python com o ecossistema 
 | Boletim escolar               | UC02             | Consulta de notas, médias e frequência por disciplina, sempre atualizadas                                           | Concluída    |
 | Consulta de frequência        | UC03             | Percentual de frequência do aluno por disciplina                                                                    | Concluída    |
 | Grade horária e disciplinas   | UC04, UC05       | Consulta da grade horária e das disciplinas em que o aluno está matriculado                                         | Concluída    |
-| Alunos da turma               | UC06             | Lista de turmas e alunos sob responsabilidade do professor                                                          | Em andamento |
-| Registro de frequência        | UC07             | Chamada por aula, com presença ou ausência de cada aluno                                                            | Em andamento |
-| Lançamento de notas           | UC08             | Registro e atualização de notas parciais e finais                                                                   | Em andamento |
-| Observações pedagógicas       | UC09             | Registro de observações do professor sobre o aluno                                                                  | Em andamento |
+| Alunos da turma               | UC06             | Lista de turmas e alunos sob responsabilidade do professor                                                          | Concluída    |
+| Registro de frequência        | UC07             | Chamada por aula, com presença ou ausência de cada aluno                                                            | Concluída    |
+| Lançamento de notas           | UC08             | Registro e atualização de notas parciais e finais                                                                   | Concluída    |
+| Observações pedagógicas       | UC09             | Registro de observações do professor sobre o aluno                                                                  | Concluída    |
 | Cadastro de usuários          | UC10, UC11, UC12 | Cadastro de alunos, professores e coordenadores                                                                     | Concluída    |
 | Manutenção de usuários        | UC13, UC14       | Edição e inativação de usuários (sem exclusão, para preservar o histórico)                                          | Concluída    |
 | Cadastro de disciplinas       | UC15             | Cadastro das disciplinas oferecidas                                                                                 | Concluída    |
@@ -142,7 +142,7 @@ A implementação de uma solução web desenvolvida em Python com o ecossistema 
 | ------------------ | ---------------------------------------- | -------------- |
 | Linguagem          | Python                                   | 3.12+          |
 | Frontend           | Django Templates, HTML5, CSS3, Bootstrap, JavaScript | Bootstrap 5.3.3 |
-| Backend            | Django, Django REST Framework, Requests  | 6.1.4 / 3.18.3 / 2.34.2 |
+| Backend            | Django, DRF, drf-spectacular, Requests, WhiteNoise   | 6.1.4 / 3.18.3 / 0.30.0 / 2.34.2 / 6.9.0 |
 | Banco de dados     | SQLite                                   | 3              |
 | Testes e segurança | Django TestCase, Bandit (SAST)           | —              |
 | Outras ferramentas | Git, GitHub, Figma, Draw.io              | —              |
@@ -207,7 +207,10 @@ A API REST própria usa a URL base `/api/`, responde em JSON e exige autenticaç
 | ------ | ------------------ | ----------------------- | ----------------------------------------------------------------------- |
 | `POST` | `/api/auth/token/` | Qualquer pessoa         | Faz login e devolve o token de acesso                                   |
 | `GET`  | `/api/turmas/`     | Coordenação e Professor | Lista as turmas com suas disciplinas e professores                      |
-| `GET`  | `/api/boletim/`    | Aluno e Coordenação     | Mostra o boletim do aluno, com notas, média e frequência por disciplina |
+| `GET`  | `/api/boletim/`      | Aluno e Coordenação     | Mostra o boletim do aluno, com notas, média e frequência por disciplina |
+| `GET`  | `/api/schema/`       | Público (documentação)  | Esquema OpenAPI 3 gerado pelo `drf-spectacular`                         |
+| `GET`  | `/api/docs/swagger/` | Público (documentação)  | Documentação interativa da API (Swagger UI)                             |
+| `GET`  | `/api/docs/redoc/`   | Público (documentação)  | Documentação de referência da API (ReDoc)                               |
 
 Documentação completa da API: [`docs/API/Contrato Inicial da API - Proj Web.docx.pdf`](<docs/API/Contrato Inicial da API - Proj Web.docx.pdf>)
 
@@ -219,6 +222,7 @@ Documentação completa da API: [`docs/API/Contrato Inicial da API - Proj Web.do
 .
 ├── README.md                                           # Documentação principal do projeto
 ├── requirements.txt                                    # Dependências Python do projeto
+├── vercel.json                                         # Configuração de build e roteamento para a Vercel
 ├── docs/                                               # Documentação do projeto
 │   ├── API/
 │   │   ├── Contrato Inicial da API - Proj Web.docx.pdf     # Contrato inicial da API REST própria
@@ -310,24 +314,36 @@ pip install -r requirements.txt
 # 4. Aplicar migrações do banco de dados
 python src/manage.py migrate
 
-# 5. Executar a aplicação
+# 5. (Opcional) Carregar dados iniciais de demonstração
+python src/manage.py carregar_dados_demo
+
+# 6. Executar a aplicação
 python src/manage.py runserver
 ```
 
 **Acesso local:** `http://127.0.0.1:8000/`
 
+**Contas de demonstração** (criadas por `carregar_dados_demo`, senha `escola2026`):
+- **Gestor:** `gestor`
+- **Professor:** `professor`
+- **Aluno:** `aluno` (além de `aluno2` e `aluno3`)
+
 ### Implantação
 
-- **Ambiente:** em definição para a entrega final (com acesso via HTTPS).
+- **Plataforma:** Vercel (runtime Python WSGI via `vercel.json` e `src/config/wsgi.py`), com acesso via HTTPS e estáticos servidos por `WhiteNoise`.
+- **Variáveis de ambiente na Vercel:** configurar `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False` e (se usar domínio próprio) `DJANGO_ALLOWED_HOSTS` e `DJANGO_CSRF_TRUSTED_ORIGINS`.
+- **Carga inicial na Vercel:** no cold start, o `wsgi.py` inicializa o banco SQLite gravável em `/tmp/db.sqlite3` executando `migrate` e `carregar_dados_demo` automaticamente para demonstração.
 
 ---
 
 ## 9. Configuração
 
-| Variável            | Obrigatória             | Descrição                                    | Exemplo              |
-| ------------------- | ----------------------- | -------------------------------------------- | -------------------- |
-| `DJANGO_SECRET_KEY` | Obrigatória em produção | Chave secreta usada pelo Django para sessões | `[gerar localmente]` |
-| `DJANGO_DEBUG`      | Não (padrão: `True`)    | Habilita ou desabilita o modo de depuração   | `False`              |
+| Variável                      | Obrigatória             | Descrição                                                   | Exemplo                          |
+| ----------------------------- | ----------------------- | ----------------------------------------------------------- | -------------------------------- |
+| `DJANGO_SECRET_KEY`           | Obrigatória em produção | Chave secreta usada pelo Django para sessões                | `[gerar localmente]`             |
+| `DJANGO_DEBUG`                | Não (padrão: `True`)    | Habilita ou desabilita o modo de depuração                  | `False`                          |
+| `DJANGO_ALLOWED_HOSTS`        | Não (padrão `.vercel.app` na Vercel) | Hosts permitidos separados por vírgula           | `meu-app.vercel.app`             |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | Não (padrão `https://*.vercel.app`)  | Origens confiáveis para CSRF separadas por vírgula | `https://meu-app.vercel.app`   |
 
 Credenciais e chaves reais devem ficar apenas em variáveis de ambiente / arquivo `.env` (não versionado).
 
@@ -340,13 +356,13 @@ python src/manage.py check
 python src/manage.py test usuarios academico avaliacoes api
 ```
 
-| Tipo      | Ferramenta          | O que verifica                                                          |
-| --------- | ------------------- | ----------------------------------------------------------------------- |
-| Unitários | Django `TestCase`   | Autenticação, permissões, CRUDs, portais, cálculos e API REST (16 testes) |
-| Segurança | Bandit (SAST)       | Análise estática de vulnerabilidades em código Python                   |
-| Manuais   | Navegador / Postman | Fluxos de login, portais e integração ViaCEP                            |
+| Tipo      | Ferramenta          | O que verifica                                                              |
+| --------- | ------------------- | --------------------------------------------------------------------------- |
+| Unitários | Django `TestCase`   | Autenticação, permissões, CRUDs, portais, avaliações, cálculos, dados demo e API REST (23 testes) |
+| Segurança | Bandit (SAST), `check --deploy` e DAST | Análise estática (`0` issues em produção), cabeçalhos HTTPS, CSRF e controle de acesso ([relatório](docs/seguranca/relatorio-seguranca.md)) |
+| Manuais   | Navegador / Postman | Fluxos de login, portais, Swagger/ReDoc e integração ViaCEP                 |
 
-**Cobertura atual:** 16 testes automatizados aprovados (`usuarios`, `academico`, `avaliacoes` e `api`); cobertura percentual de linhas não medida.
+**Cobertura atual:** 23 testes automatizados aprovados (`usuarios`, `academico`, `avaliacoes` e `api`); cobertura percentual de linhas não medida.
 
 ---
 
@@ -404,6 +420,7 @@ Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exempl
 
 | Versão   | Data       | Descrição                                                                              |
 | -------- | ---------- | -------------------------------------------------------------------------------------- |
+| `0.22.0` | 11/12/2026 | Padroniza telas do professor, amplia testes, configura deploy na Vercel e atualiza SAST/DAST |
 | `0.21.0` | 10/12/2026 | Adiciona exclusão de alocação na coordenação                                           |
 | `0.20.1` | 10/12/2026 | Padroniza regra de situação no relatório do professor                                  |
 | `0.20.0` | 10/12/2026 | Integra relatório da turma no portal do professor                                      |
@@ -443,8 +460,8 @@ Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exempl
 
 ### Problemas conhecidos
 
-- Os portais do Gestor (cadastros, alocações, matrículas e relatórios), do Aluno (disciplinas, grade horária, boletim e observações) e a API REST já estão integrados ao banco; restam concluir os lançamentos do portal do professor (notas, frequência e observações pedagógicas).
-- O deploy em produção com HTTPS ainda está pendente.
+- Todos os três portais (Aluno, Professor e Gestor) e a API REST (com Swagger/ReDoc) estão integrados ao banco de dados.
+- Na implantação em ambiente serverless da Vercel, o banco SQLite é inicializado em `/tmp/db.sqlite3` com dados de demonstração a cada *cold start* (persistência efêmera adequada apenas para demonstração acadêmica).
 
 ### Roadmap
 
@@ -453,9 +470,9 @@ Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exempl
 - [x] Cadastros de usuários, disciplinas, turmas, alocações e matrícula.
 - [x] API REST própria com autenticação por token e testes automatizados.
 - [x] Portal do aluno e relatórios de rendimento do gestor integrados ao banco.
-- [ ] Lançamentos do portal do professor (notas, frequência e observações) integrados ao banco.
-- [ ] Sistema publicado com HTTPS e validação final de segurança.
-- [ ] Correções finais e apresentação da Fase 2.
+- [x] Lançamentos do portal do professor (notas, frequência e observações) integrados ao banco.
+- [x] Validação final de segurança (SAST/DAST) e configuração HTTPS para produção.
+- [ ] Publicação final na Vercel e apresentação da Fase 2.
 
 ---
 
