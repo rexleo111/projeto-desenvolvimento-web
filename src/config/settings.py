@@ -47,6 +47,8 @@ INSTALLED_APPS = [
     'academico',
     'avaliacoes',
     'api',
+    'drf_spectacular',
+    'drf_spectacular_sidecar',
 ]
 
 AUTH_USER_MODEL = 'usuarios.Usuario'
@@ -148,4 +150,15 @@ REST_FRAMEWORK = {
     ],
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
     'PAGE_SIZE': 20,
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'API do Colégio Novo Mundo',
+    'DESCRIPTION': 'Documentação dos endpoints da API REST do sistema de gestão escolar.',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+    'SWAGGER_UI_DIST': 'SIDECAR',
+    'SWAGGER_UI_FAVOURICON_HREF': 'SIDECAR',
+    'REDOC_DIST': 'SIDECAR',
 }
