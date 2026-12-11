@@ -3,12 +3,61 @@
 {% block title %}Alterar Nota – Portal do Professor{% endblock %}
 
 {% block professor_content %}
-<h2>Alterar Nota – {{ alocacao.disciplina }} ({{ alocacao.turma }})</h2>
+<section aria-labelledby="titulo-alterar-nota">
+    {% include "academico/professor/_abas_disciplina.html" with aba_ativa="notas" %}
 
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Salvar</button>
-    <a href="{% url 'avaliacoes:lancar_nota' alocacao.id %}">Cancelar</a>
-</form>
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="cartao-gestor-cabecalho d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span id="titulo-alterar-nota" class="fw-semibold">Alterar nota</span>
+            <span class="small opacity-75">* Campos obrigatórios</span>
+        </div>
+
+        <div class="cartao-gestor-corpo">
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger rounded-4 mb-4" role="alert">
+                    {% for erro in form.non_field_errors %}
+                        <div>{{ erro }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="row g-3 align-items-start mb-4">
+                <div class="col-12 col-md-5">
+                    <label for="{{ form.matricula.id_for_label }}" class="rotulo-gestor">{{ form.matricula.label }} *</label>
+                    {{ form.matricula }}
+                    {% if form.matricula.errors %}
+                        <div class="text-danger small mt-1">{{ form.matricula.errors|striptags }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <label for="{{ form.tipo.id_for_label }}" class="rotulo-gestor">{{ form.tipo.label }} *</label>
+                    {{ form.tipo }}
+                    {% if form.tipo.errors %}
+                        <div class="text-danger small mt-1">{{ form.tipo.errors|striptags }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <label for="{{ form.valor.id_for_label }}" class="rotulo-gestor">{{ form.valor.label }} *</label>
+                    {{ form.valor }}
+                    {% if form.valor.errors %}
+                        <div class="text-danger small mt-1">{{ form.valor.errors|striptags }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-end gap-3">
+                <a href="{% url 'avaliacoes:lancar_nota' alocacao.id %}" class="btn botao-modal-cancelar">
+                    Cancelar
+                </a>
+                <button type="submit" class="btn botao-acao-primario">
+                    Salvar alterações
+                </button>
+            </div>
+        </div>
+    </form>
+</section>
 {% endblock %}

@@ -6,25 +6,38 @@
 <section aria-label="Registro de frequência">
     {% include "academico/professor/_abas_disciplina.html" with aba_ativa="frequencia" %}
 
-    <form method="post">
+    <form method="post" novalidate>
         {% csrf_token %}
         <div class="cartao-portal mb-4">
-            {{ form.non_field_errors }}
-            <div class="row g-3 align-items-end">
-                <div class="col-md-5">
-                    {{ form.matricula.label_tag }}
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger rounded-4 mb-3" role="alert">
+                    {% for erro in form.non_field_errors %}
+                        <div>{{ erro }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="row g-3 align-items-start">
+                <div class="col-12 col-md-5">
+                    <label for="{{ form.matricula.id_for_label }}" class="rotulo-gestor">{{ form.matricula.label }} *</label>
                     {{ form.matricula }}
-                    {{ form.matricula.errors }}
+                    {% if form.matricula.errors %}
+                        <div class="text-danger small mt-1">{{ form.matricula.errors|striptags }}</div>
+                    {% endif %}
                 </div>
-                <div class="col-md-4">
-                    {{ form.data.label_tag }}
+                <div class="col-12 col-md-4">
+                    <label for="{{ form.data.id_for_label }}" class="rotulo-gestor">{{ form.data.label }} *</label>
                     {{ form.data }}
-                    {{ form.data.errors }}
+                    {% if form.data.errors %}
+                        <div class="text-danger small mt-1">{{ form.data.errors|striptags }}</div>
+                    {% endif %}
                 </div>
-                <div class="col-md-3">
-                    {{ form.presente.label_tag }}
+                <div class="col-12 col-md-3">
+                    <label for="{{ form.presente.id_for_label }}" class="rotulo-gestor">{{ form.presente.label }} *</label>
                     {{ form.presente }}
-                    {{ form.presente.errors }}
+                    {% if form.presente.errors %}
+                        <div class="text-danger small mt-1">{{ form.presente.errors|striptags }}</div>
+                    {% endif %}
                 </div>
             </div>
         </div>
@@ -42,13 +55,19 @@
                     <tbody>
                         {% for frequencia in frequencias %}
                             <tr>
-                                <td class="col-discente">{{ frequencia.matricula.aluno }}</td>
+                                <td class="col-discente fw-semibold">{{ frequencia.matricula.aluno }}</td>
                                 <td>{{ frequencia.data|date:"d/m/Y" }}</td>
-                                <td>{% if frequencia.presente %}Presente{% else %}Ausente{% endif %}</td>
+                                <td>
+                                    {% if frequencia.presente %}
+                                        <span class="badge-status-ativo">Presente</span>
+                                    {% else %}
+                                        <span class="badge-status-inativo text-danger">Ausente</span>
+                                    {% endif %}
+                                </td>
                             </tr>
                         {% empty %}
                             <tr>
-                                <td colspan="3">Nenhuma frequência registrada.</td>
+                                <td colspan="3" class="text-center text-muted py-4">Nenhuma frequência registrada.</td>
                             </tr>
                         {% endfor %}
                     </tbody>
@@ -57,7 +76,7 @@
         </div>
 
         <div class="d-flex flex-wrap justify-content-end gap-3 mt-4">
-            <a href="{% url 'academico:professor_relatorios' %}" class="botao-acao-secundario">
+            <a href="{% url 'avaliacoes:relatorio_turma' alocacao.id %}" class="botao-acao-secundario">
                 GERAR RELATÓRIO
             </a>
             <button type="submit" class="btn botao-acao-primario">

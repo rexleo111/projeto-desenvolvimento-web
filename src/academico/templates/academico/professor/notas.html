@@ -1,4 +1,5 @@
 {% extends "academico/professor/base_professor.html" %}
+{% load static %}
 
 {% block title %}Registrar Notas – Portal do Professor{% endblock %}
 
@@ -6,25 +7,38 @@
 <section aria-label="Registro de notas">
     {% include "academico/professor/_abas_disciplina.html" with aba_ativa="notas" %}
 
-    <form method="post">
+    <form method="post" novalidate>
         {% csrf_token %}
         <div class="cartao-portal mb-4">
-            {{ form.non_field_errors }}
-            <div class="row g-3 align-items-end">
-                <div class="col-md-5">
-                    {{ form.matricula.label_tag }}
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger rounded-4 mb-3" role="alert">
+                    {% for erro in form.non_field_errors %}
+                        <div>{{ erro }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="row g-3 align-items-start">
+                <div class="col-12 col-md-5">
+                    <label for="{{ form.matricula.id_for_label }}" class="rotulo-gestor">{{ form.matricula.label }} *</label>
                     {{ form.matricula }}
-                    {{ form.matricula.errors }}
+                    {% if form.matricula.errors %}
+                        <div class="text-danger small mt-1">{{ form.matricula.errors|striptags }}</div>
+                    {% endif %}
                 </div>
-                <div class="col-md-3">
-                    {{ form.tipo.label_tag }}
+                <div class="col-12 col-md-4">
+                    <label for="{{ form.tipo.id_for_label }}" class="rotulo-gestor">{{ form.tipo.label }} *</label>
                     {{ form.tipo }}
-                    {{ form.tipo.errors }}
+                    {% if form.tipo.errors %}
+                        <div class="text-danger small mt-1">{{ form.tipo.errors|striptags }}</div>
+                    {% endif %}
                 </div>
-                <div class="col-md-4">
-                    {{ form.valor.label_tag }}
+                <div class="col-12 col-md-3">
+                    <label for="{{ form.valor.id_for_label }}" class="rotulo-gestor">{{ form.valor.label }} *</label>
                     {{ form.valor }}
-                    {{ form.valor.errors }}
+                    {% if form.valor.errors %}
+                        <div class="text-danger small mt-1">{{ form.valor.errors|striptags }}</div>
+                    {% endif %}
                 </div>
             </div>
         </div>
@@ -44,10 +58,18 @@
                     <tbody>
                         {% for nota in notas %}
                             <tr>
-                                <td class="col-discente">{{ nota.matricula.aluno }}</td>
+                                <td class="col-discente fw-semibold">{{ nota.matricula.aluno }}</td>
                                 <td>{{ nota.get_tipo_display }}</td>
-                                <td>{{ nota.valor }}</td>
-                                <td><a href="{% url 'avaliacoes:alterar_nota' nota.id %}">Alterar</a></td>
+                                <td class="fw-semibold">{{ nota.valor }}</td>
+                                <td>
+                                    <a
+                                        href="{% url 'avaliacoes:alterar_nota' nota.id %}"
+                                        class="acao-tabela-link acao-tabela-editar"
+                                    >
+                                        <img src="{% static 'img/portal/icone-editar.svg' %}" alt="" width="15" height="15">
+                                        <span>Alterar</span>
+                                    </a>
+                                </td>
                                 <td>
                                     <button
                                         type="button"
@@ -67,7 +89,7 @@
                             </tr>
                         {% empty %}
                             <tr>
-                                <td colspan="5">Nenhuma nota lançada.</td>
+                                <td colspan="5" class="text-center text-muted py-4">Nenhuma nota lançada.</td>
                             </tr>
                         {% endfor %}
                     </tbody>
@@ -76,7 +98,7 @@
         </div>
 
         <div class="d-flex flex-wrap justify-content-end gap-3 mt-4">
-            <a href="{% url 'academico:professor_relatorios' %}" class="botao-acao-secundario">
+            <a href="{% url 'avaliacoes:relatorio_turma' alocacao.id %}" class="botao-acao-secundario">
                 GERAR RELATÓRIO
             </a>
             <button type="submit" class="btn botao-acao-primario">
@@ -113,7 +135,7 @@
                     </div>
                     <div>
                         <div class="fw-semibold" id="modalNomeDiscente" style="color: var(--portal-azul-escuro);">
-                            Nome discente 1
+                            Discente
                         </div>
                         <div class="small text-muted">{{ alocacao.disciplina }}</div>
                     </div>
@@ -152,7 +174,7 @@
     if (modalObservacao) {
         modalObservacao.addEventListener('show.bs.modal', function (evento) {
             const botaoOrigem = evento.relatedTarget;
-            const nomeDiscente = botaoOrigem ? botaoOrigem.getAttribute('data-discente') : 'Nome discente 1';
+            const nomeDiscente = botaoOrigem ? botaoOrigem.getAttribute('data-discente') : 'Discente';
             const destinoNome = document.getElementById('modalNomeDiscente');
             if (destinoNome && nomeDiscente) {
                 destinoNome.textContent = nomeDiscente;

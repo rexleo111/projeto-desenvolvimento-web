@@ -22,29 +22,42 @@
                 <tbody>
                     {% for linha in relatorio %}
                         <tr>
-                            <td class="col-discente">{{ linha.aluno.nome }}</td>
-                            <td>{{ linha.media|default:"–" }}</td>
+                            <td class="col-discente fw-semibold">{{ linha.aluno.nome }}</td>
+                            <td class="fw-semibold">
+                                {% if linha.media is not None %}{{ linha.media }}{% else %}–{% endif %}
+                            </td>
                             <td>
                                 <div class="progresso-relatorio-wrapper">
-                                    <div class="progresso-relatorio-trilha" role="progressbar" aria-valuenow="{{ linha.frequencia|default:0|stringformat:'s' }}" aria-valuemin="0" aria-valuemax="100">
-                                        <div class="progresso-relatorio-barra progresso-azul" style="width: {{ linha.frequencia|default:0|stringformat:'s' }}%;"></div>
+                                    <div
+                                        class="progresso-relatorio-trilha"
+                                        role="progressbar"
+                                        aria-valuenow="{% if linha.frequencia is not None %}{{ linha.frequencia|floatformat:0 }}{% else %}0{% endif %}"
+                                        aria-valuemin="0"
+                                        aria-valuemax="100"
+                                    >
+                                        <div
+                                            class="progresso-relatorio-barra progresso-azul"
+                                            style="width: {% if linha.frequencia is not None %}{{ linha.frequencia|floatformat:0 }}{% else %}0{% endif %}%;"
+                                        ></div>
                                     </div>
-                                    <span class="small text-muted">{{ linha.frequencia|default:"–" }}%</span>
+                                    <span class="small text-muted">
+                                        {% if linha.frequencia is not None %}{{ linha.frequencia }}%{% else %}–{% endif %}
+                                    </span>
                                 </div>
                             </td>
                             <td>
                                 {% if linha.media is None %}
                                     <span class="badge-relatorio badge-relatorio-neutro">Em andamento</span>
                                 {% elif linha.media >= 6 and linha.frequencia is None or linha.media >= 6 and linha.frequencia >= 75 %}
-                                    <span class="badge-relatorio badge-relatorio-neutro text-success">Aprovado</span>
+                                    <span class="badge-status-ativo">Aprovado</span>
                                 {% else %}
-                                    <span class="badge-relatorio badge-relatorio-neutro text-danger">Reprovado</span>
+                                    <span class="badge-status-inativo text-danger">Reprovado</span>
                                 {% endif %}
                             </td>
                         </tr>
                     {% empty %}
                         <tr>
-                            <td colspan="4">Nenhum aluno matriculado nesta turma.</td>
+                            <td colspan="4" class="text-center text-muted py-4">Nenhum aluno matriculado nesta turma.</td>
                         </tr>
                     {% endfor %}
                 </tbody>

@@ -9,9 +9,9 @@ class NotaForm(forms.ModelForm):
         model = Nota
         fields = ['matricula', 'tipo', 'valor']
         widgets = {
-            'matricula': forms.Select(attrs={'class': 'form-select'}),
-            'tipo': forms.Select(attrs={'class': 'form-select'}),
-            'valor': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.1', 'min': '0', 'max': '10'}),
+            'matricula': forms.Select(attrs={'class': 'form-select campo-gestor'}),
+            'tipo': forms.Select(attrs={'class': 'form-select campo-gestor'}),
+            'valor': forms.NumberInput(attrs={'class': 'form-control campo-gestor', 'step': '0.1', 'min': '0', 'max': '10'}),
         }
         labels = {
             'matricula': 'Aluno',
@@ -45,9 +45,9 @@ class FrequenciaForm(forms.ModelForm):
         model = Frequencia
         fields = ['matricula', 'data', 'presente']
         widgets = {
-            'matricula': forms.Select(attrs={'class': 'form-select'}),
-            'data': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}, format='%Y-%m-%d'),
-            'presente': forms.Select(attrs={'class': 'form-select'}, choices=[(True, 'Presente'), (False, 'Ausente')]),
+            'matricula': forms.Select(attrs={'class': 'form-select campo-gestor'}),
+            'data': forms.DateInput(attrs={'class': 'form-control campo-gestor', 'type': 'date'}, format='%Y-%m-%d'),
+            'presente': forms.Select(attrs={'class': 'form-select campo-gestor'}, choices=[(True, 'Presente'), (False, 'Ausente')]),
         }
         labels = {
             'matricula': 'Aluno',
@@ -81,7 +81,7 @@ class ObservacaoForm(forms.ModelForm):
         model = ObservacaoPedagogica
         fields = ['aluno', 'texto']
         widgets = {
-            'aluno': forms.Select(attrs={'class': 'form-select'}),
+            'aluno': forms.Select(attrs={'class': 'form-select campo-gestor'}),
             'texto': forms.Textarea(attrs={'class': 'form-control campo-textarea-portal', 'rows': 5}),
         }
         labels = {
