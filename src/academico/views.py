@@ -547,6 +547,31 @@ def cadastrar_horario(request, id):
         'academico/coordenacao/cadastrar_horario.html',
         {'alocacao': alocacao, 'form': form, 'horarios': horarios},
     )
+
+
+@login_required(login_url='usuarios:login')
+def excluir_alocacao(request, id):
+    if request.user.perfil != 'COORDENADOR':
+        return acesso_negado(request)
+    alocacao = TurmaDisciplina.objects.get(pk=id)
+
+    if alocacao.notas.exists() or alocacao.frequencia.exists():
+        messages.error(
+            request,
+            'Esta alocação já tem notas ou frequências lançadas e não pode ser excluída.',
+        )
+        return redirect('academico:alocar_professor')
+
+    if request.POST:
+        alocacao.delete()
+        messages.success(request, 'Alocação excluída com sucesso.')
+        return redirect('academico:alocar_professor')
+    return render(
+        request,
+        'academico/coordenacao/excluir_alocacao.html',
+        {'alocacao': alocacao},
+    )
+
     
 @login_required(login_url='usuarios:login')
 def matricular_aluno(request):

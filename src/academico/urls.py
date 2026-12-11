@@ -37,6 +37,7 @@ urlpatterns = [
     path('coordenacao/alocacoes/professor/', views.alocar_professor, name='alocar_professor'),
     path('coordenacao/alocacoes/aluno/', views.matricular_aluno, name='matricular_aluno'),
     path('coordenacao/alocacoes/<int:id>/horarios/', views.cadastrar_horario, name='cadastrar_horario'),
+    path('coordenacao/alocacoes/excluir/<int:id>/', views.excluir_alocacao, name='excluir_alocacao'),
     path(
         'coordenacao/alocacoes/relatorios/',
         views.coordenacao_alocacoes_relatorios,
