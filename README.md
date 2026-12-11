@@ -359,7 +359,7 @@ python src/manage.py test usuarios academico avaliacoes api
 | Tipo      | Ferramenta          | O que verifica                                                              |
 | --------- | ------------------- | --------------------------------------------------------------------------- |
 | Unitários | Django `TestCase`   | Autenticação, permissões, CRUDs, portais, avaliações, cálculos, dados demo e API REST (23 testes) |
-| Segurança | Bandit (SAST)       | Análise estática de vulnerabilidades em código Python                       |
+| Segurança | Bandit (SAST), `check --deploy` e DAST | Análise estática (`0` issues em produção), cabeçalhos HTTPS, CSRF e controle de acesso ([relatório](docs/seguranca/relatorio-seguranca.md)) |
 | Manuais   | Navegador / Postman | Fluxos de login, portais, Swagger/ReDoc e integração ViaCEP                 |
 
 **Cobertura atual:** 23 testes automatizados aprovados (`usuarios`, `academico`, `avaliacoes` e `api`); cobertura percentual de linhas não medida.
@@ -420,7 +420,7 @@ Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exempl
 
 | Versão   | Data       | Descrição                                                                              |
 | -------- | ---------- | -------------------------------------------------------------------------------------- |
-| `0.22.0` | 11/12/2026 | Padroniza telas do professor, amplia testes e configura deploy na Vercel com dados demo |
+| `0.22.0` | 11/12/2026 | Padroniza telas do professor, amplia testes, configura deploy na Vercel e atualiza SAST/DAST |
 | `0.21.0` | 10/12/2026 | Adiciona exclusão de alocação na coordenação                                           |
 | `0.20.1` | 10/12/2026 | Padroniza regra de situação no relatório do professor                                  |
 | `0.20.0` | 10/12/2026 | Integra relatório da turma no portal do professor                                      |
@@ -471,8 +471,8 @@ Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exempl
 - [x] API REST própria com autenticação por token e testes automatizados.
 - [x] Portal do aluno e relatórios de rendimento do gestor integrados ao banco.
 - [x] Lançamentos do portal do professor (notas, frequência e observações) integrados ao banco.
-- [ ] Sistema publicado com HTTPS e validação final de segurança.
-- [ ] Correções finais e apresentação da Fase 2.
+- [x] Validação final de segurança (SAST/DAST) e configuração HTTPS para produção.
+- [ ] Publicação final na Vercel e apresentação da Fase 2.
 
 ---
 
