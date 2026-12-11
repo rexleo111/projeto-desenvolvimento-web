@@ -1,7 +1,7 @@
 # Colégio Novo Mundo
 
-[![Status](https://img.shields.io/badge/status-[em_desenvolvimento]-yellow)]()
-[![Versão](https://img.shields.io/badge/versão-[0.22.0]-blue)]()
+[![Status](https://img.shields.io/badge/status-[concluído]-brightgreen)]()
+[![Versão](https://img.shields.io/badge/versão-[1.0.0]-blue)]()
 [![Licença](https://img.shields.io/badge/licença-[acadêmica]-lightgrey)]()
 
 **Instituição:** Centro Universitário de Brasília (UniCEUB)<br>
@@ -9,7 +9,7 @@
 **Disciplina:** Desenvolvimento Web<br>
 **Turma / Semestre:** 2026.2<br>
 **Professor(a):** Felippe Pires Ferreira<br>
-**Status do projeto:** Em desenvolvimento<br>
+**Status do projeto:** Concluído (publicado em produção)<br>
 
 ---
 
@@ -424,6 +424,7 @@ Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exempl
 
 | Versão   | Data       | Descrição                                                                              |
 | -------- | ---------- | -------------------------------------------------------------------------------------- |
+| `1.0.0`  | 11/12/2026 | Versão final publicada na Vercel (HTTPS), com carga demo por ambiente, SAST/DAST e 24 testes |
 | `0.22.0` | 11/12/2026 | Padroniza telas do professor, amplia testes, configura deploy na Vercel e atualiza SAST/DAST |
 | `0.21.0` | 10/12/2026 | Adiciona exclusão de alocação na coordenação                                           |
 | `0.20.1` | 10/12/2026 | Padroniza regra de situação no relatório do professor                                  |
