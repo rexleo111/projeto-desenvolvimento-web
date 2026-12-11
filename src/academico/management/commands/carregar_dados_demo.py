@@ -1,77 +1,88 @@
+import os
 from datetime import date, time
 from decimal import Decimal
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandError
 
 from academico.models import Disciplina, HorarioAula, Matricula, Turma, TurmaDisciplina
 from avaliacoes.models import Frequencia, Nota, ObservacaoPedagogica
 from usuarios.models import Aluno, Coordenador, Endereco, Professor
 
 
+def _garantir_usuario_demo(modelo, username, email, nome, perfil, senha, **extras):
+    """Cria ou recupera um usuário demo garantindo senha utilizável."""
+    usuario, criado = modelo.objects.get_or_create(
+        username=username,
+        defaults={
+            'email': email,
+            'nome': nome,
+            'perfil': perfil,
+            **extras,
+        },
+    )
+    if criado or not usuario.password or not usuario.has_usable_password():
+        usuario.set_password(senha)
+        usuario.save()
+    return usuario
+
+
 class Command(BaseCommand):
     help = 'Carrega dados iniciais de demonstração de forma idempotente.'
 
+    def add_arguments(self, parser):
+        parser.add_argument(
+            '--senha',
+            help='Senha inicial das contas demo (ou use DJANGO_DEMO_PASSWORD).',
+        )
+
     def handle(self, *args, **options):
-        gestor, _ = Coordenador.objects.get_or_create(
+        senha = options.get('senha') or os.environ.get('DJANGO_DEMO_PASSWORD')
+        if not senha:
+            raise CommandError(
+                'Defina a variável de ambiente DJANGO_DEMO_PASSWORD ou informe --senha.'
+            )
+
+        gestor = _garantir_usuario_demo(
+            Coordenador,
             username='gestor',
-            defaults={
-                'email': 'gestor@colegionovomundo.edu.br',
-                'nome': 'Ana Paula Ribeiro',
-                'perfil': 'COORDENADOR',
-                'is_staff': True,
-                'is_superuser': True,
-            },
+            email='gestor@colegionovomundo.edu.br',
+            nome='Ana Paula Ribeiro',
+            perfil='COORDENADOR',
+            senha=senha,
+            is_staff=True,
+            is_superuser=True,
         )
-        if not gestor.has_usable_password():
-            gestor.set_password('escola2026')
-            gestor.save()
-
-        professor, _ = Professor.objects.get_or_create(
+        professor = _garantir_usuario_demo(
+            Professor,
             username='professor',
-            defaults={
-                'email': 'professor@colegionovomundo.edu.br',
-                'nome': 'Carlos Eduardo Mendes',
-                'perfil': 'PROFESSOR',
-            },
+            email='professor@colegionovomundo.edu.br',
+            nome='Carlos Eduardo Mendes',
+            perfil='PROFESSOR',
+            senha=senha,
         )
-        if not professor.has_usable_password():
-            professor.set_password('escola2026')
-            professor.save()
-
-        aluno1, _ = Aluno.objects.get_or_create(
+        aluno1 = _garantir_usuario_demo(
+            Aluno,
             username='aluno',
-            defaults={
-                'email': 'aluno@colegionovomundo.edu.br',
-                'nome': 'Lucas Henrique Almeida',
-                'perfil': 'ALUNO',
-            },
+            email='aluno@colegionovomundo.edu.br',
+            nome='Lucas Henrique Almeida',
+            perfil='ALUNO',
+            senha=senha,
         )
-        if not aluno1.has_usable_password():
-            aluno1.set_password('escola2026')
-            aluno1.save()
-
-        aluno2, _ = Aluno.objects.get_or_create(
+        aluno2 = _garantir_usuario_demo(
+            Aluno,
             username='aluno2',
-            defaults={
-                'email': 'mariana@colegionovomundo.edu.br',
-                'nome': 'Mariana Costa Silva',
-                'perfil': 'ALUNO',
-            },
+            email='mariana@colegionovomundo.edu.br',
+            nome='Mariana Costa Silva',
+            perfil='ALUNO',
+            senha=senha,
         )
-        if not aluno2.has_usable_password():
-            aluno2.set_password('escola2026')
-            aluno2.save()
-
-        aluno3, _ = Aluno.objects.get_or_create(
+        aluno3 = _garantir_usuario_demo(
+            Aluno,
             username='aluno3',
-            defaults={
-                'email': 'pedro@colegionovomundo.edu.br',
-                'nome': 'Pedro Augusto Lima',
-                'perfil': 'ALUNO',
-            },
+            email='pedro@colegionovomundo.edu.br',
+            nome='Pedro Augusto Lima',
+            perfil='ALUNO',
+            senha=senha,
         )
-        if not aluno3.has_usable_password():
-            aluno3.set_password('escola2026')
-            aluno3.save()
 
         for usuario, numero in [
             (gestor, '100'),
