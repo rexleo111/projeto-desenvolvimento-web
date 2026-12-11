@@ -6,82 +6,57 @@
 <section aria-label="Registro de notas">
     {% include "academico/professor/_abas_disciplina.html" with aba_ativa="notas" %}
 
-    <form method="get" action="{% url 'academico:professor_notas' %}">
+    <form method="post">
+        {% csrf_token %}
+        <div class="cartao-portal mb-4">
+            {{ form.non_field_errors }}
+            <div class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    {{ form.matricula.label_tag }}
+                    {{ form.matricula }}
+                    {{ form.matricula.errors }}
+                </div>
+                <div class="col-md-3">
+                    {{ form.tipo.label_tag }}
+                    {{ form.tipo }}
+                    {{ form.tipo.errors }}
+                </div>
+                <div class="col-md-4">
+                    {{ form.valor.label_tag }}
+                    {{ form.valor }}
+                    {{ form.valor.errors }}
+                </div>
+            </div>
+        </div>
+
         <div class="cartao-tabela-notas">
             <div class="table-responsive">
                 <table class="tabela-notas tabela-professor">
                     <thead>
                         <tr>
                             <th scope="col" class="col-discente">Discente</th>
-                            <th scope="col">Unidade 1</th>
-                            <th scope="col">Unidade 2</th>
-                            <th scope="col">Unidade 3</th>
-                            <th scope="col">Reposição</th>
-                            <th scope="col">Nota Final</th>
-                            <th scope="col">Faltas</th>
-                            <th scope="col">Situação</th>
+                            <th scope="col">Tipo</th>
+                            <th scope="col">Nota</th>
+                            <th scope="col">Alterar</th>
                             <th scope="col">Observações</th>
                         </tr>
                     </thead>
                     <tbody>
-                        {% for numero in "123" %}
+                        {% for nota in notas %}
                             <tr>
-                                <td class="col-discente">Nome discente {{ numero }}</td>
-                                <td>
-                                    <input
-                                        type="number"
-                                        step="0.1"
-                                        min="0"
-                                        max="10"
-                                        class="form-control campo-nota-tabela"
-                                        aria-label="Unidade 1 de Nome discente {{ numero }}"
-                                        placeholder="–"
-                                    >
-                                </td>
-                                <td>
-                                    <input
-                                        type="number"
-                                        step="0.1"
-                                        min="0"
-                                        max="10"
-                                        class="form-control campo-nota-tabela"
-                                        aria-label="Unidade 2 de Nome discente {{ numero }}"
-                                        placeholder="–"
-                                    >
-                                </td>
-                                <td>
-                                    <input
-                                        type="number"
-                                        step="0.1"
-                                        min="0"
-                                        max="10"
-                                        class="form-control campo-nota-tabela"
-                                        aria-label="Unidade 3 de Nome discente {{ numero }}"
-                                        placeholder="–"
-                                    >
-                                </td>
-                                <td>
-                                    <input
-                                        type="number"
-                                        step="0.1"
-                                        min="0"
-                                        max="10"
-                                        class="form-control campo-nota-tabela"
-                                        aria-label="Reposição de Nome discente {{ numero }}"
-                                        placeholder="–"
-                                    >
-                                </td>
-                                <td>–</td>
-                                <td>–</td>
-                                <td>–</td>
+                                <td class="col-discente">{{ nota.matricula.aluno }}</td>
+                                <td>{{ nota.get_tipo_display }}</td>
+                                <td>{{ nota.valor }}</td>
+                                <td><a href="{% url 'avaliacoes:alterar_nota' nota.id %}">Alterar</a></td>
                                 <td>
                                     <button
                                         type="button"
                                         class="botao-observacao"
                                         data-bs-toggle="modal"
                                         data-bs-target="#modalObservacaoPedagogica"
-                                        data-discente="Nome discente {{ numero }}"
-                                        aria-label="Registrar observação pedagógica de Nome discente {{ numero }}"
+                                        data-discente="{{ nota.matricula.aluno }}"
+                                        data-aluno-id="{{ nota.matricula.aluno.id }}"
+                                        aria-label="Registrar observação pedagógica de {{ nota.matricula.aluno }}"
                                         title="Observação pedagógica"
                                     >
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -89,6 +64,10 @@
                                         </svg>
                                     </button>
                                 </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="5">Nenhuma nota lançada.</td>
                             </tr>
                         {% endfor %}
                     </tbody>
@@ -116,7 +95,9 @@
     aria-hidden="true"
 >
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
+        <form method="post" action="{% url 'avaliacoes:registrar_observacao' alocacao.id %}" class="modal-content">
+            {% csrf_token %}
+            <input type="hidden" name="aluno" id="campoObservacaoAluno">
             <div class="modal-header border-0 pb-2">
                 <h2 class="modal-title fs-4 fw-semibold" id="modalObservacaoTitulo" style="color: var(--portal-azul-escuro);">
                     Observação Pedagógica
@@ -134,7 +115,7 @@
                         <div class="fw-semibold" id="modalNomeDiscente" style="color: var(--portal-azul-escuro);">
                             Nome discente 1
                         </div>
-                        <div class="small text-muted">Unidade Curricular X</div>
+                        <div class="small text-muted">{{ alocacao.disciplina }}</div>
                     </div>
                 </div>
 
@@ -143,10 +124,12 @@
                         Observações
                     </label>
                     <textarea
+                        name="texto"
                         id="campoObservacaoTexto"
                         class="form-control campo-textarea-portal"
                         rows="5"
                         placeholder="Digite aqui as observações sobre o rendimento do aluno..."
+                        required
                     ></textarea>
                 </div>
             </div>
@@ -154,11 +137,11 @@
                 <button type="button" class="btn botao-modal-cancelar flex-fill" data-bs-dismiss="modal">
                     Cancelar
                 </button>
-                <button type="button" class="btn botao-acao-primario flex-fill" data-bs-dismiss="modal">
+                <button type="submit" class="btn botao-acao-primario flex-fill">
                     Salvar
                 </button>
             </div>
-        </div>
+        </form>
     </div>
 </div>
 {% endblock %}
@@ -173,6 +156,9 @@
             const destinoNome = document.getElementById('modalNomeDiscente');
             if (destinoNome && nomeDiscente) {
                 destinoNome.textContent = nomeDiscente;
+            }
+            if (botaoOrigem) {
+                document.getElementById('campoObservacaoAluno').value = botaoOrigem.getAttribute('data-aluno-id');
             }
         });
     }

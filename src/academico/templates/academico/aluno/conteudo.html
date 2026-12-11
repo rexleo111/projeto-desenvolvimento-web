@@ -1,6 +1,6 @@
 {% extends "academico/aluno/base_aluno.html" %}
 
-{% block title %}{% if disciplina_atual %}{{ disciplina_atual.disciplina.nome }}{% else %}Unidade Curricular{% endif %} – Conteúdo{% endblock %}
+{% block title %}{% if disciplina_atual %}{{ disciplina_atual.disciplina.nome }}{% else %}Unidade Curricular{% endif %} – Observações{% endblock %}
 
 {% block aluno_content %}
 <section aria-labelledby="titulo-disciplina-conteudo">
@@ -10,7 +10,7 @@
                 {% if disciplina_atual %}
                     {{ disciplina_atual.disciplina.nome }}
                 {% else %}
-                    Conteúdo e Observações
+                    Observações
                 {% endif %}
             </h2>
             {% if disciplina_atual %}
@@ -33,7 +33,7 @@
                 class="aba-disciplina ativa"
                 aria-current="page"
             >
-                Conteúdo
+                Observações
             </a>
             <a
                 href="{% url 'academico:aluno_notas' %}{% if disciplina_atual %}?disciplina={{ disciplina_atual.id }}{% endif %}"

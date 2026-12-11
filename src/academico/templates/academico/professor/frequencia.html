@@ -6,7 +6,29 @@
 <section aria-label="Registro de frequência">
     {% include "academico/professor/_abas_disciplina.html" with aba_ativa="frequencia" %}
 
-    <form method="get" action="{% url 'academico:professor_frequencia' %}">
+    <form method="post">
+        {% csrf_token %}
+        <div class="cartao-portal mb-4">
+            {{ form.non_field_errors }}
+            <div class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    {{ form.matricula.label_tag }}
+                    {{ form.matricula }}
+                    {{ form.matricula.errors }}
+                </div>
+                <div class="col-md-4">
+                    {{ form.data.label_tag }}
+                    {{ form.data }}
+                    {{ form.data.errors }}
+                </div>
+                <div class="col-md-3">
+                    {{ form.presente.label_tag }}
+                    {{ form.presente }}
+                    {{ form.presente.errors }}
+                </div>
+            </div>
+        </div>
+
         <div class="cartao-tabela-notas">
             <div class="table-responsive">
                 <table class="tabela-notas tabela-professor">
@@ -15,31 +37,18 @@
                             <th scope="col" class="col-discente">Discente</th>
                             <th scope="col">Data</th>
                             <th scope="col">Frequência</th>
-                            <th scope="col">Total de Faltas</th>
                         </tr>
                     </thead>
                     <tbody>
-                        {% for numero in "123" %}
+                        {% for frequencia in frequencias %}
                             <tr>
-                                <td class="col-discente">Nome discente {{ numero }}</td>
-                                <td>
-                                    <input
-                                        type="date"
-                                        class="form-control input-data-portal"
-                                        aria-label="Data da aula de Nome discente {{ numero }}"
-                                    >
-                                </td>
-                                <td>
-                                    <select
-                                        class="form-select select-pill-portal mx-auto"
-                                        style="max-width: 150px;"
-                                        aria-label="Frequência de Nome discente {{ numero }}"
-                                    >
-                                        <option value="presente" selected>Presente</option>
-                                        <option value="ausente">Ausente</option>
-                                    </select>
-                                </td>
-                                <td>–</td>
+                                <td class="col-discente">{{ frequencia.matricula.aluno }}</td>
+                                <td>{{ frequencia.data|date:"d/m/Y" }}</td>
+                                <td>{% if frequencia.presente %}Presente{% else %}Ausente{% endif %}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="3">Nenhuma frequência registrada.</td>
                             </tr>
                         {% endfor %}
                     </tbody>
