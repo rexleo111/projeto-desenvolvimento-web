@@ -107,3 +107,10 @@ class ApiRestTests(TestCase):
         self.assertEqual(disciplina['disciplina'], 'Matemática')
         self.assertEqual(disciplina['media'], 8.5)
         self.assertEqual(disciplina['frequencia'], 100.0)
+
+    def test_documentacao_swagger_redoc_e_schema_disponiveis(self):
+        r_schema = self.client.get('/api/schema/')
+        self.assertEqual(r_schema.status_code, 200)
+        self.assertContains(r_schema, 'API do Colégio Novo Mundo')
+        self.assertEqual(self.client.get('/api/docs/swagger/').status_code, 200)
+        self.assertEqual(self.client.get('/api/docs/redoc/').status_code, 200)

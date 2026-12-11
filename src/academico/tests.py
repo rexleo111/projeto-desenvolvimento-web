@@ -178,3 +178,41 @@ class AcademicoFluxoTests(TestCase):
         self.assertEqual(r_aloc.status_code, 200)
         self.assertContains(r_aloc, 'Professor Acadêmico')
         self.assertContains(r_aloc, 'Matemática')
+
+    def test_excluir_alocacao_sem_lancamentos(self):
+        alocacao = TurmaDisciplina.objects.create(
+            turma=self.turma,
+            disciplina=self.disciplina,
+            professor=self.professor,
+        )
+        self.client.login(username='coord_acad', password='senha123')
+
+        resposta = self.client.post(
+            reverse('academico:excluir_alocacao', args=[alocacao.id]),
+            {'confirmar': '1'},
+        )
+        self.assertRedirects(resposta, reverse('academico:alocar_professor'))
+        self.assertFalse(TurmaDisciplina.objects.filter(pk=alocacao.id).exists())
+
+    def test_bloquear_exclusao_alocacao_com_lancamentos(self):
+        alocacao = TurmaDisciplina.objects.create(
+            turma=self.turma,
+            disciplina=self.disciplina,
+            professor=self.professor,
+        )
+        matricula = Matricula.objects.create(aluno=self.aluno, turma=self.turma)
+        Nota.objects.create(
+            matricula=matricula,
+            turma_disciplina=alocacao,
+            tipo='FINAL',
+            valor=Decimal('8.00'),
+        )
+        self.client.login(username='coord_acad', password='senha123')
+
+        resposta = self.client.post(
+            reverse('academico:excluir_alocacao', args=[alocacao.id]),
+            {'confirmar': '1'},
+        )
+        self.assertRedirects(resposta, reverse('academico:alocar_professor'))
+        self.assertTrue(TurmaDisciplina.objects.filter(pk=alocacao.id).exists())
+
