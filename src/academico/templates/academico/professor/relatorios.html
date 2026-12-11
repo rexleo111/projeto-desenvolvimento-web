@@ -33,9 +33,9 @@
                                 </div>
                             </td>
                             <td>
-                                {% if linha.media is None or linha.frequencia is None %}
+                                {% if linha.media is None %}
                                     <span class="badge-relatorio badge-relatorio-neutro">Em andamento</span>
-                                {% elif linha.media >= 6 and linha.frequencia >= 75 %}
+                                {% elif linha.media >= 6 and linha.frequencia is None or linha.media >= 6 and linha.frequencia >= 75 %}
                                     <span class="badge-relatorio badge-relatorio-neutro text-success">Aprovado</span>
                                 {% else %}
                                     <span class="badge-relatorio badge-relatorio-neutro text-danger">Reprovado</span>
