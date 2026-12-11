@@ -478,7 +478,7 @@ Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exempl
 - [x] Lançamentos do portal do professor (notas, frequência e observações) integrados ao banco.
 - [x] Validação final de segurança (SAST/DAST) e configuração HTTPS para produção.
 - [x] Publicação final na Vercel (HTTPS) com dados de demonstração.
-- [ ] Apresentação da Fase 2.
+- [x] Apresentação da Fase 2.
 
 ---
 
