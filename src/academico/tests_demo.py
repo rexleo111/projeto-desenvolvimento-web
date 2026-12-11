@@ -32,3 +32,22 @@ class DadosDemoCommandTests(TestCase):
             self.assertTrue(Usuario.objects.filter(username=username).exists())
             self.assertTrue(self.client.login(username=username, password=senha_demo))
             self.client.logout()
+
+    def test_hash_sessao_consistente_entre_instancias(self):
+        senha_demo = get_random_string(12)
+        with patch.dict(os.environ, {'DJANGO_DEMO_PASSWORD': senha_demo}):
+            call_command('carregar_dados_demo', stdout=StringIO())
+            gestor_1 = Usuario.objects.get(username='gestor')
+            prof_1 = Usuario.objects.get(username='professor')
+            hash_gestor_1 = gestor_1.get_session_auth_hash()
+            salt_gestor = gestor_1.password.split('$')[2]
+            salt_prof = prof_1.password.split('$')[2]
+
+            # Simula novo cold start limpando o banco e recarregando os dados demo
+            gestor_1.password = ''
+            gestor_1.save()
+            call_command('carregar_dados_demo', stdout=StringIO())
+            gestor_2 = Usuario.objects.get(username='gestor')
+
+        self.assertEqual(hash_gestor_1, gestor_2.get_session_auth_hash())
+        self.assertNotEqual(salt_gestor, salt_prof)

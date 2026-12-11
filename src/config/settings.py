@@ -47,6 +47,11 @@ CSRF_TRUSTED_ORIGINS = (
     else ['https://*.vercel.app']
 )
 
+if VERCEL:
+    # Em ambiente serverless com SQLite efêmero por instância, sessões em cookie
+    # assinado evitam perda de login ao alternar entre instâncias da Vercel.
+    SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
+
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     SECURE_SSL_REDIRECT = True

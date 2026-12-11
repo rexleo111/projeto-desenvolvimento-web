@@ -1,11 +1,20 @@
+import hashlib
 import os
 from datetime import date, time
 from decimal import Decimal
+from django.conf import settings
+from django.contrib.auth.hashers import make_password
 from django.core.management.base import BaseCommand, CommandError
 
 from academico.models import Disciplina, HorarioAula, Matricula, Turma, TurmaDisciplina
 from avaliacoes.models import Frequencia, Nota, ObservacaoPedagogica
 from usuarios.models import Aluno, Coordenador, Endereco, Professor
+
+
+def _salt_demo_deterministico(username):
+    """Gera salt estável por usuário para preservar o session auth hash entre instâncias."""
+    base = f'{settings.SECRET_KEY}:{username}'.encode('utf-8')
+    return hashlib.sha256(base).hexdigest()[:22]
 
 
 def _garantir_usuario_demo(modelo, username, email, nome, perfil, senha, **extras):
@@ -20,7 +29,7 @@ def _garantir_usuario_demo(modelo, username, email, nome, perfil, senha, **extra
         },
     )
     if criado or not usuario.password or not usuario.has_usable_password():
-        usuario.set_password(senha)
+        usuario.password = make_password(senha, salt=_salt_demo_deterministico(username))
         usuario.save()
     return usuario
 
