@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 from academico.models import Matricula, Turma, TurmaDisciplina
 
@@ -33,6 +34,7 @@ class BoletimSerializer(serializers.ModelSerializer):
         model = Matricula
         fields = ['id', 'aluno_id', 'aluno', 'turma_id', 'turma', 'ano_letivo', 'disciplinas']
 
+    @extend_schema_field(serializers.ListField(child=serializers.DictField()))
     def get_disciplinas(self, obj):
         resultado = []
         turma_disciplinas = obj.turma.turma_disciplinas.select_related('disciplina', 'professor').all()

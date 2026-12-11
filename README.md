@@ -1,7 +1,7 @@
 # Colégio Novo Mundo
 
 [![Status](https://img.shields.io/badge/status-[em_desenvolvimento]-yellow)]()
-[![Versão](https://img.shields.io/badge/versão-[0.18.1]-blue)]()
+[![Versão](https://img.shields.io/badge/versão-[0.21.0]-blue)]()
 [![Licença](https://img.shields.io/badge/licença-[acadêmica]-lightgrey)]()
 
 **Instituição:** Centro Universitário de Brasília (UniCEUB)<br>
@@ -404,6 +404,10 @@ Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exempl
 
 | Versão   | Data       | Descrição                                                                              |
 | -------- | ---------- | -------------------------------------------------------------------------------------- |
+| `0.21.0` | 10/12/2026 | Adiciona exclusão de alocação na coordenação                                           |
+| `0.20.1` | 10/12/2026 | Padroniza regra de situação no relatório do professor                                  |
+| `0.20.0` | 10/12/2026 | Integra relatório da turma no portal do professor                                      |
+| `0.19.0` | 10/12/2026 | Integra lançamento de notas, frequência e observações no portal do professor           |
 | `0.18.1` | 10/12/2026 | Adiciona testes automatizados nos apps usuários, acadêmico e avaliações                |
 | `0.18.0` | 10/12/2026 | Integra relatórios de rendimento e alocação do gestor com o banco                      |
 | `0.17.0` | 10/12/2026 | Integra portal do aluno com disciplinas, horários, boletim e observações               |
