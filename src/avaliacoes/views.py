@@ -105,3 +105,24 @@ def registrar_observacao(request, id):
         else:
             messages.error(request, "Erro no preenchimento da observação.")
     return redirect('avaliacoes:lancar_nota', id=alocacao.id)
+
+
+@login_required(login_url='usuarios:login')
+def relatorio_turma(request, id):
+    if request.user.perfil != 'PROFESSOR':
+        return acesso_negado(request)
+    alocacao = TurmaDisciplina.objects.get(pk=id)
+    if alocacao.professor_id != request.user.id or not alocacao.turma.ativa:
+        return acesso_negado(request)
+    relatorio = []
+    for matricula in Matricula.objects.filter(turma=alocacao.turma):
+        relatorio.append({
+            'aluno': matricula.aluno,
+            'media': matricula.calcular_media(alocacao),
+            'frequencia': matricula.calcular_frequencia(alocacao),
+        })
+    return render(
+        request,
+        'academico/professor/relatorios.html',
+        {'alocacao': alocacao, 'relatorio': relatorio},
+    )

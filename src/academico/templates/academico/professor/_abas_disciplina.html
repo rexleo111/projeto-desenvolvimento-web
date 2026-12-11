@@ -24,7 +24,7 @@
         Registrar Frequência
     </a>
     <a
-        href="{% url 'academico:professor_relatorios' %}"
+        href="{% if alocacao %}{% url 'avaliacoes:relatorio_turma' alocacao.id %}{% else %}{% url 'academico:professor_relatorios' %}{% endif %}"
         class="aba-disciplina aba-professor {% if aba_ativa == 'relatorios' %}ativa{% endif %}"
         {% if aba_ativa == 'relatorios' %}aria-current="page"{% endif %}
     >
