@@ -132,6 +132,8 @@ A implementação de uma solução web desenvolvida em Python com o ecossistema 
 | **Diário de Classe**     | Professor | Ambiente operacional do docente para registro de notas, frequências aula a aula e observações pedagógicas. |
 | **Dashboard Acadêmico**  | Aluno     | Portal para o estudante consultar seu boletim atualizado, horários e percentual de assiduidade.            |
 
+**Aplicação publicada (HTTPS):** <https://projeto-desenvolvimento-web-peach.vercel.app><br>
+**Documentação interativa da API (Swagger):** <https://projeto-desenvolvimento-web-peach.vercel.app/api/docs/swagger/><br>
 **Vídeo / protótipo:** [Protótipo no Figma](https://www.figma.com/design/cAJrIk7QkixGKrLY4Uz5SJ/Sistema-do-Col%C3%A9gio-Novo-Mundo---Desenv.-Web?node-id=13-1013&t=HCLjpIyPsiWtdfyE-1)
 
 ---
@@ -315,7 +317,7 @@ pip install -r requirements.txt
 python src/manage.py migrate
 
 # 5. (Opcional) Carregar dados iniciais de demonstração
-python src/manage.py carregar_dados_demo
+python src/manage.py carregar_dados_demo --senha "<sua-senha-demo>"
 
 # 6. Executar a aplicação
 python src/manage.py runserver
@@ -323,16 +325,17 @@ python src/manage.py runserver
 
 **Acesso local:** `http://127.0.0.1:8000/`
 
-**Contas de demonstração** (criadas por `carregar_dados_demo`, senha `escola2026`):
+**Contas de demonstração** (criadas por `carregar_dados_demo`, com a senha definida em `DJANGO_DEMO_PASSWORD` ou `--senha`):
 - **Gestor:** `gestor`
 - **Professor:** `professor`
 - **Aluno:** `aluno` (além de `aluno2` e `aluno3`)
 
 ### Implantação
 
+- **URL de produção (HTTPS):** <https://projeto-desenvolvimento-web-peach.vercel.app>
 - **Plataforma:** Vercel (runtime Python WSGI via `vercel.json` e `src/config/wsgi.py`), com acesso via HTTPS e estáticos servidos por `WhiteNoise`.
-- **Variáveis de ambiente na Vercel:** configurar `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False` e (se usar domínio próprio) `DJANGO_ALLOWED_HOSTS` e `DJANGO_CSRF_TRUSTED_ORIGINS`.
-- **Carga inicial na Vercel:** no cold start, o `wsgi.py` inicializa o banco SQLite gravável em `/tmp/db.sqlite3` executando `migrate` e `carregar_dados_demo` automaticamente para demonstração.
+- **Variáveis de ambiente na Vercel:** configurar `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False`, `DJANGO_DEMO_PASSWORD` (para habilitar a carga automática dos usuários demo) e (se usar domínio próprio) `DJANGO_ALLOWED_HOSTS` e `DJANGO_CSRF_TRUSTED_ORIGINS`.
+- **Carga inicial na Vercel:** no cold start, o `wsgi.py` inicializa o banco SQLite gravável em `/tmp/db.sqlite3` executando `migrate` e (quando `DJANGO_DEMO_PASSWORD` estiver definida) `carregar_dados_demo` automaticamente para demonstração.
 
 ---
 
@@ -344,6 +347,7 @@ python src/manage.py runserver
 | `DJANGO_DEBUG`                | Não (padrão: `True`)    | Habilita ou desabilita o modo de depuração                  | `False`                          |
 | `DJANGO_ALLOWED_HOSTS`        | Não (padrão `.vercel.app` na Vercel) | Hosts permitidos separados por vírgula           | `meu-app.vercel.app`             |
 | `DJANGO_CSRF_TRUSTED_ORIGINS` | Não (padrão `https://*.vercel.app`)  | Origens confiáveis para CSRF separadas por vírgula | `https://meu-app.vercel.app`   |
+| `DJANGO_DEMO_PASSWORD`        | Não (obrigatória para carga demo automática) | Senha inicial das contas criadas por `carregar_dados_demo` | `[definir localmente]`       |
 
 Credenciais e chaves reais devem ficar apenas em variáveis de ambiente / arquivo `.env` (não versionado).
 
@@ -358,11 +362,11 @@ python src/manage.py test usuarios academico avaliacoes api
 
 | Tipo      | Ferramenta          | O que verifica                                                              |
 | --------- | ------------------- | --------------------------------------------------------------------------- |
-| Unitários | Django `TestCase`   | Autenticação, permissões, CRUDs, portais, avaliações, cálculos, dados demo e API REST (23 testes) |
+| Unitários | Django `TestCase`   | Autenticação, permissões, CRUDs, portais, avaliações, cálculos, dados demo e API REST (24 testes) |
 | Segurança | Bandit (SAST), `check --deploy` e DAST | Análise estática (`0` issues em produção), cabeçalhos HTTPS, CSRF e controle de acesso ([relatório](docs/seguranca/relatorio-seguranca.md)) |
 | Manuais   | Navegador / Postman | Fluxos de login, portais, Swagger/ReDoc e integração ViaCEP                 |
 
-**Cobertura atual:** 23 testes automatizados aprovados (`usuarios`, `academico`, `avaliacoes` e `api`); cobertura percentual de linhas não medida.
+**Cobertura atual:** 24 testes automatizados aprovados (`usuarios`, `academico`, `avaliacoes` e `api`); cobertura percentual de linhas não medida.
 
 ---
 
@@ -472,7 +476,8 @@ Use mensagens curtas no imperativo seguindo **Conventional Commits**, por exempl
 - [x] Portal do aluno e relatórios de rendimento do gestor integrados ao banco.
 - [x] Lançamentos do portal do professor (notas, frequência e observações) integrados ao banco.
 - [x] Validação final de segurança (SAST/DAST) e configuração HTTPS para produção.
-- [ ] Publicação final na Vercel e apresentação da Fase 2.
+- [x] Publicação final na Vercel (HTTPS) com dados de demonstração.
+- [ ] Apresentação da Fase 2.
 
 ---
 
